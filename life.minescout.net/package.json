@@ -28,7 +28,7 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router-dom": "^7.18.1",
-    "satori": "^0.63.2"
+    "satori": "^0.64.2"
   },
   "devDependencies": {
     "@types/react": "^19.2.17",
