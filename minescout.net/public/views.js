@@ -344,6 +344,11 @@ export const views = {
               <td class="resume-title">Troop 571</td>
               <td><strong>Eagle Scout, Scouting America</strong> — Directed a comprehensive community literacy initiative, leading a team of volunteers over 60+ hours to construct and install a local Little Free Library in Illahee Park. Demonstrated advanced leadership, project logistics management, and team coordination skills to achieve Scouting's highest rank.</td>
             </tr>
+            <tr class="entry-row" style="--delay: 230ms;">
+              <td class="resume-date">2026–2027</td>
+              <td class="resume-title">Braille Club</td>
+              <td><strong>Vice President</strong> — Support club operations and member engagement, helping organize meetings and accessibility awareness activities throughout the school year.</td>
+            </tr>
           </tbody>
 
           <tbody>
