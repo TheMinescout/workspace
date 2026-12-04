@@ -575,9 +575,9 @@
       "title": "What Sammamish Businesses Need in a Website (2026)",
       "description": "A practical 2026 buyer's guide for Sammamish, Issaquah, Redmond, and Bellevue businesses: mobile speed, local SEO, clear pricing, and lead capture.",
       "canonical": "https://minescout.net/blog/sammamish-small-business-website-guide.html",
-      "robots": "noindex, follow",
+      "robots": "index, follow",
       "indexable": true,
-      "released": false,
+      "released": true,
       "ogTitle": "What Sammamish Businesses Need in a Website (2026)",
       "ogDescription": "A practical 2026 buyer's guide for Sammamish, Issaquah, Redmond, and Bellevue businesses: mobile speed, local SEO, clear pricing, and lead capture.",
       "ogImage": "https://minescout.net/assets/og-image.png",
@@ -989,7 +989,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Experience & Leadership",
-      "words": 569,
+      "words": 592,
       "jsonLd": null
     },
     {
