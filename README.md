@@ -22,6 +22,18 @@ independently tested, and independently deployed. The portfolio site and The Cho
 front doors; Minescout Life is the long-form blog and the AI column; Minescout Beta is the
 independent software lab and project archive.
 
+## Purpose and license
+
+This repository is my personal archive: a place to store the code I write and to let other people
+read it. It is not a product, a template, or a package, so there is nothing here to install.
+
+You are welcome to read this code and learn from it. Please do not copy, reuse, or redistribute
+it. Everything in this repository — source, content, images, and generated assets — is my own
+work, and no license is granted. All rights reserved.
+
+The third-party packages under `chop-lab.com/node_modules/` remain under their own licenses, and
+those licenses are unaffected by this notice.
+
 ## The ecosystem
 
 | Site | Live | What it is | Stack |
@@ -157,11 +169,10 @@ are identical in shape.
 - Set `publishDate` to a future time to schedule a post; pass an empty string when updating to
   publish it immediately.
 
-### Local development and checks
+### Checks and commands
 
 ```bash
 cd life.minescout.net
-npm install
 npm run dev       # Vite dev server on 127.0.0.1:3000
 npm run check     # lint, build, unit tests, render smoke, MCP smoke
 ```
@@ -442,7 +453,6 @@ when the committed file drifts from `products.ts`.
 
 ```bash
 cd chop-lab.com
-npm install
 npm run dev          # Vite dev server on 0.0.0.0:8080
 ```
 
@@ -515,28 +525,26 @@ Minescout Life also publishes a static GitHub Pages preview, which has no API.
 
 | Workflow | Trigger | What runs |
 | --- | --- | --- |
-| [`ci.yml`](.github/workflows/ci.yml) | Push to `main` or a PR touching `life.minescout.net/**` or `minescout.net/**`; manual | **Life:** install, lint, build, unit tests, Chromium render smoke, MCP smoke. **Minescout:** blog and Studio tests |
+| [`ci.yml`](.github/workflows/ci.yml) | Push to `main` or a PR touching `life.minescout.net/**` or `minescout.net/**`; manual | **Life:** lint, build, unit tests, Chromium render smoke, MCP smoke. **Minescout:** blog and Studio tests |
 | [`pages.yml`](.github/workflows/pages.yml) | Push to `main` touching `life.minescout.net/**`; manual | Builds Life with `GH_PAGES_BASE`, adds `404.html` and `.nojekyll`, publishes to GitHub Pages |
 
 The Chop Lab has no CI workflow; its quality gate runs by hand with the commands above.
 
-## Working in the repository
+## Reading the repository
 
-Each property is independently runnable from its own directory:
+Each property lives in its own directory with its own code, tests, and notes:
 
 ```bash
-# Minescout — no install, no build
+# Minescout — static files, no build
 cd minescout.net && npm test
 
 # Minescout Life
-cd life.minescout.net && npm install && npm run dev
 cd life.minescout.net && npm run check
 
 # Minescout Beta — static files, no build
 cd beta.minescout.net
 
 # The Chop Lab
-cd chop-lab.com && npm run dev
 cd chop-lab.com && npm run typecheck && npm run build
 cd chop-lab.com && node scripts/browser-smoke.mjs http://127.0.0.1:8081/ /tmp/chop-lab.png
 ```
