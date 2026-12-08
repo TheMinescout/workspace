@@ -1,19 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { siteConfig, fetchSidebarConfig } from "../data/posts";
+import { NAV } from "../lib/nav";
 import { useEffect, useMemo, useState } from "react";
-
-const NAV = [
-  { label: "Home",             href: "/" },
-  { label: "About",            href: "/about" },
-  { label: "Coding Projects",  href: "/pages/coding-projects" },
-  { label: "Tech Tips",        href: "/pages/tech-tips" },
-  { label: "Updates",          href: "/pages/updates" },
-  { label: "Puppy Life",       href: "/pages/puppy-life" },
-  { label: "AI Posts",         href: "/pages/ai-posts" },
-  { label: "Beta",             href: "/pages/beta" },
-  { label: "Stats",            href: "/pages/stats" },
-  { label: "Feature Request",  href: "/pages/feature-request" },
-];
 
 function AIInsight({ posts }) {
   const [text, setText] = useState(null);
