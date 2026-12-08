@@ -174,6 +174,73 @@ try {
     await context.close();
   }
 
+  // Mobile navigation: the sidebar is hidden below 860px, so the header menu
+  // must expose every destination and close after a navigation.
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await stubApi(context);
+    await stubChatWorker(context);
+    await stubSelfOrigin(context);
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+
+    let ok = false;
+    const notes = [];
+    try {
+      await page.goto(BASE + "/", { waitUntil: "networkidle", timeout: 30000 });
+      const sidebarHidden = !(await page.locator(".sidebar").isVisible().catch(() => false));
+      await page.locator(".nav-toggle").click();
+      await page.waitForTimeout(250);
+      const menuVisible = await page.locator(".mobile-nav").isVisible();
+      const linkCount = await page.locator(".mobile-nav-link").count();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(200);
+      const closedOnEscape = (await page.locator(".mobile-nav").count()) === 0;
+      const focusReturned = await page.evaluate(() => !!document.activeElement?.classList.contains("nav-toggle"));
+      await page.locator(".nav-toggle").click();
+      await page.waitForTimeout(250);
+      await page.locator(".mobile-nav-link", { hasText: "About" }).click();
+      await page.waitForTimeout(500);
+      const closedAfterNav = (await page.locator(".mobile-nav").count()) === 0;
+      ok = sidebarHidden && menuVisible && linkCount >= 10 && overflow <= 0 && closedOnEscape && focusReturned && closedAfterNav;
+      if (!ok) notes.push(`sidebarHidden=${sidebarHidden} menuVisible=${menuVisible} links=${linkCount} overflow=${overflow} closedOnEscape=${closedOnEscape} focusReturned=${focusReturned} closedAfterNav=${closedAfterNav}`);
+    } catch (e) {
+      notes.push("navigation: " + e.message);
+    }
+    const relevantErrors = errors.filter(e => !IGNORABLE.some(re => re.test(e)));
+    if (relevantErrors.length) { ok = false; notes.push(...relevantErrors); }
+    if (!ok) failed = true;
+    results.push({ route: "[mobile nav]", ok, status: 200, chars: 1, bootFailed: 0, bootPanel: 0, errors: notes });
+    await context.close();
+  }
+
+  // About pull quotes must sit beside the article on desktop, not below it.
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await stubApi(context);
+    await stubChatWorker(context);
+    await stubSelfOrigin(context);
+    const page = await context.newPage();
+
+    let ok = false;
+    const notes = [];
+    try {
+      await page.goto(BASE + "/about", { waitUntil: "networkidle", timeout: 30000 });
+      const article = await page.locator(".about-article").boundingBox();
+      const rail = await page.locator(".about-quote-rail").boundingBox();
+      ok = !!article && !!rail && rail.x > article.x + article.width - 2 && rail.y < article.y + article.height;
+      if (!ok) notes.push(`article=${JSON.stringify(article)} rail=${JSON.stringify(rail)}`);
+    } catch (e) {
+      notes.push("layout: " + e.message);
+    }
+    if (!ok) failed = true;
+    results.push({ route: "[about quotes beside article]", ok, status: 200, chars: 1, bootFailed: 0, bootPanel: 0, errors: notes });
+    await context.close();
+  }
+
   // Regression test for the original outage: a bundle that fails to load must
   // render the branded fallback, never a blank white page.
   {

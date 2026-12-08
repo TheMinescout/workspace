@@ -34,15 +34,15 @@ export default function About() {
 
               <p>I try to keep things simple: I think a good life is about doing things that matter, being with people you care about, and making memories you’ll actually remember. A life well lived is built from things worth doing, people worth loving, and experiences worth remembering. I believe in making the future instead of just waiting for it, and in trying to leave things a bit better than I found them.</p>
             </div>
-            <aside className="about-quote-rail" aria-label="Pull quotes">
+          </article>
+          <aside className="about-quote-rail" aria-label="Pull quotes">
             {PULL_QUOTES.map(quote => (
               <blockquote className="about-pullquote" key={quote}>
                 <p>“{quote}”</p>
                 <cite>— TheMinescout</cite>
               </blockquote>
             ))}
-            </aside>
-          </article>
+          </aside>
         </main>
         <Sidebar posts={posts} />
       </div>
