@@ -60,7 +60,7 @@ SEO and the order-delivery queue (`src/lib/requests.test.ts`).
 - Routes live in `src/routes/` (file-based): `/`, `/tools`, `/tools/$slug` (which
   also serves the `custom-3d-print` service page), `/3d-printing`, `/configure`,
   `/files`, `/engineering-drawings`, `/about`, `/faq`, `/invoice`
-  (passcode-gated studio tool), plus a 404.
+  (passcode-gated studio tool), `/outbox` (stored order requests), plus a 404.
 - Shell: `src/routes/__root.tsx`, `src/components/layout/site-header.tsx`,
   `site-footer.tsx`.
 - Data is static: `src/lib/products.ts` (ten products, `quoteFor()`, `PROCESS`,
@@ -461,8 +461,9 @@ npm run check    # lint (oxlint) + build + tests + render and MCP smoke
 `.github/workflows/ci.yml` runs for `life.minescout.net/**`,
 `minescout.net/**` and `chop-lab.com/**` changes. The Life job installs, lints,
 builds, tests, then runs `scripts/smoke.mjs` and `scripts/mcp-smoke.mjs`
-(Chromium installed via Playwright). The `minescout-net` job just runs `npm test`
-(the blog tests in `minescout.net/scripts/`). The `chop-lab` job runs `npm ci`,
+(Chromium installed via Playwright). The `minescout-net` job runs
+`npm run seo:check` (metadata validation) then `npm test` (the blog and SEO
+tests in `minescout.net/scripts/`). The `chop-lab` job runs `npm ci`,
 `typecheck`, the Merchant Center feed check, the production build, then
 `npm test` — the script suites and the app suites, both blocking.
 `scripts/run-tests.mjs` discovers every test file itself and fails when a stage
