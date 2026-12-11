@@ -1,5 +1,29 @@
 [
   {
+    "id": "muse-ember-1-1-meta-s-cheap-model-beats-its-own-flagship",
+    "title": "Muse Ember 1.1: Meta's Cheap Model Beats Its Own Flagship",
+    "category": "AI Posts",
+    "summary": "Meta's Muse Ember 1.1 scores 40.8 on the Artificial Analysis index for $0.077 a task — smarter than Claude Haiku 5.5 at a fifth of the price, and better on coding agents than Meta's own $7.59 flagship.",
+    "heroImage": "/assests/images/ai-posts/muse-ember-1-1-title.png",
+    "timestamp": 1796923934058,
+    "linkUrl": "/post/muse-ember-1-1-meta-s-cheap-model-beats-its-own-flagship",
+    "linkText": "Read Entry",
+    "date": "December 10, 2026",
+    "publishDate": null
+  },
+  {
+    "id": "minimax-m4-2-74t-parameters-no-nvidia-and-no-weights",
+    "title": "MiniMax M4: 2.74T Parameters, No Nvidia, No Weights",
+    "category": "AI Posts",
+    "summary": "MiniMax's M4 packs 2.74 trillion parameters (66 billion active) and serves frontier-class scores from Huawei chips by pushing its KV cache onto SSDs — but as of launch week there are no weights, no licence, and no download.",
+    "heroImage": "/assests/images/ai-posts/minimax-m4-title-v6.png",
+    "timestamp": 1796751167188,
+    "linkUrl": "/post/minimax-m4-2-74t-parameters-no-nvidia-and-no-weights",
+    "linkText": "Read Entry",
+    "date": "December 8, 2026",
+    "publishDate": null
+  },
+  {
     "id": "amazon-ergo-a-1-1t-open-weight-coder-you-can-download",
     "title": "Amazon Ergo: A 1.1T Open-Weight Coder You Can Download",
     "category": "AI Posts",
