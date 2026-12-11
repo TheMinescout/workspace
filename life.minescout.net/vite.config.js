@@ -12,6 +12,10 @@ import {
   isPostId, isUsername, cleanText,
 } from "./server/security.js";
 import { savePost as storeSavePost, removePost as storeRemovePost, normalizePost } from "./server/posts-store.js";
+import {
+  applyDisplayDefaults, cleanDisplayName, defaultDisplayName, displayNameFor,
+  findUserByLogin, mergeAccount, normalizeAliases, resolveDisplayName,
+} from "./server/users.js";
 import { mcpMiddleware } from "./server/mcp.js";
 import { createMailHandler, loadNodemailer } from "./server/mail.js";
 import { resolveMailEnv } from "./server/env.js";
@@ -213,7 +217,11 @@ function apiPlugin(env, appDir) {
 
       const currentUser = req => {
         const sess = sessionFor(req, USER_COOKIE);
-        return sess && sess.role === "user" && isUsername(sess.username) ? sess.username : "";
+        if (!sess || sess.role !== "user" || !isUsername(sess.username)) return "";
+        // An old session may name an alias; always return the canonical account.
+        const users = readJSON(USERS_FILE, []);
+        const user = findUserByLogin(users, sess.username);
+        return user ? user.username : sess.username;
       };
       const isAdminRequest = req => {
         const sess = sessionFor(req, ADMIN_COOKIE);
@@ -252,6 +260,13 @@ function apiPlugin(env, appDir) {
       const RATINGS_FILE  = path.join(DATA, "ratings.json");
       const SIDEBAR_FILE  = path.join(DATA, "sidebar-config.json");
       fs.mkdirSync(DATA, { recursive: true, mode: 0o700 });
+
+      // Friendly defaults (for example jordan@e-carleton -> Dad) are written
+      // once so the name survives later restarts and shows in the admin list.
+      const seededUsers = readJSON(USERS_FILE, []);
+      if (Array.isArray(seededUsers) && applyDisplayDefaults(seededUsers)) {
+        writeJSON(USERS_FILE, seededUsers);
+      }
 
       // ── DATA VAULT: ACCOUNT-BACKED PROGRESSION ──────────────────────────
       const VAULT_MAX_LEVEL = 9;
@@ -1054,14 +1069,20 @@ the normal clearance system created it.
 
         const users = readJSON(USERS_FILE, []);
         if (!Array.isArray(users)) return json(res, { ok: false, error: "Account store unavailable." }, 500);
-        if (users.find(u => u.username === clean)) {
+        if (findUserByLogin(users, clean)) {
           return json(res, { ok: false, error: "Account already exists for that username." });
         }
 
-        users.push({ username: clean, passwordHash: hashPassword(password), createdAt: Date.now() });
+        users.push({
+          username: clean,
+          displayName: defaultDisplayName({ username: clean }),
+          aliases: [],
+          passwordHash: hashPassword(password),
+          createdAt: Date.now(),
+        });
         writeJSON(USERS_FILE, users);
         setSession(req, res, USER_COOKIE, { role: "user", username: clean });
-        json(res, { ok: true, username: clean });
+        json(res, { ok: true, username: clean, displayName: displayNameFor(findUserByLogin(users, clean)) });
       });
 
       // ── AUTH: login ───────────────────────────────────────────────────
@@ -1076,7 +1097,7 @@ the normal clearance system created it.
         if (limited(res, loginLimiter(`${clientIp(req)}|${clean}`))) return;
 
         const users = readJSON(USERS_FILE, []);
-        const user = Array.isArray(users) ? users.find(u => u.username === clean) : null;
+        const user = findUserByLogin(users, clean);
         const verdict = verifyPassword(password, user ? user.passwordHash : DUMMY_HASH);
 
         if (!user || !verdict.ok) {
@@ -1086,15 +1107,41 @@ the normal clearance system created it.
           user.passwordHash = hashPassword(password);
           writeJSON(USERS_FILE, users);
         }
-        setSession(req, res, USER_COOKIE, { role: "user", username: clean });
-        json(res, { ok: true, username: clean });
+        setSession(req, res, USER_COOKIE, { role: "user", username: user.username });
+        json(res, { ok: true, username: user.username, displayName: displayNameFor(user) });
       });
 
       // ── AUTH: current user / logout ───────────────────────────────────
       server.middlewares.use("/api/me", (req, res) => {
         if (req.method !== "GET") return json(res, {}, 405);
         const username = currentUser(req);
-        json(res, username ? { ok: true, username } : { ok: false });
+        if (!username) return json(res, { ok: false });
+        const users = readJSON(USERS_FILE, []);
+        const user = findUserByLogin(users, username);
+        json(res, {
+          ok: true,
+          username,
+          displayName: user ? displayNameFor(user) : resolveDisplayName(users, username),
+        });
+      });
+
+      // ── AUTH: edit your own display name ──────────────────────────────
+      server.middlewares.use("/api/profile", async (req, res) => {
+        if (req.method !== "POST") return json(res, {}, 405);
+        if (rejectUntrustedOrigin(req, res)) return;
+        const username = currentUser(req);
+        if (!username) return json(res, { ok: false, error: "Sign in to edit your profile." }, 401);
+        const body = await readBody(req, res);
+        if (!body) return;
+
+        const users = readJSON(USERS_FILE, []);
+        const user = Array.isArray(users) ? users.find(u => u.username === username) : null;
+        if (!user) return json(res, { ok: false, error: "Account not found." }, 404);
+
+        // A blank name is allowed; the server then falls back to the email.
+        user.displayName = cleanDisplayName(body.displayName);
+        writeJSON(USERS_FILE, users);
+        json(res, { ok: true, username, displayName: displayNameFor(user) });
       });
 
       server.middlewares.use("/api/logout", async (req, res) => {
@@ -1120,22 +1167,97 @@ the normal clearance system created it.
         }
 
         const users = readJSON(USERS_FILE, []);
-        const idx = Array.isArray(users)
-          ? users.findIndex(u => String(u.username || "").trim().toLowerCase() === clean)
-          : -1;
-        if (idx === -1) return json(res, { ok: false, error: "No such account." }, 404);
+        const user = findUserByLogin(users, clean);
+        if (!user) return json(res, { ok: false, error: "No such account." }, 404);
 
-        users[idx].passwordHash = hashPassword(newPassword);
+        user.passwordHash = hashPassword(newPassword);
         writeJSON(USERS_FILE, users);
-        json(res, { ok: true });
+        json(res, { ok: true, username: user.username });
+      });
+
+      // ── USERS: names and multi-email accounts (admin only) ────────────
+      const userSummary = user => ({
+        username: user.username,
+        displayName: cleanDisplayName(user.displayName),
+        resolvedDisplayName: displayNameFor(user),
+        aliases: normalizeAliases(user.aliases, user.username),
+        createdAt: user.createdAt || null,
+      });
+
+      server.middlewares.use("/api/admin/users", async (req, res) => {
+        if (req.method === "GET") {
+          if (!requireAdmin(req, res)) return;
+          const users = readJSON(USERS_FILE, []);
+          const list = Array.isArray(users) ? users : [];
+          if (applyDisplayDefaults(list)) writeJSON(USERS_FILE, list);
+          return json(res, list.map(userSummary).sort((a, b) => a.username.localeCompare(b.username)));
+        }
+
+        if (req.method === "POST") {
+          if (rejectUntrustedOrigin(req, res)) return;
+          if (!requireAdmin(req, res)) return;
+          const body = await readBody(req, res);
+          if (!body) return;
+
+          const target = String(body.username || "").trim().toLowerCase();
+          if (!isUsername(target)) return json(res, { ok: false, error: "Invalid username." }, 400);
+
+          let users = readJSON(USERS_FILE, []);
+          if (!Array.isArray(users)) return json(res, { ok: false, error: "Account store unavailable." }, 500);
+          let targetUser = findUserByLogin(users, target);
+          if (!targetUser) return json(res, { ok: false, error: "No such account." }, 404);
+
+          const canonicalName = targetUser.username;
+          const aliases = normalizeAliases(body.aliases, canonicalName);
+          const previousAliases = new Set(normalizeAliases(targetUser.aliases, canonicalName));
+          let comments = readJSON(COMMENTS_FILE, []);
+          let ratings = readJSON(RATINGS_FILE, {});
+
+          // An alias that is its own account is merged into this one.
+          for (const alias of aliases) {
+            if (!users.some(u => u.username === alias)) continue;
+            const result = mergeAccount(users, comments, ratings, canonicalName, alias);
+            users = result.users;
+            comments = result.comments;
+            ratings = result.ratings;
+          }
+
+          // One login address belongs to one account only.
+          for (const user of users) {
+            if (user.username === canonicalName || !Array.isArray(user.aliases)) continue;
+            user.aliases = normalizeAliases(user.aliases.filter(a => !aliases.includes(a)), user.username);
+          }
+
+          targetUser = users.find(u => u.username === canonicalName);
+          if (!targetUser) return json(res, { ok: false, error: "Account merge failed." }, 500);
+          // Keep aliases inherited from merged accounts, but let the admin
+          // remove an old alias by leaving it out of the submitted list.
+          const inherited = normalizeAliases(targetUser.aliases, canonicalName)
+            .filter(a => !previousAliases.has(a) && !aliases.includes(a));
+          targetUser.displayName = cleanDisplayName(body.displayName);
+          targetUser.aliases = normalizeAliases([...aliases, ...inherited], canonicalName);
+
+          writeJSON(USERS_FILE, users);
+          writeJSON(COMMENTS_FILE, Array.isArray(comments) ? comments : []);
+          writeJSON(RATINGS_FILE, ratings && typeof ratings === "object" ? ratings : {});
+          return json(res, { ok: true, user: userSummary(targetUser) });
+        }
+
+        json(res, {}, 405);
       });
 
       // ── COMMENTS ──────────────────────────────────────────────────────
+      const withDisplayName = (users, comment) => ({
+        ...comment,
+        displayName: resolveDisplayName(users, comment.username),
+      });
+
       server.middlewares.use("/api/comments/all", async (req, res) => {
         if (req.method !== "GET") return json(res, {}, 405);
         if (!requireAdmin(req, res)) return;
+        const users = readJSON(USERS_FILE, []);
         const comments = readJSON(COMMENTS_FILE, []);
-        json(res, Array.isArray(comments) ? comments : []);
+        return json(res, (Array.isArray(comments) ? comments : []).map(c => withDisplayName(users, c)));
       });
 
       server.middlewares.use("/api/comments/delete", async (req, res) => {
@@ -1157,8 +1279,11 @@ the normal clearance system created it.
           const url = new URL(req.url, "http://localhost");
           const postId = url.searchParams.get("postId");
           if (!isPostId(postId)) return json(res, { ok: false, error: "Invalid post id." }, 400);
+          const users = readJSON(USERS_FILE, []);
           const comments = readJSON(COMMENTS_FILE, []);
-          return json(res, (Array.isArray(comments) ? comments : []).filter(c => c.postId === postId));
+          return json(res, (Array.isArray(comments) ? comments : [])
+            .filter(c => c.postId === postId)
+            .map(c => withDisplayName(users, c)));
         }
         if (req.method === "POST") {
           if (rejectUntrustedOrigin(req, res)) return;
@@ -1172,9 +1297,17 @@ the normal clearance system created it.
           const text = cleanText(body.text, 2000).trim();
           if (!isPostId(postId) || !text) return json(res, { ok: false, error: "Missing fields." }, 400);
 
+          const users = readJSON(USERS_FILE, []);
           const comments = readJSON(COMMENTS_FILE, []);
           const list = Array.isArray(comments) ? comments : [];
-          const comment = { id: crypto.randomUUID(), postId, username, text, timestamp: Date.now() };
+          const comment = {
+            id: crypto.randomUUID(),
+            postId,
+            username,
+            displayName: resolveDisplayName(users, username),
+            text,
+            timestamp: Date.now(),
+          };
           list.push(comment);
           writeJSON(COMMENTS_FILE, list);
           return json(res, { ok: true, comment });

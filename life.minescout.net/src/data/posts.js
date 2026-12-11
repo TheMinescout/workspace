@@ -160,6 +160,35 @@ export async function fetchCurrentUser() {
   } catch { return { ok: false }; }
 }
 
+export async function updateProfile(displayName) {
+  const res = await fetch("/api/profile", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "same-origin",
+    body: JSON.stringify({ displayName }),
+  });
+  return res.json();
+}
+
+// Admin user management: names and multi-email accounts.
+export async function fetchUsers() {
+  try {
+    const res = await fetch("/api/admin/users", { credentials: "same-origin" });
+    if (!res.ok) return [];
+    return await res.json();
+  } catch { return []; }
+}
+
+export async function saveUser(user) {
+  const res = await fetch("/api/admin/users", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "same-origin",
+    body: JSON.stringify(user),
+  });
+  return res.json();
+}
+
 // Comments
 export async function fetchComments(postId) {
   try {

@@ -70,10 +70,10 @@ export default function Header({ cols, setCols }) {
             </>
           ) : user ? (
             <>
-              <div className="user-chip">
-                <div className="user-avatar">{user.username[0].toUpperCase()}</div>
-                <span>{user.username}</span>
-              </div>
+              <Link to="/login" className="user-chip" title={`${user.username} — edit profile`} style={{textDecoration:"none"}}>
+                <div className="user-avatar">{(user.displayName || user.username || "?").charAt(0).toUpperCase()}</div>
+                <span>{user.displayName || user.username}</span>
+              </Link>
               <button className="ghost-btn" onClick={userLogout}>Sign out</button>
             </>
           ) : (

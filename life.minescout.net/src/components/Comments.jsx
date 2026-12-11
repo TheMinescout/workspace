@@ -83,7 +83,7 @@ export default function Comments({ postId }) {
         {comments.map(c => (
           <div key={c.id} className="comment">
             <div className="comment-header">
-              <span className="comment-author">{c.username}</span>
+              <span className="comment-author">{c.displayName || c.username}</span>
               <span className="comment-date">{new Date(c.timestamp).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}</span>
             </div>
             <p className="comment-text">{c.text}</p>
@@ -95,7 +95,7 @@ export default function Comments({ postId }) {
       {user ? (
         <form onSubmit={handleSubmit} className="comment-form">
           <div className="comment-form-header">
-            <span className="comment-form-user">Commenting as <strong>{user.username}</strong></span>
+            <span className="comment-form-user">Commenting as <strong>{user.displayName || user.username}</strong></span>
           </div>
           <textarea
             className="comment-input"
