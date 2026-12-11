@@ -48,7 +48,12 @@ const PAGES = [
 
 function h1Of(html) {
   const match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
-  return match ? match[1].trim() : null;
+  if (!match) return null;
+  return match[1]
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function count(html, pattern) {
@@ -113,7 +118,7 @@ test("/studio renders the updated Minescout Studio tagline", () => {
   const studio = views["/studio"];
   assert.equal(
     h1Of(studio),
-    "Building a lasting creative space for the PNW community.",
+    "I build fast, custom websites. Made in Sammamish. Built to last.",
     "/studio does not render the requested tagline as its H1",
   );
   assert.equal(count(studio, /<h1\b/g), 1, "/studio should have exactly one H1");
