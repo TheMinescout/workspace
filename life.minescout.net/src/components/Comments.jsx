@@ -95,7 +95,11 @@ export default function Comments({ postId }) {
       {user ? (
         <form onSubmit={handleSubmit} className="comment-form">
           <div className="comment-form-header">
-            <span className="comment-form-user">Commenting as <strong>{user.displayName || user.username}</strong></span>
+            <span className="comment-form-user">
+              Commenting as <strong>{user.displayName || user.username}</strong>
+              {" · "}
+              <Link to="/login">Change name</Link>
+            </span>
           </div>
           <textarea
             className="comment-input"
