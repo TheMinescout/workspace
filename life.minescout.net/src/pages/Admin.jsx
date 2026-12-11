@@ -5,6 +5,7 @@ import {
   fetchPosts, fetchPost, savePost, deletePost,
   fetchSidebarConfig, saveSidebarConfig,
   fetchAllComments, deleteComment, isScheduled,
+  fetchUsers, saveUser,
 } from "../data/posts";
 import { useAdmin } from "../hooks/useAdmin";
 import { useTheme } from "../hooks/useTheme";
@@ -69,12 +70,18 @@ export default function Admin() {
   const [comments, setComments] = useState([]);
   const [deletingComment, setDeletingComment] = useState(null);
 
+  // Users state
+  const [users, setUsers] = useState([]);
+  const [savingUser, setSavingUser] = useState(null);
+  const [userMsg, setUserMsg] = useState({});
+
   useTheme();
 
   useEffect(() => { fetchPosts().then(setPosts); }, []);
   useEffect(() => {
     if (tab === "sidebar") fetchSidebarConfig().then(cfg => cfg && Object.keys(cfg).length && setSidebarCfg(cfg));
     if (tab === "comments") fetchAllComments().then(setComments);
+    if (tab === "users") fetchUsers().then(setUsers);
   }, [tab]);
 
   if (isAdmin === null) {
@@ -171,6 +178,30 @@ export default function Admin() {
     setDeletingComment(null);
   };
 
+  const updateUserField = (username, field, value) => {
+    setUsers(prev => prev.map(u => (u.username === username ? { ...u, [field]: value } : u)));
+  };
+
+  const handleSaveUser = async (user) => {
+    setSavingUser(user.username);
+    setUserMsg(m => ({ ...m, [user.username]: "" }));
+    const aliases = Array.isArray(user.aliases)
+      ? user.aliases
+      : String(user.aliases || "").split(",").map(a => a.trim()).filter(Boolean);
+    const res = await saveUser({
+      username: user.username,
+      displayName: user.displayName || "",
+      aliases,
+    });
+    if (res?.ok) {
+      setUserMsg(m => ({ ...m, [user.username]: "Saved!" }));
+      setUsers(await fetchUsers());
+    } else {
+      setUserMsg(m => ({ ...m, [user.username]: res?.error || "Save failed." }));
+    }
+    setSavingUser(null);
+  };
+
   const defaultSidebarCfg = {
     nowBuilding: [
       { title: "Geo Quiz AI", desc: "Training custom models for terrain recognition.", color: "#f97316" },
@@ -205,6 +236,7 @@ export default function Admin() {
           <button className={tabStyle("new")} onClick={()=>{setEditId(null);setForm(EMPTY);setTab("new");}}>➕ New</button>
           {editId && <button className={tabStyle("edit")} onClick={()=>setTab("edit")}>✏️ {posts.find(p=>p.id===editId)?.title?.slice(0,24)}…</button>}
           <button className={tabStyle("comments")} onClick={()=>setTab("comments")}>💬 Comments</button>
+          <button className={tabStyle("users")} onClick={()=>setTab("users")}>👥 Users</button>
           <button className={tabStyle("sidebar")} onClick={()=>setTab("sidebar")}>⚙️ Sidebar</button>
         </div>
 
@@ -341,13 +373,69 @@ export default function Admin() {
                   {[...comments].sort((a,b)=>b.timestamp-a.timestamp).map(c=>(
                     <tr key={c.id}>
                       <td style={{color:"var(--accent)",fontSize:"12px"}}>{c.postId}</td>
-                      <td style={{fontWeight:600}}>{c.username}</td>
+                      <td style={{fontWeight:600}} title={c.username}>{c.displayName || c.username}</td>
                       <td style={{maxWidth:"300px",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{c.text}</td>
                       <td style={{color:"var(--ink-4)",fontSize:"12px"}}>{new Date(c.timestamp).toLocaleDateString()}</td>
                       <td>
                         <button className="btn-delete" onClick={()=>handleDeleteComment(c.id)} disabled={deletingComment===c.id}>
                           {deletingComment===c.id?"…":"Delete"}
                         </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        )}
+
+        {/* USERS TAB */}
+        {tab==="users" && (
+          <div className="admin-card">
+            <h2 className="admin-card-title">Users ({users.length})</h2>
+            <p style={{fontSize:"13px",color:"var(--ink-4)",marginBottom:"16px"}}>
+              The display name is what readers see on comments. Leave it blank to use the part of the email before @.
+              Add other emails as aliases to sign in to this one account. An alias that already has an account is merged:
+              its comments and votes move here, and that login then uses this account's password.
+            </p>
+            {users.length === 0 ? (
+              <p style={{color:"var(--ink-4)",padding:"20px 0"}}>No accounts yet.</p>
+            ) : (
+              <table className="posts-table">
+                <thead><tr><th>Account</th><th>Display name</th><th>Alias emails</th><th>Action</th></tr></thead>
+                <tbody>
+                  {users.map(u=>(
+                    <tr key={u.username}>
+                      <td style={{fontWeight:600}}>{u.username}</td>
+                      <td>
+                        <input
+                          className="form-input"
+                          style={{minWidth:"140px"}}
+                          value={u.displayName || ""}
+                          placeholder={u.resolvedDisplayName || ""}
+                          maxLength={40}
+                          onChange={e=>updateUserField(u.username, "displayName", e.target.value)}
+                        />
+                      </td>
+                      <td>
+                        <input
+                          className="form-input"
+                          style={{minWidth:"200px"}}
+                          value={Array.isArray(u.aliases) ? u.aliases.join(", ") : (u.aliases || "")}
+                          placeholder="dad@work.test, dad@home.test"
+                          onChange={e=>updateUserField(u.username, "aliases", e.target.value)}
+                        />
+                      </td>
+                      <td style={{whiteSpace:"nowrap"}}>
+                        <button className="btn-primary" style={{padding:"6px 12px",fontSize:"12px"}}
+                          onClick={()=>handleSaveUser(u)} disabled={savingUser===u.username}>
+                          {savingUser===u.username?"Saving…":"Save"}
+                        </button>
+                        {userMsg[u.username] && (
+                          <span style={{marginLeft:"8px",fontSize:"12px",color:userMsg[u.username]==="Saved!"?"var(--accent)":"var(--red)"}}>
+                            {userMsg[u.username]}
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))}

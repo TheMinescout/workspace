@@ -411,9 +411,20 @@ npm run check    # lint (oxlint) + build + tests + render and MCP smoke
   `homePosts` in `src/data/posts.js` own that rule (whole-word "ai" match). Home
   uses `homePosts`; every other view keeps using `visiblePosts`. Scheduling still
   applies to AI posts.
-- `npm test` runs `node --test scripts/*.test.mjs` (the scheduling and post-body
-  sanitizer unit tests). `npm run check` chains lint, build, test, render smoke,
-  and the MCP smoke.
+- **Display names and multi-email accounts**: `users.json` records carry
+  `displayName` and `aliases`. `server/users.js` resolves a commenter's name
+  (stored name, then `DEFAULT_DISPLAY_NAMES`, then the email local part), and
+  the same module owns alias lookup and account merging. A signed-in user edits
+  their own name at `/login` (`POST /api/profile`); the Admin Users tab
+  (`/api/admin/users`) sets names and alias emails. Adding an alias that is its
+  own account merges that account's comments, votes and vault progress into the
+  canonical one, after which the alias signs in with the canonical password.
+  The shared session snapshot revalidates on mount and tab focus, so a sign-out
+  in another tab clears the controls. `jordan@e-carleton` defaults to "Dad"
+  while it has no stored name.
+- `npm test` runs `node --test scripts/*.test.mjs` (the scheduling, post-body
+  sanitizer and user/display-name unit tests). `npm run check` chains lint,
+  build, test, render smoke, and the MCP smoke.
 - The MCP server (`server/mcp.js`) also renders **title images**: the
   `create_title_image` tool (and the `titleImage` option on `create_post` /
   `update_post`) builds a 1600x900 card and saves it as the post hero. There is
