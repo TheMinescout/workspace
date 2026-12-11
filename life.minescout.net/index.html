@@ -72,16 +72,25 @@
             "</div></div>";
         }
         window.addEventListener("error", function (e) {
-          if (e && e.target && e.target.tagName === "SCRIPT") fail("Failed to load " + (e.target.src || "script"));
+          if (e && e.target && e.target.tagName === "SCRIPT") {
+            fail("Failed to load " + (e.target.src || "script"));
+            return;
+          }
+          // A synchronous error before React paints (for example a module that
+          // receives a null React namespace) otherwise shows only the timeout.
+          if (e && e.message) fail("Runtime error: " + e.message);
         }, true);
         window.addEventListener("unhandledrejection", function (e) {
           fail("Unhandled error: " + ((e.reason && e.reason.message) || e.reason));
         });
         // If React hasn't painted shortly after load, assume the bundle failed.
+        // Ten seconds leaves room for a cold Vite dependency scan on a slow
+        // machine; a genuinely broken bundle fails immediately via the script
+        // error handler above.
         window.addEventListener("load", function () {
           setTimeout(function () {
             if (!done && root && !root.firstElementChild) fail("The app did not start.");
-          }, 4000);
+          }, 10000);
         });
       })();
     </script>
