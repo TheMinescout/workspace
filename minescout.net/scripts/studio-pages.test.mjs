@@ -48,7 +48,12 @@ const PAGES = [
 
 function h1Of(html) {
   const match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
-  return match ? match[1].trim() : null;
+  if (!match) return null;
+  return match[1]
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function count(html, pattern) {
@@ -107,6 +112,16 @@ test("/studio links to all three service pages", () => {
   for (const page of PAGES) {
     assert.ok(studio.includes(`href="${page.route}"`), `/studio does not link to ${page.route}`);
   }
+});
+
+test("/studio renders the updated Minescout Studio tagline", () => {
+  const studio = views["/studio"];
+  assert.equal(
+    h1Of(studio),
+    "I build fast, custom websites. Made in Sammamish. Built to last.",
+    "/studio does not render the requested tagline as its H1",
+  );
+  assert.equal(count(studio, /<h1\b/g), 1, "/studio should have exactly one H1");
 });
 
 test("each service page sets a unique keyword-focused title and description", () => {
