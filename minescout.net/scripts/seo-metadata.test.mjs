@@ -30,6 +30,17 @@ const SHELL = readIndexHtml();
 const pages = await discoverPages();
 const built = buildManifest({ pages, overrides: OVERRIDES, shellHead: parseHead(SHELL), site: OVERRIDES.site });
 
+// A clock before the newest scheduled post releases keeps the scheduled-post
+// rules observable after the calendar catches up with the committed content.
+const BEFORE_RELEASE = new Date("2026-12-10T12:00:00Z");
+const scheduledPages = await discoverPages({ now: BEFORE_RELEASE });
+const scheduledBuilt = buildManifest({
+  pages: scheduledPages,
+  overrides: OVERRIDES,
+  shellHead: parseHead(SHELL),
+  site: OVERRIDES.site,
+});
+
 function metaFor(path) {
   return MANIFEST.pages.find((page) => page.path === path);
 }
@@ -315,10 +326,14 @@ test("every sitemap URL is an indexable page this repository serves", () => {
 });
 
 test("the sitemap omits posts that have not been released", () => {
-  const scheduled = MANIFEST.pages.filter((page) => page.kind === "blog-post" && !page.released);
+  const scheduled = scheduledBuilt.manifest.pages.filter((page) => page.kind === "blog-post" && !page.released);
   assert.ok(scheduled.length > 0, "expected at least one scheduled post to guard the rule");
+  const xml = renderSitemap({
+    sitemapXml: readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    manifest: scheduledBuilt.manifest,
+  });
   for (const page of scheduled) {
-    assert.ok(!SITEMAP.includes(page.url), `${page.path} is in sitemap.xml before release`);
+    assert.ok(!xml.includes(page.url), `${page.path} is in sitemap.xml before release`);
   }
 });
 
@@ -348,10 +363,10 @@ test("the sitemap generator adds released posts and preserves every other URL", 
 });
 
 test("validation fails when the sitemap lists an unreleased post", () => {
-  const scheduled = built.manifest.pages.find((page) => page.kind === "blog-post" && !page.released);
+  const scheduled = scheduledBuilt.manifest.pages.find((page) => page.kind === "blog-post" && !page.released);
   assert.ok(scheduled, "expected a scheduled post to test with");
   const { errors } = summarize(
-    validate({ manifest: built.manifest, pages, sitemap: [...SITEMAP, scheduled.url], robots: ROBOTS }),
+    validate({ manifest: scheduledBuilt.manifest, pages: scheduledPages, sitemap: [...SITEMAP, scheduled.url], robots: ROBOTS }),
   );
   assert.ok(errors.some((entry) => entry.rule === "sitemap-scheduled"), errors.map((entry) => entry.rule).join(","));
 });
