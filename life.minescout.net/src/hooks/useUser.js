@@ -21,6 +21,7 @@ function toUser(res) {
   return {
     username: res.username,
     displayName: res.displayName || res.username,
+    fallbackName: res.fallbackName || res.displayName || res.username,
   };
 }
 

@@ -5,6 +5,7 @@ import {
   applyDisplayDefaults,
   cleanDisplayName,
   displayNameFor,
+  fallbackDisplayName,
   findUserByLogin,
   localPart,
   mergeAccount,
@@ -36,6 +37,12 @@ test("displayNameFor prefers the stored name, then the configured default, then 
 test("a configured default also applies when the address is an alias", () => {
   const user = { username: "dad@home.test", aliases: ["jordan@e-carleton"], displayName: "" };
   assert.equal(displayNameFor(user), "Dad");
+});
+
+test("fallbackDisplayName ignores a stored name and returns the configured or email fallback", () => {
+  assert.equal(fallbackDisplayName({ username: "jordan@e-carleton", displayName: "Papa" }), "Dad");
+  assert.equal(fallbackDisplayName({ username: "sam@example.com", displayName: "Sam" }), "sam");
+  assert.equal(fallbackDisplayName(null), "");
 });
 
 test("findUserByLogin matches the account name and its aliases", () => {

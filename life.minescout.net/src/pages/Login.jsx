@@ -26,6 +26,7 @@ export default function Login() {
 
   const displayName = nameDraft ?? (user?.displayName || "");
   const emailPrefix = user ? (user.username.includes("@") ? user.username.split("@")[0] : user.username) : "";
+  const fallbackName = user?.fallbackName || emailPrefix;
 
   const saveProfile = async e => {
     e.preventDefault();
@@ -91,7 +92,7 @@ export default function Login() {
                   autoComplete="nickname"
                 />
                 <p style={{fontSize:"11px",color:"var(--ink-4)",marginTop:"4px"}}>
-                  This is the name shown on your comments. Leave it blank to use “{emailPrefix}”.
+                  This is the name shown on your comments. Leave it blank to use “{fallbackName}”.
                 </p>
               </div>
               <button type="submit" className="auth-submit" disabled={profileBusy}>

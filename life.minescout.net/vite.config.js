@@ -14,6 +14,7 @@ import {
 import { savePost as storeSavePost, removePost as storeRemovePost, normalizePost } from "./server/posts-store.js";
 import {
   applyDisplayDefaults, cleanDisplayName, defaultDisplayName, displayNameFor,
+  fallbackDisplayName,
   findUserByLogin, mergeAccount, normalizeAliases, resolveDisplayName,
 } from "./server/users.js";
 import { mcpMiddleware } from "./server/mcp.js";
@@ -1082,7 +1083,13 @@ the normal clearance system created it.
         });
         writeJSON(USERS_FILE, users);
         setSession(req, res, USER_COOKIE, { role: "user", username: clean });
-        json(res, { ok: true, username: clean, displayName: displayNameFor(findUserByLogin(users, clean)) });
+        const created = findUserByLogin(users, clean);
+        json(res, {
+          ok: true,
+          username: clean,
+          displayName: displayNameFor(created),
+          fallbackName: fallbackDisplayName(created),
+        });
       });
 
       // ── AUTH: login ───────────────────────────────────────────────────
@@ -1108,7 +1115,12 @@ the normal clearance system created it.
           writeJSON(USERS_FILE, users);
         }
         setSession(req, res, USER_COOKIE, { role: "user", username: user.username });
-        json(res, { ok: true, username: user.username, displayName: displayNameFor(user) });
+        json(res, {
+          ok: true,
+          username: user.username,
+          displayName: displayNameFor(user),
+          fallbackName: fallbackDisplayName(user),
+        });
       });
 
       // ── AUTH: current user / logout ───────────────────────────────────
@@ -1122,6 +1134,7 @@ the normal clearance system created it.
           ok: true,
           username,
           displayName: user ? displayNameFor(user) : resolveDisplayName(users, username),
+          fallbackName: user ? fallbackDisplayName(user) : "",
         });
       });
 
@@ -1141,7 +1154,12 @@ the normal clearance system created it.
         // A blank name is allowed; the server then falls back to the email.
         user.displayName = cleanDisplayName(body.displayName);
         writeJSON(USERS_FILE, users);
-        json(res, { ok: true, username, displayName: displayNameFor(user) });
+        json(res, {
+          ok: true,
+          username,
+          displayName: displayNameFor(user),
+          fallbackName: fallbackDisplayName(user),
+        });
       });
 
       server.middlewares.use("/api/logout", async (req, res) => {

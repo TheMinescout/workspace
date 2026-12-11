@@ -33,10 +33,16 @@ export function defaultDisplayName(user) {
   return "";
 }
 
+// The name a blank field falls back to: a configured default, then the email.
+export function fallbackDisplayName(user) {
+  if (!user) return "";
+  return defaultDisplayName(user) || localPart(user.username);
+}
+
 // Stored name, then a configured default, then the email local part.
 export function displayNameFor(user) {
   if (!user) return "";
-  return cleanDisplayName(user.displayName) || defaultDisplayName(user) || localPart(user.username);
+  return cleanDisplayName(user.displayName) || fallbackDisplayName(user);
 }
 
 export function findUserByLogin(users, login) {
