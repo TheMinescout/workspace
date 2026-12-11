@@ -495,7 +495,7 @@ export const views = {
     <div class="main--page">
       <div class="page-content ai-wrap">
         <p class="ai-eyebrow">Minescout Studio</p>
-        <h1 class="ai-title">Custom Websites.<br><em>Practical AI.</em><br>Built for Local Businesses in Sammamish & the Eastside.</h1>
+        <h1 class="ai-title">Building a lasting creative space for the PNW community.</h1>
         
         <p class="ai-lead" style="font-weight: 600; color: var(--fg); font-size: 1.1rem; margin-bottom: 0.5rem;">Still dealing with a slow, outdated WordPress site?</p>
         <p class="ai-lead">Minescout specializes in <strong>Clean Slate Rebuilds</strong>. Send me a link to your old website (or one you take inspiration from), and I will throw out the clunky code and build you a lightning-fast, 100% custom platform from the ground up.</p>

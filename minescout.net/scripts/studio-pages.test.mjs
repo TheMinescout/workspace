@@ -109,6 +109,16 @@ test("/studio links to all three service pages", () => {
   }
 });
 
+test("/studio renders the updated Minescout Studio tagline", () => {
+  const studio = views["/studio"];
+  assert.equal(
+    h1Of(studio),
+    "Building a lasting creative space for the PNW community.",
+    "/studio does not render the requested tagline as its H1",
+  );
+  assert.equal(count(studio, /<h1\b/g), 1, "/studio should have exactly one H1");
+});
+
 test("each service page sets a unique keyword-focused title and description", () => {
   const titles = [];
   const descriptions = [];
