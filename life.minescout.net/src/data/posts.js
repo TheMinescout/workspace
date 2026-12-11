@@ -167,7 +167,8 @@ export async function updateProfile(displayName) {
     credentials: "same-origin",
     body: JSON.stringify({ displayName }),
   });
-  return res.json();
+  const data = await res.json();
+  return { ...data, status: res.status };
 }
 
 // Admin user management: names and multi-email accounts.

@@ -7,9 +7,10 @@ import {
 // change together when a name is saved. Each component using useUser() subscribes.
 let state = { user: null, ready: false };
 const listeners = new Set();
-let bootPromise = null;
-// A sign-in/out before /api/me resolves must not be overwritten by that reply.
-let sessionTouched = false;
+let sessionPromise = null;
+let lastChecked = 0;
+let authVersion = 0;
+const SESSION_CHECK_MS = 5_000;
 
 function emit(next) {
   state = { ...state, ...next };
@@ -23,33 +24,63 @@ function toUser(res) {
   };
 }
 
-function loadSession() {
-  if (!bootPromise) {
-    bootPromise = fetchCurrentUser()
-      .then(res => {
-        if (sessionTouched) return;
-        emit(res?.ok ? { user: toUser(res), ready: true } : { user: null, ready: true });
-      })
-      .catch(() => { if (!sessionTouched) emit({ user: null, ready: true }); });
-  }
-  return bootPromise;
+function applySession(res) {
+  lastChecked = Date.now();
+  emit(res?.ok ? { user: toUser(res), ready: true } : { user: null, ready: true });
+}
+
+// Refetch /api/me on remount and when the tab regains focus, so a sign-out or
+// sign-in in another tab does not leave stale controls enabled here.
+function refreshSession({ force = false } = {}) {
+  if (sessionPromise) return sessionPromise;
+  if (!force && Date.now() - lastChecked < SESSION_CHECK_MS) return Promise.resolve();
+  const version = authVersion;
+  sessionPromise = fetchCurrentUser()
+    .then(res => {
+      if (version === authVersion) applySession(res);
+    })
+    .catch(() => {
+      lastChecked = Date.now();
+      if (version === authVersion) emit({ user: null, ready: true });
+    })
+    .finally(() => { sessionPromise = null; });
+  return sessionPromise;
+}
+
+function noteAuthChange() {
+  authVersion += 1;
+  lastChecked = Date.now();
 }
 
 export function useUser() {
   const [snapshot, setSnapshot] = useState(state);
 
   useEffect(() => {
-    const listener = next => setSnapshot(next);
+    let active = true;
+    const listener = next => { if (active) setSnapshot(next); };
     listeners.add(listener);
     listener(state);
-    loadSession();
-    return () => { listeners.delete(listener); };
+    refreshSession();
+
+    const onFocus = () => refreshSession({ force: true });
+    const onVisible = () => {
+      if (document.visibilityState === "visible") refreshSession({ force: true });
+    };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisible);
+
+    return () => {
+      active = false;
+      listeners.delete(listener);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
 
   const login = async (username, password) => {
     const res = await loginUser(username, password);
     if (res?.ok) {
-      sessionTouched = true;
+      noteAuthChange();
       emit({ user: toUser(res), ready: true });
     }
     return res;
@@ -58,14 +89,14 @@ export function useUser() {
   const register = async (username, password) => {
     const res = await registerUser(username, password);
     if (res?.ok) {
-      sessionTouched = true;
+      noteAuthChange();
       emit({ user: toUser(res), ready: true });
     }
     return res;
   };
 
   const logout = async () => {
-    sessionTouched = true;
+    noteAuthChange();
     emit({ user: null, ready: true });
     await logoutUser();
   };
@@ -73,6 +104,7 @@ export function useUser() {
   const updateDisplayName = async (displayName) => {
     const res = await updateProfile(displayName);
     if (res?.ok) emit({ user: toUser(res) });
+    else if (res?.status === 401) refreshSession({ force: true });
     return res;
   };
 

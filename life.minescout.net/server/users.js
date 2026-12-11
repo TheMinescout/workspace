@@ -78,8 +78,43 @@ export function applyDisplayDefaults(users) {
   return changed;
 }
 
+// Vault progress lives on the user record, so a merge has to carry it over.
+// Levels take the best of both accounts; counters add up; files are a union.
+export function mergeVaultProgress(target, source) {
+  const hasTarget = target && typeof target === "object" && !Array.isArray(target);
+  const hasSource = source && typeof source === "object" && !Array.isArray(source);
+  if (!hasTarget && !hasSource) return null;
+
+  const base = hasTarget ? target : {};
+  const extra = hasSource ? source : {};
+  const level = Math.max(countOf(base.level), countOf(extra.level));
+  const highestLevel = Math.max(level, countOf(base.highestLevel), countOf(extra.highestLevel));
+  const unlockedFiles = new Set();
+  for (const list of [base.unlockedFiles, extra.unlockedFiles]) {
+    if (!Array.isArray(list)) continue;
+    for (const file of list) if (typeof file === "string" && file) unlockedFiles.add(file);
+  }
+
+  const merged = {
+    ...extra,
+    ...base,
+    level,
+    highestLevel,
+    unlockedFiles: [...unlockedFiles],
+  };
+  for (const key of ["hacksCompleted", "hacksWon", "hacksLost"]) {
+    merged[key] = countOf(base[key]) + countOf(extra[key]);
+  }
+  return merged;
+}
+
+function countOf(value) {
+  const n = Number.parseInt(value, 10);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
 // Fold one account into another so a person can sign in with several emails.
-// The merged account's comments and votes move to the canonical username.
+// The merged account's comments, votes and vault progress move to the canonical username.
 export function mergeAccount(users, comments, ratings, canonicalName, mergedName) {
   const list = Array.isArray(users) ? users : [];
   const canonicalIndex = list.findIndex(u => u.username === canonicalName);
@@ -100,6 +135,8 @@ export function mergeAccount(users, comments, ratings, canonicalName, mergedName
   if (!cleanDisplayName(canonical.displayName)) {
     canonical.displayName = cleanDisplayName(merged.displayName);
   }
+  const vault = mergeVaultProgress(canonical.vault, merged.vault);
+  if (vault) canonical.vault = vault;
 
   const movedNames = new Set([merged.username, ...mergedAliases]);
   const nextUsers = list

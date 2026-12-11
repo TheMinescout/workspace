@@ -8,6 +8,7 @@ import {
   findUserByLogin,
   localPart,
   mergeAccount,
+  mergeVaultProgress,
   normalizeAliases,
   resolveDisplayName,
 } from "../server/users.js";
@@ -95,6 +96,37 @@ test("mergeAccount folds an account, its comments and its votes into one user", 
   assert.deepEqual(result.ratings["a-post"].votes, { "dad@home.test": "up", "mom@home.test": "down" });
   assert.equal(result.ratings["a-post"].up, 1);
   assert.equal(result.ratings["a-post"].down, 1);
+});
+
+test("mergeAccount transfers vault progress to the canonical account", () => {
+  const users = [
+    {
+      username: "dad@home.test",
+      vault: { level: 2, highestLevel: 3, unlockedFiles: ["first.txt"], hacksCompleted: 2, hacksWon: 1, hacksLost: 1 },
+    },
+    {
+      username: "dad@work.test",
+      vault: { level: 5, highestLevel: 5, unlockedFiles: ["second.txt", "first.txt"], hacksCompleted: 4, hacksWon: 3, hacksLost: 1 },
+    },
+  ];
+
+  const result = mergeAccount(users, [], {}, "dad@home.test", "dad@work.test");
+
+  assert.deepEqual(result.users[0].vault, {
+    level: 5,
+    highestLevel: 5,
+    unlockedFiles: ["first.txt", "second.txt"],
+    hacksCompleted: 6,
+    hacksWon: 4,
+    hacksLost: 2,
+  });
+});
+
+test("mergeVaultProgress copies a vault when the target has none", () => {
+  const source = { level: 4, highestLevel: 4, unlockedFiles: ["x.txt"], hacksCompleted: 1, hacksWon: 1, hacksLost: 0 };
+  assert.deepEqual(mergeVaultProgress(null, source), source);
+  assert.equal(mergeVaultProgress(null, null), null);
+  assert.deepEqual(mergeVaultProgress({ level: "3" }, { unlockedFiles: "bad" }).unlockedFiles, []);
 });
 
 test("mergeAccount refuses a missing or identical account", () => {
