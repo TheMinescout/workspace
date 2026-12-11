@@ -1431,6 +1431,23 @@ export default defineConfig(({ mode }) => {
   return {
     base,
     plugins: [react(), apiPlugin(env, appDir)],
+    // A cold Vite dep scan can briefly hand a module a null React namespace,
+    // which surfaces as "Cannot read properties of null (reading 'useState')".
+    // Pre-bundle the React entry points and force one copy for the dev server.
+    resolve: {
+      dedupe: ["react", "react-dom"],
+    },
+    optimizeDeps: {
+      include: [
+        "react",
+        "react-dom",
+        "react-dom/client",
+        "react/jsx-runtime",
+        "react/jsx-dev-runtime",
+        "react-router",
+        "react-router-dom",
+      ],
+    },
     server: {
       port: 3000,
       // Behind nginx the dev server only needs to listen locally; override with DEV_HOST if needed.
