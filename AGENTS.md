@@ -53,7 +53,8 @@ the first fails, so one red stage cannot hide the other. The suites are
 hermetic: they build their own fixtures under the OS temp directory instead of
 reading `.grok/app-env.json`, `.env` or `src/lib/og/site.json`, so they pass on a
 fresh clone and in CI. The app suites cover product data, the auth gate identity,
-SEO and the order-delivery queue (`src/lib/requests.test.ts`).
+SEO, the connector `app-data` client and the order-delivery queue
+(`src/lib/requests.test.ts`).
 
 ### Stack and layout
 
@@ -81,12 +82,16 @@ SEO and the order-delivery queue (`src/lib/requests.test.ts`).
 - `chop-lab.com/AGENTS.md` is the **App Builder sandbox contract** — read it
   before large changes. It owns the preview/port/branding rules.
 - Never put `og:*` or `twitter:card` tags in a route `head()`. The platform PWA
-  injector (`scripts/grok-pwa-plugin.mjs`, constants in `grok-pwa-shared.mjs`)
-  **strips and rewrites** them on every response. Share-card `og:title` comes
-  from `src/lib/og/site.json` (currently pinned to "The Chop Lab"), falling back
-  to the document `<title>` only when that file has no title; `og:description`
-  comes from `site.description`. So a per-page document `<title>` is safe to set
-  but does not drive the share card while `site.json` pins the title.
+  injector **strips and rewrites** them on every response, in two halves that
+  share `scripts/grok-pwa-shared.mjs`: the dev Vite plugin
+  (`scripts/grok-pwa-plugin.mjs`) and the deployed Nitro middleware
+  (`server/middleware/grok-pwa.ts`, auto-registered because `vite.config.ts` sets
+  `serverDir: "./server"`). Change the rule in the shared module, not one half.
+  Share-card `og:title` comes from `src/lib/og/site.json` (currently pinned to
+  "The Chop Lab"), falling back to the document `<title>` only when that file
+  has no title; `og:description` comes from `site.description`. So a per-page
+  document `<title>` is safe to set but does not drive the share card while
+  `site.json` pins the title.
 - Keep the `0.0.0.0:8080` dev / `127.0.0.1:8081` preview port contract and
   `PreviewHostBridge` intact.
 
@@ -123,7 +128,8 @@ or EmailJS to send any more.
 
 - `life.minescout.net` runs the relay: `POST /api/mail` (`server/mail.js`,
   mounted in `vite.config.js`). It owns every template, every recipient and the
-  rate limits. The three static sites post form fields to it and never name a
+  rate limits. The static sites (`minescout.net`, `beta.minescout.net`) and
+  Life's own feature-request form post form fields to it and never name a
   recipient — an endpoint that emails a browser-chosen address is an open spam
   relay, and Gmail would suspend the account.
 - `chop-lab.com/` sends in-process (`src/lib/studio-mail.ts`) because its order
@@ -243,25 +249,28 @@ the clients have to match its contract:
   q, a, `<html>`)` call at the bottom of the file. `registerPost` only defines
   the view when `isReleased(date)` is true, so a future date makes the post
   invisible on the index *and* 404 on direct navigation.
-- A new post needs four things to be complete: an entry in `BLOG_POSTS`, a
-  matching `registerPost` call, a tag colour in `main.css` (`.tag-*`, which
-  is duplicated in two blocks — update both), and a `<url>` in
-  `public/sitemap.xml`. The sitemap has a `<!-- Blog Posts -->` block at the end
-  listing every post; `scripts/blog-posts.test.mjs` fails if a post in
+- A new post needs three hand-written things: an entry in `BLOG_POSTS`, a
+  matching `registerPost` call, and a tag colour in `main.css` (`.tag-*`, which
+  is duplicated in two blocks — update both). Then run
+  `npm run seo:build:write`, which prerenders the page and rewrites the
+  generated `<!-- Blog Posts -->` block of `public/sitemap.xml`; never add a
+  post's `<url>` by hand. `scripts/blog-posts.test.mjs` fails if a post in
   `BLOG_POSTS` has no sitemap entry.
 - A **scheduled** post is one whose `registerPost` date is in the future:
   `registerPost` skips the view, so the post is missing from the index *and*
   404s on direct navigation until the date arrives. `BLOG_POSTS` is ordered
   newest first and `featured: true` must sit on the newest entry —
   `buildBlogIndex` falls back to the newest *released* post, so the Latest badge
-  is right before and after a release. `scripts/blog-posts.test.mjs` covers the
-  scheduled posts (Nov 27, Dec 4, Dec 11 2026) by importing `views.js` in a child
-  process with `Date` pinned (`viewsAt(iso)`), which is the only way to observe a
-  gated post without waiting for the calendar.
-- A post that needs its own document title/description gets a `PAGE_META` entry
-  keyed by its href. Note that this also applies on the 404 render before the
-  post releases, so the title/description are public early even though the body
-  is not.
+  is right before and after a release. `scripts/blog-posts.test.mjs` exercises
+  that gating on the three posts released Nov 27, Dec 4 and Dec 11 2026 by
+  importing `views.js` in a child process with `Date` pinned (`viewsAt(iso)`),
+  which is the only way to observe a gated post without waiting for the
+  calendar.
+- A post that needs its own document title/description gets an entry in
+  `seo/overrides.json` keyed by its href (see the SEO section below). The
+  prerendered head is written before the post releases, so its title and
+  description are public early even though the page renders the 404 view;
+  scheduled posts are `noindex` until release.
 - Prices quoted in a post must match `views['/studio/pricing']` — that page is
   the source of truth for what the studio charges. The test suite reads the tier
   and monthly prices out of it and fails if the e-commerce post stops mentioning
@@ -284,7 +293,8 @@ the clients have to match its contract:
   `minescout.net/`; `scripts/blog-posts.test.mjs` asserts every index entry has a
   view, that scheduled posts stay out of the sitemap until release, that the new
   posts are released, and that the e-commerce post's prices trace back to the
-  pricing page.
+  pricing page. The same run covers the SEO metadata, the studio pages, the
+  `/ai/` redirect map, the resume and the typing page.
 
 ## SEO metadata for minescout.net (`minescout.net/seo/`)
 
@@ -318,6 +328,10 @@ npm run icons                  # regenerate icons + share card
   no page is a build error, so stale overrides cannot linger.
 - **Standalone HTML pages** keep their own head tags in the file; the manifest
   records them and `seo:check` fails when the two disagree.
+- Legacy `/ai/*` URLs are a 301 map, not pages: `seo/legacy-redirects.json` is
+  the source of truth and the `minescout.net` block of `my-sites.conf` serves
+  it. `scripts/redirects.test.mjs` fails when the two drift, when a target is
+  not a discovered page, or when a redirect chains.
 - **Never edit `public/seo/manifest.json` or the prerendered
   `public/<path>/index.html` by hand** — both are generated, and `seo:check`
   fails when they are stale. `public/index.html` stays the shell and is not
@@ -385,6 +399,10 @@ npm run check    # lint (oxlint) + build + tests + render and MCP smoke
   acting once React has painted (`root.firstElementChild`), or a routine
   background-request rejection wipes the whole rendered app. `scripts/smoke.mjs`
   guards both this and the unknown-id path.
+- Keep `resolve.dedupe` and `optimizeDeps.include` for React and React Router in
+  `vite.config.js`. A cold Vite dependency scan can otherwise hand a module a
+  null React namespace ("Cannot read properties of null (reading 'useState')");
+  when it shows up, clear `node_modules/.vite` and restart the dev server.
 - `src/data/` matches the `data/` rule in `life.minescout.net/.gitignore`, but
   `src/data/posts.js` is tracked. Naming that path explicitly (`git add
   src/data/posts.js`) is refused as ignored; stage it with `git add -u` (or
@@ -422,9 +440,9 @@ npm run check    # lint (oxlint) + build + tests + render and MCP smoke
   The shared session snapshot revalidates on mount and tab focus, so a sign-out
   in another tab clears the controls. `jordan@e-carleton` defaults to "Dad"
   while it has no stored name.
-- `npm test` runs `node --test scripts/*.test.mjs` (the scheduling, post-body
-  sanitizer and user/display-name unit tests). `npm run check` chains lint,
-  build, test, render smoke, and the MCP smoke.
+- `npm test` runs `node --test scripts/*.test.mjs` (the scheduling, content,
+  mail, security, users/display-name and title-image renderer unit tests).
+  `npm run check` chains lint, build, test, render smoke, and the MCP smoke.
 - The MCP server (`server/mcp.js`) also renders **title images**: the
   `create_title_image` tool (and the `titleImage` option on `create_post` /
   `update_post`) builds a 1600x900 card and saves it as the post hero. There is
@@ -480,12 +498,13 @@ tests in `minescout.net/scripts/`). The `chop-lab` job runs `npm ci`,
 `scripts/run-tests.mjs` discovers every test file itself and fails when a stage
 finds none, so a glob that stops matching cannot pass as a green run. The build
 step pins `DATABASE_URL` empty because `npm run build` runs `db:migrate`.
-`chop-lab.com/package-lock.json` must be committed in the shape npm 10.9.9
-(what Node 22 ships) writes it. npm 10 and npm 12 disagree about
+Both `npm ci` lockfiles — `chop-lab.com/package-lock.json` and
+`life.minescout.net/package-lock.json` — must stay in the shape npm 10.9.9
+(what Node 22 ships) writes. In chop-lab, npm 10 and npm 12 disagree about
 `node_modules/nitro/node_modules/lru-cache`, an optional peer of Nitro's nested
 `unstorage`: npm 12 omits it, and npm 10 then fails `npm ci` with
 `Missing: lru-cache@11.5.3 from lock file`. Regenerate with
-`npx npm@10.9.9 install --package-lock-only` from `chop-lab.com/` and never
+`npx npm@10.9.9 install --package-lock-only` from the site directory and never
 commit a lockfile rewritten by a newer npm; never swap CI to `npm install`.
 `pages.yml` publishes a static
 Life preview to GitHub Pages — its API routes are dev-server-only, so comments,
@@ -498,10 +517,11 @@ stop to ask first.
 
 Shallow clone — run `git fetch --unshallow` before anything needing full history.
 Build output and dependencies are not source: `life.minescout.net/` gitignores
-its `node_modules/` and `dist/`, and `chop-lab.com/.vercel/` plus
-`chop-lab.com/node_modules/.nitro/` (written by `npm run build`) are untracked.
+its `node_modules/` and `dist/`, while `chop-lab.com/.vercel/` and
+`chop-lab.com/node_modules/.nitro/` (written by `npm run build`) are untracked
+and **not gitignored** — never `git add .` in `chop-lab.com/` after a build.
 `chop-lab.com/node_modules/` is committed in git anyway, so an install there
-dirties thousands of files — do not stage them.
+dirties thousands of files — do not stage them either.
 
 The `origin` remote's embedded token can go stale; if a push prompts for a
 password, reset the remote to use `$GITHUB_TOKEN`:
