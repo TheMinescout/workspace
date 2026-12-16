@@ -516,7 +516,7 @@ export const views = {
         <div class="ai-section-label">Specialist Services</div>
         <div class="ai-features">
           <a href="/studio/local-web-design" class="ai-feature"><div class="ai-feature-icon">📍</div><div><div class="ai-feature-title">Local Web Design</div><div class="ai-feature-desc">Fast, custom websites for small businesses in Sammamish, Issaquah, Redmond, and Bellevue, with pricing from $750.</div></div><span class="ai-feature-badge badge-live">Service</span></a>
-          <a href="/studio/custom-storefronts" class="ai-feature"><div class="ai-feature-icon">🛒</div><div><div class="ai-feature-title">Custom E-Commerce Storefronts</div><div class="ai-feature-desc">Configurators, live unit toggles, and checkout or invoicing flows without monthly platform fees.</div></div><span class="ai-feature-badge badge-live">Service</span></a>
+          <a href="/studio/custom-storefronts" class="ai-feature"><div class="ai-feature-icon">🛒</div><div><div class="ai-feature-title">Custom E-Commerce Storefronts</div><div class="ai-feature-desc">Configurators, live unit toggles, and checkout wired to your own payment provider &mdash; no monthly platform fees, and no payments handled by me.</div></div><span class="ai-feature-badge badge-live">Service</span></a>
           <a href="/studio/student-nonprofit" class="ai-feature"><div class="ai-feature-icon">🎓</div><div><div class="ai-feature-title">Students, Clubs &amp; Nonprofits</div><div class="ai-feature-desc">Discounted custom websites from $250 for student organizations, robotics teams, scouts, and community nonprofits.</div></div><span class="ai-feature-badge badge-live">Service</span></a>
         </div>
         
@@ -528,6 +528,11 @@ export const views = {
         <div class="ai-callout">
           <div class="ai-callout-title">🛡️ Clear Ownership.</div>
           <div class="ai-callout-desc">You own your domain, branding, and content. Minescout licenses the software that powers your site, allowing continuous improvements and lightning-fast support. It feels intentional, never restrictive.</div>
+        </div>
+
+        <div class="ai-callout" style="border-left-color: var(--accent);">
+          <div class="ai-callout-title">💳 Payments are not handled by Minescout Studio.</div>
+          <div class="ai-callout-desc">I do not process, collect, hold, or pass on payments for your business, and payment processing is not a standard Studio service. Taking card details brings legal obligations and security requirements &mdash; card-data rules, refunds, chargebacks, fraud risk, and tax &mdash; that belong with a dedicated payment provider. If your site needs to sell something, checkout is set up in <strong style="color:var(--fg);">your own account</strong> with a provider such as Stripe, in your name. I can wire the integration into the site; the money never passes through me. <a href="/studio/legal" style="color:var(--accent);">Read how payments work &rarr;</a></div>
         </div>
         
         <div class="ai-cta-group" style="margin-bottom: 3rem;">
@@ -594,11 +599,11 @@ export const views = {
 
         <div class="ai-section-label">Other services</div>
         <div class="ai-features">
-          <a href="/studio/custom-storefronts" class="ai-feature"><div class="ai-feature-icon">🛒</div><div><div class="ai-feature-title">Custom e-commerce storefronts</div><div class="ai-feature-desc">Configurators, live unit toggles, and checkout flows without monthly platform fees.</div></div><span class="ai-feature-badge badge-node">Service</span></a>
+          <a href="/studio/custom-storefronts" class="ai-feature"><div class="ai-feature-icon">🛒</div><div><div class="ai-feature-title">Custom e-commerce storefronts</div><div class="ai-feature-desc">Configurators, live unit toggles, and checkout wired to your own payment provider, without monthly platform fees.</div></div><span class="ai-feature-badge badge-node">Service</span></a>
           <a href="/studio/student-nonprofit" class="ai-feature"><div class="ai-feature-icon">🎓</div><div><div class="ai-feature-title">Students, clubs &amp; nonprofits</div><div class="ai-feature-desc">Discounted custom websites from $250 for student organizations and community groups.</div></div><span class="ai-feature-badge badge-node">Service</span></a>
         </div>
 
-        <p class="ai-disclaimer">Minescout Studio is operated by <a href="/">Thomas Carleton</a> in Sammamish, Washington. Serving Sammamish, Issaquah, Redmond, Bellevue, and the wider Eastside.</p>
+        <p class="ai-disclaimer">Minescout Studio is operated by <a href="/">Thomas Carleton</a> in Sammamish, Washington. Serving Sammamish, Issaquah, Redmond, Bellevue, and the wider Eastside. Minescout Studio does not process or handle payments &mdash; <a href="/studio/legal" style="color:var(--accent);">how payments work</a>.</p>
       </div>
     </div>
   `,
@@ -608,7 +613,12 @@ export const views = {
         <p class="ai-eyebrow">Minescout Studio &middot; Storefronts</p>
         <h1 class="ai-title">Custom e-commerce storefronts built for speed and zero platform bloat.</h1>
 
-        <p class="ai-lead">Platform subscriptions are easy to start and expensive to leave. I build storefronts as custom code instead: fast pages, a product model that matches how you actually sell, and checkout or invoicing that fits the business &mdash; without a monthly platform fee stacked on top of every transaction.</p>
+        <p class="ai-lead">Platform subscriptions are easy to start and expensive to leave. I build storefronts as custom code instead: fast pages, a product model that matches how you actually sell, and checkout or invoicing wired to your own payment provider &mdash; without a monthly platform fee stacked on top of every transaction.</p>
+
+        <div class="ai-callout" style="border-left-color: var(--accent);">
+          <div class="ai-callout-title">💳 Payments are not handled by Minescout Studio.</div>
+          <div class="ai-callout-desc">I do not process, collect, hold, or pass on payments for your business. Payment handling is not a standard Studio service, because taking card details brings legal obligations and security requirements &mdash; card-data rules, refunds, chargebacks, fraud risk, and tax &mdash; that belong with a dedicated payment provider. A storefront I build takes money through <strong style="color:var(--fg);">your own account</strong> with a provider such as Stripe, in your name. I can wire the integration; the money never passes through me. <a href="/studio/legal" style="color:var(--accent);">Read how payments work &rarr;</a></div>
+        </div>
 
         <div class="ai-stats">
           <div class="ai-stat"><span class="ai-stat-val">0<em>%</em></span><span class="ai-stat-label">Platform cut</span></div>
@@ -627,7 +637,7 @@ export const views = {
         <div class="ai-features">
           <div class="ai-feature"><div class="ai-feature-icon">🎛️</div><div><div class="ai-feature-title">Interactive configurators</div><div class="ai-feature-desc">Customers pick a product, choose a texture or option, and enter their own dimensions. The form validates the specification instead of guessing at a variant.</div></div><span class="ai-feature-badge badge-live">Core</span></div>
           <div class="ai-feature"><div class="ai-feature-icon">📐</div><div><div class="ai-feature-title">Live unit toggles</div><div class="ai-feature-desc">Lengths are stored canonically in millimetres and converted at render time, so switching between mm and inches re-renders every measurement at once without losing precision.</div></div><span class="ai-feature-badge badge-live">Core</span></div>
-          <div class="ai-feature"><div class="ai-feature-icon">🧾</div><div><div class="ai-feature-title">Checkout and invoicing that fit</div><div class="ai-feature-desc">Card checkout through Stripe, or a quote-and-invoice flow for made-to-order work. You pay processor fees, not a platform tax on every sale.</div></div><span class="ai-feature-badge badge-live">Core</span></div>
+          <div class="ai-feature"><div class="ai-feature-icon">🧾</div><div><div class="ai-feature-title">Checkout wired to your own provider</div><div class="ai-feature-desc">Card checkout through your own Stripe (or equivalent) account, or a quote-and-invoice flow for made-to-order work. You pay processor fees directly, not a platform tax on every sale &mdash; and the Studio never processes or holds the money.</div></div><span class="ai-feature-badge badge-live">Core</span></div>
           <div class="ai-feature"><div class="ai-feature-icon">🗂️</div><div><div class="ai-feature-title">A catalog you own</div><div class="ai-feature-desc">Product data lives with the site, versioned and typed. Adding an item is a simple form, not a plugin update that breaks the theme.</div></div><span class="ai-feature-badge badge-live">Core</span></div>
         </div>
 
@@ -644,7 +654,7 @@ export const views = {
             <div style="font-size:0.8rem;color:var(--muted);line-height:1.6;">Everything in Business plus a custom AI assistant, knowledge base, automation, and a dashboard.</div>
           </div>
         </div>
-        <p style="font-size:0.85rem;color:var(--muted);line-height:1.8;margin-bottom:2.5rem;">Optional hosting and support run <strong style="color:var(--fg);">$15&ndash;$75 / month</strong>, and none of it is required &mdash; you can host the store yourself. A configurator or quote flow is what moves the estimate above the tier floor, not the number of pages. <a href="/studio/pricing" style="color:var(--accent);">See the full pricing page &rarr;</a></p>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.8;margin-bottom:2.5rem;">Optional hosting and support run <strong style="color:var(--fg);">$15&ndash;$75 / month</strong>, and none of it is required &mdash; you can host the store yourself. A configurator or quote flow is what moves the estimate above the tier floor, not the number of pages. Payment processing is not included in any tier: it is set up separately in your own provider account. <a href="/studio/pricing" style="color:var(--accent);">See the full pricing page &rarr;</a></p>
 
         <div class="ai-section-label">Ready when you are</div>
         <p class="ai-lead" style="margin-bottom:1.5rem;">Tell me what you sell, which products need configuration, and who will add new products after launch. Those three answers move the quote more than anything else.</p>
@@ -659,7 +669,7 @@ export const views = {
           <a href="/studio/student-nonprofit" class="ai-feature"><div class="ai-feature-icon">🎓</div><div><div class="ai-feature-title">Students, clubs &amp; nonprofits</div><div class="ai-feature-desc">Discounted custom websites from $250 for student organizations and community groups.</div></div><span class="ai-feature-badge badge-node">Service</span></a>
         </div>
 
-        <p class="ai-disclaimer">Minescout Studio is operated by <a href="/">Thomas Carleton</a>. The Chop Lab storefront at <a href="https://chop-lab.com" target="_blank" rel="noopener">chop-lab.com</a> is live, and the build is documented in the <a href="/blog/chop-lab-storefront.html">case study</a>.</p>
+        <p class="ai-disclaimer">Minescout Studio is operated by <a href="/">Thomas Carleton</a>. The Chop Lab storefront at <a href="https://chop-lab.com" target="_blank" rel="noopener">chop-lab.com</a> is live, and the build is documented in the <a href="/blog/chop-lab-storefront.html">case study</a>. Minescout Studio does not process or handle payments &mdash; <a href="/studio/legal">how payments work</a>.</p>
       </div>
     </div>
   `,
@@ -681,7 +691,7 @@ export const views = {
         <div class="ai-features">
           <div class="ai-feature"><div class="ai-feature-icon">🎨</div><div><div class="ai-feature-title">A custom design, not a template</div><div class="ai-feature-desc">Your club&rsquo;s colors, logo, and photos in a layout built for its actual content &mdash; not a generic theme with the name swapped in.</div></div><span class="ai-feature-badge badge-live">Included</span></div>
           <div class="ai-feature"><div class="ai-feature-icon">📱</div><div><div class="ai-feature-title">Mobile-first pages</div><div class="ai-feature-desc">Members and parents will open the site on a phone. Everything is readable and tappable without pinch-zooming.</div></div><span class="ai-feature-badge badge-live">Included</span></div>
-          <div class="ai-feature"><div class="ai-feature-icon">✉️</div><div><div class="ai-feature-title">Join, contact, and sign-up forms</div><div class="ai-feature-desc">A working form for new members, volunteers, or donations that sends to an inbox you actually check.</div></div><span class="ai-feature-badge badge-live">Included</span></div>
+          <div class="ai-feature"><div class="ai-feature-icon">✉️</div><div><div class="ai-feature-title">Join, contact, and sign-up forms</div><div class="ai-feature-desc">A working form for new members, volunteers, or donations that sends to an inbox you actually check. Any donation link points to your own payment provider &mdash; the Studio does not handle the money.</div></div><span class="ai-feature-badge badge-live">Included</span></div>
           <div class="ai-feature"><div class="ai-feature-icon">🔍</div><div><div class="ai-feature-title">SEO basics and fast hosting</div><div class="ai-feature-desc">Clean titles, a sitemap, and edge hosting so the site shows up in search and opens instantly on event day.</div></div><span class="ai-feature-badge badge-live">Included</span></div>
         </div>
 
@@ -710,10 +720,10 @@ export const views = {
         <div class="ai-section-label">Other services</div>
         <div class="ai-features">
           <a href="/studio/local-web-design" class="ai-feature"><div class="ai-feature-icon">📍</div><div><div class="ai-feature-title">Local web design</div><div class="ai-feature-desc">Fast, custom websites for Sammamish and Eastside small businesses, from $750.</div></div><span class="ai-feature-badge badge-node">Service</span></a>
-          <a href="/studio/custom-storefronts" class="ai-feature"><div class="ai-feature-icon">🛒</div><div><div class="ai-feature-title">Custom e-commerce storefronts</div><div class="ai-feature-desc">Configurators, live unit toggles, and checkout flows without monthly platform fees.</div></div><span class="ai-feature-badge badge-node">Service</span></a>
+          <a href="/studio/custom-storefronts" class="ai-feature"><div class="ai-feature-icon">🛒</div><div><div class="ai-feature-title">Custom e-commerce storefronts</div><div class="ai-feature-desc">Configurators, live unit toggles, and checkout wired to your own payment provider, without monthly platform fees.</div></div><span class="ai-feature-badge badge-node">Service</span></a>
         </div>
 
-        <p class="ai-disclaimer">Minescout Studio is operated by <a href="/">Thomas Carleton</a>, a student developer in Sammamish, Washington. The student and nonprofit program is limited to a few projects each semester.</p>
+        <p class="ai-disclaimer">Minescout Studio is operated by <a href="/">Thomas Carleton</a>, a student developer in Sammamish, Washington. The student and nonprofit program is limited to a few projects each semester. Minescout Studio does not process or handle payments &mdash; <a href="/studio/legal" style="color:var(--accent);">how payments work</a>.</p>
       </div>
     </div>
   `,
@@ -860,7 +870,7 @@ export const views = {
       <div class="page-content legal-wrap">
         <p class="page-label">Minescout Studio</p>
         <h1 class="page-title">How Studio Works</h1>
-        <p class="legal-updated">Transparency &amp; service information · Last reviewed November 18, 2026</p>
+        <p class="legal-updated">Transparency &amp; service information · Last reviewed December 16, 2026</p>
 
         <div class="legal-section" style="--d:0.28s;">
           <div class="legal-section-title">A note about this page</div>
@@ -880,6 +890,13 @@ export const views = {
           <p class="legal-body">Projects may include website design and development, site rebuilds, hosting or deployment setup, AI-assisted features, integrations, and related technical work. The exact work depends on the project.</p>
           <p class="legal-body">Before starting a build, we should discuss what is included, what is not included, the expected timeline, pricing (if any), who supplies content and accounts, and how changes or ongoing support will be handled. A quote or conversation is an estimate of the proposed work, not a promise of results.</p>
           <p class="legal-body">Websites depend on hosting providers, networks, browsers, APIs, and other services outside my direct control. I aim to build and maintain projects carefully, but uninterrupted availability, specific search rankings, traffic, sales, lead volume, or business outcomes cannot be guaranteed.</p>
+        </div>
+
+        <div class="legal-section" style="--d:0.44s;">
+          <div class="legal-section-title">Payments are not handled by Minescout Studio</div>
+          <p class="legal-body">Minescout Studio does not process, collect, hold, or forward payments for a client's business, and payment processing is not a standard service I offer. Handling payments brings legal obligations and security requirements—card-network and card-data rules, refunds, chargebacks, fraud risk, and tax reporting—that belong with a dedicated payment provider rather than with a small web studio.</p>
+          <p class="legal-body">Where a site needs to accept payments, checkout should run through the client's own account with a provider such as Stripe, in the client's name, so money moves directly between the customer and the client. I can build the integration into the site, but I do not become a party to the transaction and never take custody of the funds. Any arrangement beyond wiring that integration would have to be discussed and agreed separately, in writing, before any work begins.</p>
+          <p class="legal-body">For the same reason, please do not send card numbers, bank details, or other payment credentials through a Studio form, email, or AI tool. Those details should stay inside your payment provider's own secure interface.</p>
         </div>
 
         <div class="legal-section" style="--d:0.46s;">
@@ -907,9 +924,9 @@ export const views = {
         </div>
 
         <div class="legal-section" style="--d:0.64s;">
-          <div class="legal-section-title">Pricing, payments &amp; ongoing support</div>
+          <div class="legal-section-title">Pricing &amp; ongoing support</div>
           <p class="legal-body">Pricing depends on the requested work and any ongoing services. A specific quote should explain the proposed price and what it covers. Do not assume that a price shown for one package or project automatically applies to another.</p>
-          <p class="legal-body">Payment timing, deposits, subscriptions, refunds, cancellation, hosting, maintenance, and support arrangements should be discussed for the particular project before anyone commits. Unless we separately agree otherwise, this page does not create a payment obligation or a subscription.</p>
+          <p class="legal-body">Payment timing, deposits, subscriptions, refunds, cancellation, hosting, maintenance, and support arrangements should be discussed for the particular project before anyone commits. Unless we separately agree otherwise, this page does not create a payment obligation or a subscription. Fees for Studio work are separate from any payment processing on your own site, which is covered in the payments section above.</p>
         </div>
 
         <div class="legal-section" style="--d:0.7s;">
@@ -1517,6 +1534,10 @@ export const views = {
           </div>
         </div>
 
+        <p style="font-size:0.8rem;color:var(--muted);line-height:1.7;text-align:center;max-width:640px;margin:1.25rem auto 1.75rem;opacity:0;animation:fadeUp 0.5s ease 0.18s forwards;">
+          Prices on this page are Studio fees only. Minescout Studio does not process or handle payments for your business &mdash; <a href="/studio/legal" style="color:var(--accent);">how payments work</a>.
+        </p>
+
         <div class="pricing-wrap" style="margin: 0 auto; max-width: 850px;">
 
           <div class="tiers">
@@ -1647,6 +1668,11 @@ export const views = {
           </div>
         </div>
 
+        <div class="ai-callout" style="border-left-color: var(--accent); opacity:0; animation:fadeUp 0.5s ease 0.49s forwards;">
+          <div class="ai-callout-title">💳 Payments are not handled by Minescout Studio.</div>
+          <div class="ai-callout-desc">Studio fees are invoiced directly, but I do not process, collect, hold, or pass on payments for your business, and payment processing is not included in any tier or care plan. Taking card details brings legal obligations and security requirements &mdash; card-data rules, refunds, chargebacks, fraud risk, and tax &mdash; that belong with a dedicated payment provider. If your site needs to sell something, checkout runs through <strong style="color:var(--fg);">your own account</strong> with a provider such as Stripe, in your name. I can wire the integration; the money never passes through me. <a href="/studio/legal" style="color:var(--accent);">Read how payments work &rarr;</a></div>
+        </div>
+
         <div class="pricing-section-label" style="--ad:0.5s;">Not sure what plan?</div>
         <div style="font-size:0.78rem;color:var(--muted);line-height:1.7;margin-bottom:1.25rem;">
           Take a quick quiz to find the best fit for your business.
@@ -1719,6 +1745,7 @@ export const views = {
 
         <p class="pricing-disclaimer">
           Minescout Studio is operated by Thomas Carleton, a student developer in Sammamish, WA.
+          Minescout Studio does not process or handle payments for client businesses.
           <a href="/contact">Questions? Reach out directly.</a>
         </p>
 
