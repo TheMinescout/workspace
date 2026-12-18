@@ -109,6 +109,7 @@ function PrintingPage() {
           <div className="relative min-h-72 lg:min-h-full">
             <img
               src="/images/printer-action.jpg"
+              loading="eager"
               alt="A desktop 3D printer running a custom prototyping job in the Chop Lab"
               width={1536}
               height={1024}

@@ -61,6 +61,8 @@ export function UserButton() {
       {user.profileImageUrl ? (
         <img
           src={user.profileImageUrl}
+          loading="lazy"
+          decoding="async"
           alt=""
           className="h-8 w-8 rounded-full object-cover"
         />

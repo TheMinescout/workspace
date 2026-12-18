@@ -76,6 +76,17 @@ SEO, the connector `app-data` client and the order-delivery queue
   `image` (primary) and `gallery` (detail-page shots, first entry is the hero).
 - Design tokens are in `src/styles.css` (`--color-bg`, `--color-primary`,
   `shadow-lift`, `rise-in`). Fonts: Fraunces (display) + Instrument Sans.
+- The chop preview's typeface examples (`src/components/chop-preview.tsx`) prefer
+  the named Windows face, then fall back to a metric-compatible open webfont —
+  Carlito, Caladea, Gelasio, Tinos, EB Garamond, Fira Sans, Inconsolata, Anton,
+  Comic Neue — requested in `__root.tsx` with an uppercase/digit `text=` subset.
+  Keep the subset and the picker's `CHOP_FONTS` labels in step: without the
+  fallback face the examples collapse to one system fallback off Windows.
+- Chop face diameter: `src/lib/chop.ts` owns the 20–60 mm range (40 mm
+  default), `clampDiameter()` and `layerPitchFor()`. The configurator and both
+  chop product pages use `src/components/diameter-control.tsx`; the product
+  page carries the chosen value into `/configure` as `?diameter=`. Keep the
+  value canonical in millimetres and render it through `useLength`/`Length`.
 
 ### Platform constraints (do not break)
 

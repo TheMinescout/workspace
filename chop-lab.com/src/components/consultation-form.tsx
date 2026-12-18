@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, ChevronLeft, ChevronRight, Upload } from "lucide-react";
-import { ChopPreview, CHOP_FONTS, type ChopFontId } from "@/components/chop-preview";
+import { ChopPreview, CHOP_FONTS, MAX_MARK_LENGTH, type ChopFontId } from "@/components/chop-preview";
+import { DiameterControl } from "@/components/diameter-control";
 import { Length } from "@/components/length";
 import { TextureSwatch } from "@/components/texture-swatch";
 import { StlThumbnail } from "@/components/stl-thumbnail";
@@ -24,6 +25,7 @@ import {
   updateRequest,
   type LabRequest,
 } from "@/lib/requests";
+import { CHOP_DIAMETER, clampDiameter } from "@/lib/chop";
 import { TEXTURES, type TextureId } from "@/lib/textures";
 import { formatLength, trim, useLength } from "@/lib/units";
 import { cn, money, requestId } from "@/lib/utils";
@@ -131,6 +133,7 @@ type FormState = {
   handleColor: string;
   /** Canonical millimetres — display units are applied at render time. */
   lipMm: number;
+  diameterMm: number;
   thicknessMm: number;
   widthMm: number;
   quantity: number;
@@ -151,6 +154,7 @@ const empty: FormState = {
   customTexture: "",
   handleColor: "white",
   lipMm: 4,
+  diameterMm: CHOP_DIAMETER.initial,
   thicknessMm: 10,
   widthMm: 80,
   quantity: 1,
@@ -208,7 +212,15 @@ function LengthInput({
 
 function ProductThumb({ product, className }: { product: Product; className?: string }) {
   if (product.image) {
-    return <img src={product.image} alt="" className={cn("h-full w-full object-cover", className)} />;
+    return (
+      <img
+        src={product.image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={cn("h-full w-full object-cover", className)}
+      />
+    );
   }
   if (product.stlFile) {
     return <StlThumbnail url={product.stlFile} className={cn("h-full w-full object-cover", className)} />;
@@ -251,7 +263,8 @@ function Estimate({ product }: { product: Product }) {
       </dl>
       <p className="mt-4 text-xs leading-relaxed text-muted">
         Payment is not collected today. Thomas emails a final invoice once the CAD
-        is approved. Typical turnaround is 3–5 business days after that.
+        is approved; a larger face can add print time. Typical turnaround is 3–5
+        business days after that.
       </p>
     </aside>
   );
@@ -260,15 +273,18 @@ function Estimate({ product }: { product: Product }) {
 export function ConsultationForm({
   initialSlug,
   initialTexture,
+  initialDiameter,
 }: {
   initialSlug?: string;
   initialTexture?: TextureId;
+  initialDiameter?: number;
 }) {
   const [step, setStep] = useState(initialSlug ? 1 : 0);
   const [form, setForm] = useState<FormState>({
     ...empty,
     productSlug: initialSlug ?? "",
     texture: initialTexture ?? empty.texture,
+    diameterMm: clampDiameter(initialDiameter ?? empty.diameterMm),
   });
   const [error, setError] = useState("");
   const [done, setDone] = useState<LabRequest | null>(null);
@@ -325,6 +341,7 @@ export function ConsultationForm({
     if (product.kind === "chop") {
       s.Mark = form.mark || "—";
       s.Font = CHOP_FONTS.find((f) => f.id === form.markFont)?.label ?? form.markFont;
+      s["Face diameter"] = fmt(form.diameterMm);
       s["Handle color"] = HANDLE_COLORS.find((c) => c.id === form.handleColor)?.name ?? form.handleColor;
     }
     if (product.kind === "roller") {
@@ -638,7 +655,7 @@ export function ConsultationForm({
                     <Input
                       id="mark"
                       value={form.mark}
-                      maxLength={8}
+                      maxLength={MAX_MARK_LENGTH}
                       placeholder="TL"
                       onChange={(e) => patch({ mark: e.target.value })}
                     />
@@ -647,6 +664,11 @@ export function ConsultationForm({
                       impression issues. SVG, PNG, or PDF preferred for logos.
                     </p>
                   </div>
+                  <DiameterControl
+                    id="diameter"
+                    valueMm={form.diameterMm}
+                    onChangeMm={(mm) => patch({ diameterMm: mm })}
+                  />
                   <div className="space-y-2">
                     <Label>Handle color</Label>
                     <div className="flex flex-wrap gap-2">
@@ -679,6 +701,7 @@ export function ConsultationForm({
                   size="md"
                   className="mx-auto"
                   font={form.markFont}
+                  diameterMm={form.diameterMm}
                   interactive
                   onFontChange={(f) => patch({ markFont: f })}
                 />
@@ -952,7 +975,7 @@ export function ConsultationForm({
           </div>
         ) : null}
 
-        {error ? <p className="mt-4 text-sm text-primary">{error}</p> : null}
+        {error ? <p role="alert" className="mt-4 text-sm text-primary">{error}</p> : null}
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
           <Button
@@ -1075,9 +1098,9 @@ function FileDrop({
           }}
         />
       </label>
-      {error ? <p className="text-xs text-primary">{error}</p> : null}
+      {error ? <p role="alert" className="text-xs text-primary">{error}</p> : null}
       {skipped.length ? (
-        <p className="text-xs text-primary">
+        <p role="status" className="text-xs text-primary">
           {skipped.join(", ")} could not be attached — too large even after resizing.
           Email {STUDIO_EMAIL} with the file so it isn't missed.
         </p>

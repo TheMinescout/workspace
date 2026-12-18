@@ -148,6 +148,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     features: [
+      "Adjustable face diameter",
       "Any logo, monogram, or original artwork",
       "Consistent depth and crisp edges on leather-hard clay",
       "Durable matte finish — no slipping, no sticking",
@@ -198,6 +199,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     features: [
+      "Adjustable face diameter",
       "Initials, wordmarks, and simple icons",
       "Crisp, consistent impressions",
       "PLA Matte for clean clay release",

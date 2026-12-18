@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { ChopPreview, type ChopFontId } from "@/components/chop-preview";
+import { ChopPreview, MAX_MARK_LENGTH, type ChopFontId } from "@/components/chop-preview";
+import { DiameterControl } from "@/components/diameter-control";
 import { ProductCard } from "@/components/product-card";
 import { ProductGallery } from "@/components/product-gallery";
 import { ToolIllustration } from "@/components/tool-drawings";
 import { StlThumbnail } from "@/components/stl-thumbnail";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { CHOP_DIAMETER } from "@/lib/chop";
 import { getProduct, PRODUCTS, quoteFor } from "@/lib/products";
 import { pageHead, productLd } from "@/lib/seo";
 import { money } from "@/lib/utils";
@@ -31,12 +33,17 @@ function ProductPage() {
   const product = getProduct(slug);
   const [mark, setMark] = useState("TL");
   const [markFont, setMarkFont] = useState<ChopFontId>("segoe");
+  const [diameterMm, setDiameterMm] = useState<number>(CHOP_DIAMETER.initial);
   if (!product) throw notFound();
 
   const related = PRODUCTS.filter(
     (p) => p.slug !== product.slug && (p.category === product.category || p.kind === product.kind),
   ).slice(0, 3);
   const estimate = quoteFor(product);
+  const configureSearch =
+    product.kind === "chop"
+      ? { product: product.slug, diameter: diameterMm }
+      : { product: product.slug };
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
@@ -57,6 +64,8 @@ function ProductPage() {
               <img
                 src={product.image}
                 alt={product.name}
+                loading="eager"
+                decoding="async"
                 className="img-frame aspect-[4/3] w-full object-cover"
               />
             ) : product.stlFile ? (
@@ -131,11 +140,12 @@ function ProductPage() {
           </dl>
 
           {product.kind === "chop" ? (
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start">
               <ChopPreview
                 text={mark}
                 size="sm"
                 font={markFont}
+                diameterMm={diameterMm}
                 interactive
                 onFontChange={setMarkFont}
                 className="mx-auto shrink-0"
@@ -147,7 +157,7 @@ function ProductPage() {
                 <Input
                   id="product-mark"
                   value={mark}
-                  maxLength={8}
+                  maxLength={MAX_MARK_LENGTH}
                   onChange={(e) => setMark(e.target.value)}
                   className="mt-2"
                 />
@@ -155,13 +165,20 @@ function ProductPage() {
                   Preview the impression before you send it. Designs with more than
                   three letters have a higher chance of impression issues.
                 </p>
+                <div className="mt-4">
+                  <DiameterControl
+                    id="product-diameter"
+                    valueMm={diameterMm}
+                    onChangeMm={setDiameterMm}
+                  />
+                </div>
               </div>
             </div>
           ) : null}
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link to="/configure" search={{ product: product.slug }}>
+              <Link to="/configure" search={configureSearch}>
                 Configure this tool
                 <ArrowRight className="size-4" />
               </Link>

@@ -123,7 +123,7 @@ export function StlThumbnail({
   }, [url]);
 
   if (status === "ready" && dataUrl) {
-    return <img src={dataUrl} alt={alt} className={className} />;
+    return <img src={dataUrl} alt={alt} decoding="async" className={className} />;
   }
 
   if (status === "error") {

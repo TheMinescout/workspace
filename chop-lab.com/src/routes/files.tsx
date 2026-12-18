@@ -49,6 +49,7 @@ function FilesPage() {
           <div className="min-h-72">
             <img
               src="/images/printer-action.jpg"
+              loading="eager"
               alt="Desktop 3D printer running a job, ready to print a downloaded STL"
               width={1536}
               height={1024}
