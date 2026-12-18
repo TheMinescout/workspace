@@ -889,7 +889,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Get in Touch",
-      "words": 68,
+      "words": 83,
       "jsonLd": null
     },
     {
@@ -1221,7 +1221,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "AI Site Builder",
-      "words": 123,
+      "words": 134,
       "jsonLd": null
     },
     {
@@ -1241,7 +1241,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Custom e-commerce storefronts built for speed and zero platform bloat.",
-      "words": 610,
+      "words": 618,
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "Service",
@@ -1368,7 +1368,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Fast, custom websites for Sammamish and Eastside small businesses.",
-      "words": 442,
+      "words": 450,
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "Service",
@@ -1435,7 +1435,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Pricing",
-      "words": 652,
+      "words": 662,
       "jsonLd": null
     },
     {
@@ -1495,7 +1495,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Growth & Efficiency Calculator",
-      "words": 133,
+      "words": 137,
       "jsonLd": null
     },
     {
@@ -1515,7 +1515,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Custom websites for student organizations, clubs, and local nonprofits.",
-      "words": 484,
+      "words": 492,
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "Service",

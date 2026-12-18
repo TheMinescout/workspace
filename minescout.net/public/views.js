@@ -223,6 +223,67 @@ export const SITE_META = {
 };
 
 // ---------------------------------------------------------------------------
+// Contact links
+// ---------------------------------------------------------------------------
+
+/**
+ * A /contact link that arrives with the message field already filled in. The
+ * contact page reads ?body=, so a CTA can hand over the context it already
+ * has (a plan, a quiz result, a calculator run) instead of a blank form.
+ */
+export function contactHref(body) {
+  return `/contact?body=${encodeURIComponent(body)}`;
+}
+
+const CONTACT_PLACEHOLDERS =
+  '\n\nA bit about my project:\n- What I need:\n- Who it is for:\n- Timeline:';
+
+const CONTACT_BODIES = {
+  portfolio: contactHref(
+    "Hi Thomas — I'd like to talk about the Portfolio Website plan (starting at $750)." + CONTACT_PLACEHOLDERS,
+  ),
+  professional: contactHref(
+    "Hi Thomas — I'd like to talk about the Professional Website plan (starting at $1,500)." + CONTACT_PLACEHOLDERS,
+  ),
+  business: contactHref(
+    "Hi Thomas — I'd like to talk about the Business Website plan (starting at $2,500)." + CONTACT_PLACEHOLDERS,
+  ),
+  businessAi: contactHref(
+    "Hi Thomas — I'd like to talk about the Business + AI plan (starting at $3,500)." +
+      '\n\nA bit about my business:\n- What customers ask most:\n- Where leads come from now:\n- Timeline:',
+  ),
+  studentProgram: contactHref(
+    "Hi Thomas — I'd like to apply for the Student & Startup Program." +
+      '\n\nA bit about my group:\n- School, club, or nonprofit:\n- What the site needs to do:\n- Who it serves:',
+  ),
+  localWeb: contactHref(
+    "Hi Thomas — I'm interested in a custom website for a local business." +
+      '\n\nA bit about the business:\n- What it does:\n- What the current site gets wrong:\n- Timeline:',
+  ),
+  storefront: contactHref(
+    "Hi Thomas — I'm interested in a custom storefront." +
+      '\n\nA bit about the store:\n- What I sell:\n- How checkout runs today:\n- Timeline:',
+  ),
+  studentNonprofit: contactHref(
+    "Hi Thomas — I'd like to apply for the student and nonprofit program." +
+      '\n\nA bit about the group:\n- School, club, or nonprofit:\n- What the site needs to do:\n- Who it serves:',
+  ),
+  bookCall: contactHref(
+    "Hi Thomas — I'd like to book a call about a project." + CONTACT_PLACEHOLDERS,
+  ),
+  process: contactHref(
+    "Hi Thomas — I've read through The Process and I'd like to book a call." + CONTACT_PLACEHOLDERS,
+  ),
+  clients: contactHref(
+    "Hi Thomas — I saw the client work on your site and I'd like to book a call." + CONTACT_PLACEHOLDERS,
+  ),
+  unsurePlan: contactHref(
+    "Hi Thomas — I'm not sure which plan fits yet. Here's what I'm working with:" +
+      '\n\n- What I need:\n- Who it is for:\n- Budget or timeline:',
+  ),
+};
+
+// ---------------------------------------------------------------------------
 // Views object
 // ---------------------------------------------------------------------------
 
@@ -544,7 +605,7 @@ export const views = {
         </div>
         
         <div class="ai-cta-group" style="margin-bottom: 3rem;">
-          <a href="/contact" class="btn-primary">Book a Call</a>
+          <a href="${CONTACT_BODIES.bookCall}" class="btn-primary">Book a Call</a>
           <a href="/studio/pricing" class="btn-ghost">See Pricing &rarr;</a>
         </div>
         
@@ -604,6 +665,7 @@ export const views = {
           <a href="/studio/intake" class="btn-primary">Start a project</a>
           <a href="/studio/pricing" class="btn-ghost">See pricing &rarr;</a>
         </div>
+        <p style="margin:-1.5rem 0 3rem;font-size:0.8rem;color:var(--muted);">Prefer email? <a href="${CONTACT_BODIES.localWeb}" style="color:var(--accent);">Send me a message instead &rarr;</a></p>
 
         <div class="ai-section-label">Other services</div>
         <div class="ai-features">
@@ -670,6 +732,7 @@ export const views = {
           <a href="/studio/intake" class="btn-primary">Scope a storefront</a>
           <a href="/blog/chop-lab-storefront.html" class="btn-ghost">Read the case study &rarr;</a>
         </div>
+        <p style="margin:-1.5rem 0 3rem;font-size:0.8rem;color:var(--muted);">Prefer email? <a href="${CONTACT_BODIES.storefront}" style="color:var(--accent);">Send me a message instead &rarr;</a></p>
 
         <div class="ai-section-label">Other services</div>
         <div class="ai-features">
@@ -724,6 +787,7 @@ export const views = {
           <a href="/studio/intake" class="btn-primary">Apply for the program</a>
           <a href="/studio/clients" class="btn-ghost">See client work &rarr;</a>
         </div>
+        <p style="margin:-1.5rem 0 3rem;font-size:0.8rem;color:var(--muted);">Prefer email? <a href="${CONTACT_BODIES.studentNonprofit}" style="color:var(--accent);">Send me a message instead &rarr;</a></p>
 
         <div class="ai-section-label">Other services</div>
         <div class="ai-features">
@@ -816,7 +880,7 @@ export const views = {
         </div>
         
         <div class="clients-cta" style="margin-top: 3rem;">
-          <a href="/contact" class="btn-primary">Book a Call</a>
+          <a href="${CONTACT_BODIES.clients}" class="btn-primary">Book a Call</a>
         </div>
       </div>
     </div>
@@ -867,7 +931,7 @@ export const views = {
           </div>
         </div>
         <div class="process-cta">
-          <a href="/contact" class="btn-primary">Book a Call</a>
+          <a href="${CONTACT_BODIES.process}" class="btn-primary">Book a Call</a>
           <a href="/studio/pricing" class="btn-ghost" style="border-color: var(--border); color: var(--fg);">View pricing &rarr;</a>
         </div>
       </div>
@@ -1112,6 +1176,7 @@ export const views = {
           <div style="flex: 1;">
             <div class="verdict-text" id="verdict-text">Enter your numbers below to see your estimated ROI.</div>
             <button type="button" class="btn-ghost" id="ai-verdict-btn" onclick="window.getAIVerdict()" style="margin-top: 1rem; font-size: 0.7rem; padding: 0.5rem 1rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">✨ Generate AI Analysis</button>
+            <a href="/contact" class="btn-ghost" id="roi-contact-cta" style="margin-top: 1rem; margin-left: 0.5rem; font-size: 0.7rem; padding: 0.5rem 1rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">✉️ Email These Numbers</a>
           </div>
           <a href="/studio/intake" class="verdict-cta">Get started</a>
         </div>
@@ -1417,6 +1482,9 @@ export const views = {
 
         <div id="creation-claim-trigger" style="display: none; margin-top: 1.5rem;">
           <button class="btn-primary" id="creation-claim-btn" onclick="window.showClaimForm()" style="width: 100%; padding: 0.9rem; font-size: 1rem;">Send Spec To Thomas &rarr;</button>
+          <p style="margin: 0.75rem 0 0; text-align: center; font-size: 0.8rem;">
+            <a href="/contact" id="creation-contact-link" style="color: var(--muted);">Prefer the contact form? Send this conversation as a message &rarr;</a>
+          </p>
         </div>
 
         <div id="creation-claim-form" style="display: none; margin-top: 2rem; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; background: var(--bg);">
@@ -1467,6 +1535,7 @@ export const views = {
           <div class="form-group">
             <label for="message">Message</label>
             <textarea id="message" name="message" placeholder="What's on your mind?" required></textarea>
+            <p class="form-prefill-note" id="contact-prefill-note" hidden>We started this message from the page you came from. Edit it however you like.</p>
           </div>
           <button type="submit" class="form-submit" id="form-btn">Send Message</button>
         </form>
@@ -1580,7 +1649,7 @@ export const views = {
                 </ul>
               </div>
               <div class="tier-h-cta">
-                <a href="/contact" class="tier-cta btn-ghost">Book a call</a>
+                <a href="${CONTACT_BODIES.portfolio}" class="tier-cta btn-ghost">Book a call</a>
               </div>
             </div>
 
@@ -1601,7 +1670,7 @@ export const views = {
                 </ul>
               </div>
               <div class="tier-h-cta">
-                <a href="/contact" class="tier-cta btn-ghost">Book a call</a>
+                <a href="${CONTACT_BODIES.professional}" class="tier-cta btn-ghost">Book a call</a>
               </div>
             </div>
 
@@ -1622,7 +1691,7 @@ export const views = {
                 </ul>
               </div>
               <div class="tier-h-cta">
-                <a href="/contact" class="tier-cta btn-primary">Book a call</a>
+                <a href="${CONTACT_BODIES.business}" class="tier-cta btn-primary">Book a call</a>
               </div>
             </div>
 
@@ -1643,7 +1712,7 @@ export const views = {
                 </ul>
               </div>
               <div class="tier-h-cta">
-                <a href="/contact" class="tier-cta btn-primary">Book a call</a>
+                <a href="${CONTACT_BODIES.businessAi}" class="tier-cta btn-primary">Book a call</a>
               </div>
             </div>
 
@@ -1657,7 +1726,7 @@ export const views = {
             Typical projects range from <strong>$250–$750</strong> depending on scope. Availability is extremely limited.
           </div>
           <div style="margin-top: 1.5rem;">
-            <a href="/contact" class="btn-ghost">Apply for the Program</a>
+            <a href="${CONTACT_BODIES.studentProgram}" class="btn-ghost">Apply for the Program</a>
           </div>
         </div>
 
@@ -1703,7 +1772,7 @@ export const views = {
         <div class="plan-quiz is-hidden" id="plan-quiz">
           <div class="plan-quiz-header">
             <div class="plan-quiz-title">Find your plan</div>
-            <div class="plan-quiz-desc">Answer 4 questions and we&rsquo;ll suggest the best plan for you.</div>
+            <div class="plan-quiz-desc">Answer 4 questions and we&rsquo;ll suggest the best plan for you. Or <a href="${CONTACT_BODIES.unsurePlan}" id="quiz-skip">skip the quiz and write your own message</a>.</div>
           </div>
           <div class="plan-quiz-progress"><div class="plan-quiz-progress-fill" id="quiz-progress"></div></div>
           <div class="plan-quiz-body" id="quiz-body">
@@ -1749,7 +1818,7 @@ export const views = {
             <div class="plan-quiz-result-label">Our recommendation</div>
             <div class="plan-quiz-result-title" id="quiz-result-title"></div>
             <div class="plan-quiz-result-desc" id="quiz-result-desc"></div>
-            <a href="/contact" class="plan-quiz-result-cta btn-primary" id="quiz-result-cta">Get started</a>
+            <a href="${CONTACT_BODIES.unsurePlan}" class="plan-quiz-result-cta btn-primary" id="quiz-result-cta">Get started</a>
             <button type="button" class="plan-quiz-retry" id="quiz-retry">Take the quiz again</button>
           </div>
         </div>
@@ -1760,7 +1829,7 @@ export const views = {
             <div class="pricing-cta-desc">Send me a quick message and I&rsquo;ll recommend the right fit based on your site and goals. No sales pitch &mdash; just a straight answer.</div>
           </div>
           <div class="pricing-cta-btns">
-            <a href="/contact" class="btn-primary">Get in touch</a>
+            <a href="${CONTACT_BODIES.unsurePlan}" class="btn-primary">Get in touch</a>
           </div>
         </div>
 
