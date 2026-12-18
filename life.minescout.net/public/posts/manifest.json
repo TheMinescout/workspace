@@ -1,5 +1,29 @@
 [
   {
+    "id": "deepseek-v4-1-flash-a-22-point-jump-same-price",
+    "title": "DeepSeek V4.1 Flash: A 22-Point Jump, Same Price",
+    "category": "AI Posts",
+    "summary": "DeepSeek's MIT-licensed V4.1-Flash-1214 lifts Terminal-Bench 4.1 from 39.2 to 61.1 and beats GPT-6.2 Sol on computer use and bug-fixing, at an unchanged $1.20 per million output tokens — while staying 20 points behind on research math.",
+    "heroImage": "/assests/images/ai-posts/deepseek-v4-1-flash-1214-title.png",
+    "timestamp": 1797528830343,
+    "linkUrl": "/post/deepseek-v4-1-flash-a-22-point-jump-same-price",
+    "linkText": "Read Entry",
+    "date": "December 17, 2026",
+    "publishDate": null
+  },
+  {
+    "id": "gpt-6-3-astra-no-video-model-cpp-renderer",
+    "title": "GPT-6.3 Astra Has No Video Model, So It Wrote a C++ Renderer",
+    "category": "AI Posts",
+    "summary": "OpenAI's GPT-6.3 Astra lands one point behind Claude Fable 5.2 at a quarter of the cost per task — and with no video model left to call, it makes video by writing its own 1,635-line C++ renderer.",
+    "heroImage": "/assests/images/ai-posts/astra-makes-video-in-cpp-card.png",
+    "timestamp": 1797355969188,
+    "linkUrl": "/post/gpt-6-3-astra-no-video-model-cpp-renderer",
+    "linkText": "Read Entry",
+    "date": "December 15, 2026",
+    "publishDate": null
+  },
+  {
     "id": "muse-ember-1-1-meta-s-cheap-model-beats-its-own-flagship",
     "title": "Muse Ember 1.1: Meta's Cheap Model Beats Its Own Flagship",
     "category": "AI Posts",
