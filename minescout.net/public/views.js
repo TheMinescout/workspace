@@ -273,36 +273,44 @@ export const views = {
         <h1 class="page-title">What I'm up to</h1>
         <p class="now-updated">Last updated <span>December 2026</span> — Sammamish, WA</p>
         <div class="now-section" style="--delay: 0.3s;">
-          <p class="now-section-label">Building & Engineering</p>
+          <p class="now-section-label">Building</p>
           <ul>
-            <li>New FRC season is ramping up at <a href="https://packofparts.org" target="_blank">Team 1294</a>! We're in the Trial Period right now — training new members and making sure everyone's ready for the upcoming season.</li>
-            <li>Actively maintaining <a href="https://chop-lab.com" target="_blank">The Chop Lab</a> — it's a live, actively used platform. Check it out!</li>
-            <li>Running <a href="https://minescout.net" target="_blank">Minescout Studio</a> and its growing network of nodes. New client dashboards and infrastructure improvements shipping regularly.</li>
-            <li>Launched a brand new <a href="/studio/creation">AI Site Builder</a> on October 16 — chat with an AI agent to spec out your ideal website, then I build it with a premium model.</li>
+            <li>I'm developing <a href="/studio">Minescout Studio</a>, my small web development studio for local service businesses. I'm focused on lightweight custom websites, a practical client admin experience, and direct support — while finding a few good-fit clients and keeping the business manageable.</li>
+            <li>I'm running <a href="https://chop-lab.com" target="_blank" rel="noopener">The Chop Lab</a>, a 3D-printing business making custom pottery tools. I'm designing products such as clay stamps and texture rollers, maintaining the storefront, and handling order tracking and the business side of production.</li>
           </ul>
         </div>
-        <div class="now-section" style="--delay: 0.45s;">
-          <p class="now-section-label">School</p>
+        <div class="now-section" style="--delay: 0.42s;">
+          <p class="now-section-label">Software & Learning</p>
           <ul>
-            <li>10th grade at Eastlake High School, focusing on CS and Engineering Design</li>
-            <li>Keeping a 4.0 GPA</li>
-            <li>Started UW Precalc this year</li>
+            <li>I'm building and maintaining projects across the <a href="https://github.com/TheMinescout/workspace" target="_blank" rel="noopener">Minescout GitHub workspace</a>, including shared infrastructure, automated tests, CI workflows, and smaller experiments.</li>
+            <li>I'm working toward becoming a more independent programmer: learning to write and understand more of the code myself, while using AI tools for implementation, debugging, testing, and review rather than treating them as a substitute for understanding.</li>
+            <li>I'm interested in mechanical engineering and the overlap between software, design, and physical systems. I'm still exploring what that could look like in college and beyond.</li>
           </ul>
         </div>
-        <div class="now-section" style="--delay: 0.55s;">
-          <p class="now-section-label">Scouting & Leadership</p>
+        <div class="now-section" style="--delay: 0.54s;">
+          <p class="now-section-label">School & Community</p>
           <ul>
-            <li>Still serving as Den Chief for Cub Scout Pack 551</li>
-            <li>Earned my Eagle Scout rank — constructed a Little Free Library in Illahee Park.</li>
+            <li>I'm a sophomore at Eastlake High School. This year I'm studying precalculus, taking ASL through LWTech dual credit, and exploring computer science and engineering.</li>
+            <li>I'm involved in National Honor Society, Braille Club (where I serve as vice president), ASL Honor Society, and other school clubs.</li>
+            <li>I earned the <strong>Eagle Scout</strong> rank in 2026. My Eagle project was building the Illahee Little Free Library, and I continue to look for ways to contribute through community service.</li>
           </ul>
         </div>
-        <div class="now-section" style="--delay: 0.65s;">
-          <p class="now-section-label">Outdoors</p>
+        <div class="now-section" style="--delay: 0.66s;">
+          <p class="now-section-label">Outside the Screen</p>
           <ul>
-            <li>Fly-fishing and hiking in the Pacific Northwest when the weather cooperates.</li>
+            <li>I'm continuing piano and guitar lessons. Piano has become a favorite again, and I'm working on pieces including Clair de Lune and Rondo alla Turca.</li>
+            <li>I'm enjoying photography with my Nikon D7200, especially nature, architecture, and travel.</li>
+            <li>When I'm away from a desk, I enjoy fly fishing, hiking, running, skiing, theatre, and spending time with family.</li>
           </ul>
         </div>
-        <p class="now-note">This is a <a href="https://nownownow.com/about" target="_blank">/now page</a> — a simple snapshot of what I'm focused on at this point in my life. I update it whenever something changes.</p>
+        <div class="now-section" style="--delay: 0.78s;">
+          <p class="now-section-label">Looking Ahead</p>
+          <ul>
+            <li>I'm wrapping up 2026 with a family trip to Florida and a Christmas cruise later this month.</li>
+            <li>For 2027, my main priorities are finding the right first clients for Minescout Studio, continuing to develop The Chop Lab, becoming a stronger programmer, and making room for school, music, and time outside.</li>
+          </ul>
+        </div>
+        <p class="now-note">This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener">/now page</a> — a snapshot of what I'm focused on at this point in my life. I'll update it as things change.</p>
       </div>
     </div>
   `,
