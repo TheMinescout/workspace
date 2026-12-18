@@ -290,15 +290,15 @@ export const views = {
         <div class="now-section" style="--delay: 0.54s;">
           <p class="now-section-label">School & Community</p>
           <ul>
-            <li>I'm a sophomore at Eastlake High School. This year I'm studying precalculus, taking ASL through LWTech dual credit, and exploring computer science and engineering.</li>
-            <li>I'm involved in National Honor Society, Braille Club (where I serve as vice president), ASL Honor Society, and other school clubs.</li>
-            <li>I earned the <strong>Eagle Scout</strong> rank in 2026. My Eagle project was building the Illahee Little Free Library, and I continue to look for ways to contribute through community service.</li>
+            <li>I'm a sophomore at Eastlake High School, currently taking UW Precalculus and exploring computer science and engineering.</li>
+            <li>I'm involved in National Honor Society, Braille Club (where I serve as Vice President for the 2026–2027 school year), ASL Honor Society, and other school clubs.</li>
+            <li>I earned the <strong>Eagle Scout</strong> rank in 2026. My Eagle project was building the Illahee Little Free Library, and I continue serving as a Den Chief with Pack 551.</li>
           </ul>
         </div>
         <div class="now-section" style="--delay: 0.66s;">
           <p class="now-section-label">Outside the Screen</p>
           <ul>
-            <li>I'm continuing piano and guitar lessons. Piano has become a favorite again, and I'm working on pieces including Clair de Lune and Rondo alla Turca.</li>
+            <li>I'm currently focused on piano, working on pieces including Clair de Lune and Rondo alla Turca.</li>
             <li>I'm enjoying photography with my Nikon D7200, especially nature, architecture, and travel.</li>
             <li>When I'm away from a desk, I enjoy fly fishing, hiking, running, skiing, theatre, and spending time with family.</li>
           </ul>
