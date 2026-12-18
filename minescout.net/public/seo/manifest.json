@@ -917,19 +917,19 @@
       "kind": "legal",
       "url": "https://minescout.net/legal",
       "title": "How Studio Works | Minescout Studio",
-      "description": "Transparency & service information · Last reviewed November 18, 2026",
+      "description": "Transparency & service information · Last reviewed December 16, 2026",
       "canonical": "https://minescout.net/studio/legal",
       "robots": "noindex, follow",
       "indexable": false,
       "released": true,
       "ogTitle": "How Studio Works | Minescout Studio",
-      "ogDescription": "Transparency & service information · Last reviewed November 18, 2026",
+      "ogDescription": "Transparency & service information · Last reviewed December 16, 2026",
       "ogImage": "https://minescout.net/assets/og-image.png",
       "ogType": "website",
       "source": "derived",
       "sourceFile": "public/views.js",
       "h1": "How Studio Works",
-      "words": 1350,
+      "words": 1548,
       "jsonLd": null
     },
     {
@@ -1107,7 +1107,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "I build fast, custom websites. Made in Sammamish. Built to last.",
-      "words": 337,
+      "words": 446,
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
@@ -1241,7 +1241,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Custom e-commerce storefronts built for speed and zero platform bloat.",
-      "words": 469,
+      "words": 610,
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "Service",
@@ -1348,7 +1348,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "How Studio Works",
-      "words": 1350,
+      "words": 1548,
       "jsonLd": null
     },
     {
@@ -1368,7 +1368,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Fast, custom websites for Sammamish and Eastside small businesses.",
-      "words": 424,
+      "words": 442,
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "Service",
@@ -1435,7 +1435,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Pricing",
-      "words": 513,
+      "words": 651,
       "jsonLd": null
     },
     {
@@ -1515,7 +1515,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Custom websites for student organizations, clubs, and local nonprofits.",
-      "words": 449,
+      "words": 484,
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "Service",
