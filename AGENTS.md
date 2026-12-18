@@ -248,6 +248,18 @@ the clients have to match its contract:
   (all three sites) for these rules, so CI fails on a regression even though the
   browser smoke stubs the worker.
 
+## Contact prefill (`minescout.net`)
+
+`/contact` accepts `?body=` and fills the message field with it (`initContact` in
+`public/app.js`; the value is set as a textarea value, never as HTML, and capped
+at the relay's 5000-character limit). Any CTA that already knows the visitor's
+context links through `contactHref(...)` in `public/views.js` instead of a blank
+form: the four pricing tiers, the pricing quiz's skip link and result CTA, the
+ROI calculator's "Email These Numbers" link (rebuilt from the current inputs on
+every `calcROI()`), the AI Site Builder's contact fallback, and the studio,
+process, clients and service-page CTAs. `scripts/contact-prefill.test.mjs`
+guards the links and the client-side parsing.
+
 ## The Minescout blog (`minescout.net/public/views.js`)
 
 `/blog` is not a separate app or a file-per-post directory. Everything lives in

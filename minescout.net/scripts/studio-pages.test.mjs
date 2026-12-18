@@ -102,7 +102,8 @@ test("every internal link on a service page resolves to a view", () => {
     const html = views[page.route];
     const hrefs = [...html.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
     for (const href of hrefs) {
-      assert.ok(views[href], `${page.route} links to ${href}, which has no registered view`);
+      const path = href.split(/[?#]/)[0];
+      assert.ok(views[path], `${page.route} links to ${href}, which has no registered view`);
     }
   }
 });
@@ -157,7 +158,7 @@ test("app.js renders before the metadata manifest finishes loading", () => {
   const boot = APP_JS.match(/function boot\(\) \{[\s\S]*?\n\}/)?.[0] ?? "";
   assert.ok(boot, "could not find boot() in app.js");
   assert.ok(!/await\s+loadPageMeta\(\)/.test(boot), "boot() must not await the manifest before rendering");
-  const renderAt = boot.indexOf("render(window.location.pathname)");
+  const renderAt = boot.indexOf("render(window.location.pathname");
   const metaAt = boot.indexOf("loadPageMeta()");
   assert.ok(renderAt !== -1 && metaAt !== -1 && renderAt < metaAt, "boot() must render before it starts loading the manifest");
   assert.match(APP_JS, /pageMetaState === 'loading'/, "applyPageMeta must keep the prerendered head while the manifest loads");

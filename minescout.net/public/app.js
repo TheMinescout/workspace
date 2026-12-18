@@ -1,6 +1,6 @@
 // app.js — Application Logic & Routing
 
-import { views, SITE_META } from './views.js?v=1.421';
+import { views, SITE_META, contactHref } from './views.js?v=1.422';
 
 // ── 0. STUDIO MAIL ────────────────────────────────────────────────
 // Every form posts here. The relay (life.minescout.net/server/mail.js) owns
@@ -571,6 +571,23 @@ function initROI() {
     const aiBtn = document.getElementById('ai-verdict-btn');
     
     if(vt) vt.innerHTML = `<strong>Projected Net: ${net >= 0 ? '+$' : '-$'}${Math.abs(net).toFixed(0)}/month.</strong> Click below for a detailed AI analysis based on these specific numbers.`;
+
+    const contactCta = document.getElementById('roi-contact-cta');
+    if (contactCta) {
+      const planName = planEl.options[planEl.selectedIndex].text;
+      const paybackText = paybackMo !== null ? (paybackMo < 1 ? '< 1 mo' : paybackMo.toFixed(1) + ' mos') : 'n/a';
+      contactCta.href = contactHref(
+        'Hi Thomas — I ran the ROI calculator on your site.\n\nMy numbers:\n' +
+          `- Weekly inquiries: ${vol}\n- Avg. time per response: ${time} min\n` +
+          `- Monthly visitors: ${traffic}\n- Avg. customer value: $${val}\n- Plan: ${planName}\n\n` +
+          'Projected results:\n' +
+          `- Net monthly value: ${net >= 0 ? '+' : '-'}$${Math.abs(net).toFixed(0)}\n` +
+          `- Hours reclaimed per month: ${(monthlyHours * cov).toFixed(1)}\n` +
+          `- Annual impact: $${Math.round(totalAnnualImpact).toLocaleString()}\n` +
+          `- Payback period: ${paybackText}\n\n` +
+          'I would like to talk about whether this makes sense for my business.',
+      );
+    }
     
     if (aiBtn) {
       aiBtn.style.display = 'inline-block';
@@ -799,7 +816,25 @@ function initPricing() {
   let step = 1;
   let conversationHistory = []; 
   let selectedText = "";
+  const quizAnswers = [];
   const initialStepHTML = quizBody ? quizBody.innerHTML : '';
+  const quizSkipEl = document.getElementById('quiz-skip');
+
+  function quizContactBody(planName) {
+    const answers = quizAnswers.length
+      ? '\n\nMy quiz answers:\n' + quizAnswers.map((answer) => '- ' + answer).join('\n')
+      : '';
+    const intro = planName
+      ? `Hi Thomas — the plan quiz suggested the ${planName} plan for me.`
+      : 'Hi Thomas — I started the plan quiz but would rather just write to you.';
+    return `${intro}${answers}\n\nA bit about my project:\n- What I need:\n- Who it is for:\n- Budget or timeline:`;
+  }
+
+  function refreshQuizSkip() {
+    if (quizSkipEl) quizSkipEl.href = contactHref(quizContactBody(''));
+  }
+
+  refreshQuizSkip();
 
   function updateProgress() {
     const pct = step <= TOTAL_STEPS ? (step / TOTAL_STEPS) * 100 : 100;
@@ -869,7 +904,7 @@ function initPricing() {
     
     if (resultCta) {
       resultCta.textContent = 'Get started with ' + planName;
-      resultCta.href = '/contact';
+      resultCta.href = contactHref(quizContactBody(planName));
       resultCta.style.display = 'inline-flex';
     }
   }
@@ -977,6 +1012,10 @@ If they have answered enough questions, give a final recommendation using this e
           // Keep the conversation history clean for JSON generation
           conversationHistory.push({ role: 'assistant', content: qText });
           conversationHistory.push({ role: 'user', content: "My answer: " + selectedText });
+          if (selectedText) {
+            quizAnswers.push(selectedText.trim().slice(0, 200));
+            refreshQuizSkip();
+          }
         }
 
         step++;
@@ -995,6 +1034,8 @@ If they have answered enough questions, give a final recommendation using this e
     retryBtn.addEventListener('click', () => {
       step = 1;
       conversationHistory = [];
+      quizAnswers.length = 0;
+      refreshQuizSkip();
       if (quizBody) {
         quizBody.style.display = 'block';
         quizBody.innerHTML = initialStepHTML; 
@@ -1328,6 +1369,27 @@ function initCreation() {
     container.scrollTop = container.scrollHeight;
   }
 
+  // Keep the contact-form fallback in step with the conversation. A URL cannot
+  // carry an unbounded transcript, so it is clipped and the visitor can expand
+  // on it in the message field.
+  const MAX_TRANSCRIPT = 900;
+
+  function updateCreationContactLink() {
+    const link = document.getElementById('creation-contact-link');
+    if (!link) return;
+    const transcript = chatHistory
+      .map((m) => `${m.role === 'user' ? 'Me' : 'Builder'}: ${m.content}`)
+      .join('\n');
+    const clipped = transcript.length > MAX_TRANSCRIPT
+      ? transcript.slice(0, MAX_TRANSCRIPT).trimEnd() + '…'
+      : transcript;
+    link.href = contactHref(
+      'Hi Thomas — I used the AI Site Builder. Here is the conversation so far:\n\n' +
+        clipped +
+        '\n\nA bit more:',
+    );
+  }
+
   // Removed: extractCode() and generatePreview() — no longer AI-generating code here.
   // The chat now focuses on getting a detailed spec, which gets sent to Thomas.
 
@@ -1363,6 +1425,7 @@ function initCreation() {
 
     addMessage('user', text);
     chatHistory.push({ role: 'user', content: text });
+    updateCreationContactLink();
 
     const systemPrompt = `You are the Minescout Studio project consultant. Your ONLY job is to interview the client and gather a complete, detailed project specification. You do NOT generate code or previews.
 
@@ -1404,6 +1467,7 @@ RULES:
 
       addMessage('assistant', reply);
       chatHistory.push({ role: 'assistant', content: reply });
+      updateCreationContactLink();
 
       // Show the "Send Spec To Thomas" trigger after first reply
       const trigger = document.getElementById('creation-claim-trigger');
@@ -1560,13 +1624,17 @@ function loadGTM() {
 }
 
 function render(path) {
+  const queryIndex = path.indexOf('?');
+  const pathname = queryIndex === -1 ? path : path.slice(0, queryIndex);
+  const params = new URLSearchParams(queryIndex === -1 ? '' : path.slice(queryIndex + 1));
+
   // Legacy review URL: the 2026 presentation never shipped, so send it to the
   // Studio overview instead of a missing file. nginx 301s it in production.
-  if (path === '/studio/2026') {
+  if (pathname === '/studio/2026') {
     window.location.replace('/studio');
     return;
   }
-  const cleanPath = path !== '/' && path.endsWith('/') ? path.slice(0, -1) : path;
+  const cleanPath = pathname !== '/' && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
   const finalPath = cleanPath;
   const content = views[finalPath] || views['404'];
 
@@ -1575,13 +1643,14 @@ function render(path) {
 
   applyPageMeta(finalPath);
   appElement.innerHTML = content;
-  updateSidebarNav(path); 
+  updateSidebarNav(pathname);
   window.scrollTo(0, 0);
 
   // Initialize page-specific logic
   if (finalPath === '/ask') initAskChat();
   else if (finalPath === '/resume') initResume();
   else if (finalPath === '/guestbook') initGuestbook();
+  else if (finalPath === '/contact') initContact(params);
   else if (finalPath === '/hq') initHQ();
   else if (finalPath === '/studio/roi') initROI();
   else if (finalPath === '/studio/creation') initCreation();
@@ -1594,12 +1663,26 @@ function render(path) {
 function navigate(path) {
   // Legacy review URL: the 2026 presentation never shipped, so send it to the
   // Studio overview instead of a missing file. nginx 301s it in production.
-  if (path === '/studio/2026') {
+  if (path.split('?')[0] === '/studio/2026') {
     window.location.replace('/studio');
     return;
   }
   window.history.pushState({}, '', path);
   render(path);
+}
+
+// The mail relay caps a contact message at 5000 characters, so a pasted
+// ?body= is trimmed to the same ceiling instead of failing at submit time.
+const MAX_CONTACT_BODY = 5000;
+
+function initContact(params) {
+  const messageEl = document.getElementById('message');
+  if (!messageEl) return;
+  const body = (params.get('body') || '').trim();
+  if (!body) return;
+  messageEl.value = body.slice(0, MAX_CONTACT_BODY);
+  const note = document.getElementById('contact-prefill-note');
+  if (note) note.hidden = false;
 }
 
 function initRouter() {
@@ -1645,7 +1728,7 @@ function initRouter() {
     }
   });
 
-  window.addEventListener('popstate', () => render(window.location.pathname));
+  window.addEventListener('popstate', () => render(window.location.pathname + window.location.search));
 }
 
 function boot() {
@@ -1655,7 +1738,7 @@ function boot() {
   // metadata, so the manifest is only needed to refresh the head after a
   // client-side navigation. It loads in the background and must never delay
   // the first paint.
-  render(window.location.pathname);
+  render(window.location.pathname + window.location.search);
   void loadPageMeta();
 }
 
