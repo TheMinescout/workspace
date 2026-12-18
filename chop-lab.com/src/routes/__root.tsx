@@ -35,6 +35,14 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,400;0,9..144,0..100,0..1,500;0,9..144,0..100,0..1,600;1,9..144,0..100,0..1,400;1,9..144,0..100,0..1,500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap",
       },
+      {
+        // Open stand-ins for the Windows typefaces in the chop picker. The
+        // text subset (uppercase, digits, a little punctuation) matches what
+        // the stamp preview can show, so each face is a few KB and the
+        // examples no longer collapse to one system fallback off Windows.
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Anton&family=Caladea:wght@700&family=Carlito:wght@700&family=Comic+Neue:wght@700&family=EB+Garamond:wght@600&family=Fira+Sans:wght@600&family=Gelasio:wght@600&family=Inconsolata:wght@600&family=Tinos:wght@700&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%20%26.%27-&display=swap",
+      },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/logo-180.png" },

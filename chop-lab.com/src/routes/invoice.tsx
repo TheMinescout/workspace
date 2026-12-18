@@ -65,7 +65,7 @@ function PasscodeGate({ onUnlock }: { onUnlock: () => void }) {
 
   return (
     <main className="mx-auto flex min-h-[70dvh] max-w-md flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
-      <img src="/logo-192.png" alt="" className="size-16" />
+      <img src="/logo-192.png" alt="" loading="eager" decoding="async" className="size-16" />
       <h1 className="mt-4 font-display text-2xl font-medium tracking-tight text-fg">
         Studio Engine
       </h1>
@@ -81,6 +81,8 @@ function PasscodeGate({ onUnlock }: { onUnlock: () => void }) {
           }}
           onKeyDown={(e) => e.key === "Enter" && submit()}
           placeholder="Enter passcode"
+          aria-label="Studio passcode"
+          aria-invalid={error || undefined}
           className="input text-center tracking-widest"
           autoFocus
         />
@@ -89,7 +91,7 @@ function PasscodeGate({ onUnlock }: { onUnlock: () => void }) {
           Unlock
         </Button>
         {error ? (
-          <p className="mt-3 text-xs font-medium text-red-600">
+          <p role="alert" className="mt-3 text-xs font-medium text-red-600">
             Access denied. Incorrect passcode.
           </p>
         ) : null}
@@ -517,7 +519,7 @@ function InvoicePreview({
         className="flex items-center gap-3 px-8 pb-6 pt-8 sm:px-10"
         style={{ borderBottom: "1px solid #E7DCCB" }}
       >
-        <img src="/logo-48.png" alt="" className="size-9" />
+        <img src="/logo-48.png" alt="" decoding="async" className="size-9" />
         <div>
           <p className="m-0 text-[15px] font-semibold uppercase tracking-[1.5px] text-[#241C15]">
             The Chop Lab

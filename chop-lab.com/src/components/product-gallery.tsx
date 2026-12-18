@@ -24,6 +24,7 @@ export function ProductGallery({
       <div className="overflow-hidden rounded-xl bg-bg-warm shadow-lift">
         <img
           src={current.src}
+          loading="eager"
           alt={current.alt}
           decoding="async"
           className="img-frame aspect-[4/3] w-full object-cover"

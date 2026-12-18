@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { ChopPreview, type ChopFontId } from "@/components/chop-preview";
+import { ChopPreview, MAX_MARK_LENGTH, type ChopFontId } from "@/components/chop-preview";
 import { FaqList } from "@/components/faq-list";
 import { Length } from "@/components/length";
 import { ProductCard } from "@/components/product-card";
@@ -74,12 +74,12 @@ function Home() {
                 <Input
                   id="hero-mark"
                   value={mark}
-                  maxLength={8}
+                  maxLength={MAX_MARK_LENGTH}
                   className="mt-2 max-w-40"
                   onChange={(e) => setMark(e.target.value)}
                 />
                 <p className="mt-2 text-xs text-muted">
-                  Live impression · up to 8 characters · any font, any font size
+                  Live impression · up to {MAX_MARK_LENGTH} characters · pick a typeface
                 </p>
               </div>
             </div>
@@ -87,6 +87,7 @@ function Home() {
           <div className="relative min-h-72 lg:min-h-full">
             <img
               src="/images/chop-complex.jpg"
+              loading="eager"
               alt="A custom Chop Lab stamp and its crisp impression pressed into leather-hard clay"
               width={1227}
               height={924}

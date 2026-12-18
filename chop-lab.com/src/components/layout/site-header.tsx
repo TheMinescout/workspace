@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,9 @@ const NAV = [
 ] as const;
 
 function ChopMark({ className }: { className?: string }) {
-  return <img src="/logo-48.png" alt="" className={className} />;
+  return (
+    <img src="/logo-48.png" alt="" loading="eager" decoding="async" className={className} />
+  );
 }
 
 function UnitsToggle() {
@@ -43,6 +45,15 @@ function UnitsToggle() {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-md">
