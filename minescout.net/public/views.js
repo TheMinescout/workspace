@@ -92,7 +92,7 @@ export const BLOG_POSTS = [
     date: "Sep 20, 2026", tag: "tag-building", tagLabel: "Building",
     href: "/blog/database-schema-design.html",
     title: "Schema Design: Structuring Data for Multi-Tenant SaaS",
-    excerpt: "How to organize NoSQL databases for multi-tenant isolation and high-speed queries using Firestore and Cloudflare KV.",
+    excerpt: "How to organize NoSQL data for multi-tenant isolation and high-speed reads using Cloudflare KV and edge workers.",
   },
   {
     date: "Sep 13, 2026", tag: "tag-ai", tagLabel: "AI Architecture",
@@ -271,13 +271,13 @@ export const views = {
       <div class="page-content now-wrap">
         <p class="page-label">Now</p>
         <h1 class="page-title">What I'm up to</h1>
-        <p class="now-updated">Last updated <span>October 2026</span> — Sammamish, WA</p>
+        <p class="now-updated">Last updated <span>December 2026</span> — Sammamish, WA</p>
         <div class="now-section" style="--delay: 0.3s;">
           <p class="now-section-label">Building & Engineering</p>
           <ul>
             <li>New FRC season is ramping up at <a href="https://packofparts.org" target="_blank">Team 1294</a>! We're in the Trial Period right now — training new members and making sure everyone's ready for the upcoming season.</li>
             <li>Actively maintaining <a href="https://chop-lab.com" target="_blank">The Chop Lab</a> — it's a live, actively used platform. Check it out!</li>
-            <li>Running <a href="https://minescout.net" target="_blank">Minescout Studio</a> and its growing network of nodes. New client portal and infrastructure improvements shipping regularly.</li>
+            <li>Running <a href="https://minescout.net" target="_blank">Minescout Studio</a> and its growing network of nodes. New client dashboards and infrastructure improvements shipping regularly.</li>
             <li>Launched a brand new <a href="/studio/creation">AI Site Builder</a> on October 16 — chat with an AI agent to spec out your ideal website, then I build it with a premium model.</li>
           </ul>
         </div>
@@ -510,7 +510,7 @@ export const views = {
         <div class="ai-features">
           <a href="/studio/pricing" class="ai-feature"><div class="ai-feature-icon">⚡</div><div><div class="ai-feature-title">Clean Slate Rebuilds</div><div class="ai-feature-desc">A brand new, custom-coded website that grows with your business. No plugins, no bloat, no servers for you to manage.</div></div><span class="ai-feature-badge badge-live">Core</span></a>
           <a href="/studio/creation" class="ai-feature"><div class="ai-feature-icon">✨</div><div><div class="ai-feature-title">AI Site Builder</div><div class="ai-feature-desc">Chat with an AI to build a preview of your new site from a template. Like the result? Drop your email and I'll finish it.</div></div><span class="ai-feature-badge badge-live">New</span></a>
-          <a href="/portal" target="_blank" class="ai-feature"><div class="ai-feature-icon">🎭</div><div><div class="ai-feature-title">The "Backstage" Dashboard</div><div class="ai-feature-desc">Your private dashboard where you can edit AI knowledge, see conversations, and manage your site without touching code.</div></div><span class="ai-feature-badge badge-node">Included</span></a>
+          <a href="/studio/process" class="ai-feature"><div class="ai-feature-icon">🎭</div><div><div class="ai-feature-title">The "Backstage" Dashboard</div><div class="ai-feature-desc">A private dashboard built into your site where you edit AI knowledge, review conversations, and update content without touching code.</div></div><span class="ai-feature-badge badge-node">Included</span></a>
         </div>
 
         <div class="ai-section-label">Specialist Services</div>
@@ -846,15 +846,15 @@ export const views = {
             <div class="phase-content">
               <div class="phase-header"><div class="phase-title">Review & launch</div><span class="phase-timeline-tag">Day 5–7</span></div>
               <p class="phase-desc">You test the site yourself, ask the AI your hardest questions, and tell me anything it got wrong. I fix it. Once you're happy, we flip the switch and go live.</p>
-              <ul class="phase-deliverables"><li>Test session with you</li><li>Admin Portal credentials delivered</li><li>Website goes live</li></ul>
+              <ul class="phase-deliverables"><li>Test session with you</li><li>Backstage dashboard credentials delivered</li><li>Website goes live</li></ul>
             </div>
           </div>
           <div class="phase" style="--d:0.58s;">
             <div class="phase-dot">04</div>
             <div class="phase-content">
               <div class="phase-header"><div class="phase-title">Ongoing maintenance</div><span class="phase-timeline-tag">Monthly</span></div>
-              <p class="phase-desc">You have 24/7 access to your Backstage Portal to update the AI's instructions, tweak pricing, or change business hours instantly. On my end, I actively monitor the infrastructure, apply security updates, and handle hosting.</p>
-              <ul class="phase-deliverables"><li>24/7 Backstage Portal access</li><li>Backend infrastructure scaling</li><li>Hosting and SSL management</li></ul>
+              <p class="phase-desc">Your Backstage dashboard stays live, so you can update the AI's instructions, tweak pricing, or change business hours instantly. On my end, I actively monitor the infrastructure, apply security updates, and handle hosting.</p>
+              <ul class="phase-deliverables"><li>24/7 Backstage dashboard access</li><li>Backend infrastructure scaling</li><li>Hosting and SSL management</li></ul>
             </div>
           </div>
         </div>
@@ -966,12 +966,12 @@ export const views = {
         <div class="tool-card" style="--td:0.25s;">
           <div class="tool-logo">&#10024;</div>
           <div class="tool-body">
-            <div class="tool-name-row"><span class="tool-name">Gemini 3.1 Pro &amp; 4 Argon</span><span class="tool-badge badge-core">Core</span></div>
+            <div class="tool-name-row"><span class="tool-name">Gemini 4 Argon &amp; 4 Carbon</span><span class="tool-badge badge-core">Core</span></div>
             <div class="tool-rating"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
-            <p class="tool-desc">My primary reasoning engines. I rely heavily on Gemini 3.1 Pro and 4 Argon for deep integration, parsing massive amounts of context, and solving complex architectural problems for Minescout Studio.</p>
+            <p class="tool-desc">My primary reasoning engines. Gemini 4 Argon is the daily driver for integration work and long-context refactors. 4 Carbon is Google's frontier model, still rolling out through its Fairwind program, and it takes the hardest reasoning problems when it is available.</p>
             <div class="tool-verdict-grid">
-              <div class="verdict-box pro"><div class="verdict-label">Works well for</div><div class="verdict-text">Deep reasoning, contextual understanding across huge workspaces, and heavy architectural lifting.</div></div>
-              <div class="verdict-box con"><div class="verdict-label">Watch out for</div><div class="verdict-text">4 Argon can eat into usage limits much faster, and strict guardrails sometimes block creative coding requests.</div></div>
+              <div class="verdict-box pro"><div class="verdict-label">Works well for</div><div class="verdict-text">Deep reasoning, long-context architecture, and heavy refactors across an entire workspace.</div></div>
+              <div class="verdict-box con"><div class="verdict-label">Watch out for</div><div class="verdict-text">Both models can burn through usage limits fast, so I keep long sessions tightly scoped.</div></div>
             </div>
           </div>
           <a href="https://gemini.google.com" target="_blank" rel="noopener" class="tool-link tool-link-ghost">Visit</a>
@@ -994,12 +994,12 @@ export const views = {
         <div class="tool-card" style="--td:0.35s;">
           <div class="tool-logo">&#128171;</div>
           <div class="tool-body">
-            <div class="tool-name-row"><span class="tool-name">ChatGPT 5.1</span></div>
+            <div class="tool-name-row"><span class="tool-name">ChatGPT 6.3 Astra</span></div>
             <div class="tool-rating"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star-empty">&#9733;</span><span class="star-empty">&#9733;</span></div>
-            <p class="tool-desc">A fast starting point for initial brainstorming and quick one-off prototypes. It shines on the first few prompts, though I rely on it less for sustained, multi-step architecture sessions.</p>
+            <p class="tool-desc">A fast starting point for brainstorming and quick one-off prototypes. 6.3 Astra's persistent mode can hold one task for hours, but I still trust Gemini for sustained, multi-step architecture sessions.</p>
             <div class="tool-verdict-grid">
-              <div class="verdict-box pro"><div class="verdict-label">Works well for</div><div class="verdict-text">Initial project kickoffs, rapid first-draft code generation, and quick syntax checks.</div></div>
-              <div class="verdict-box con"><div class="verdict-label">Watch out for</div><div class="verdict-text">After a few follow-up questions, it tends to hyperfocus on the wrong details, leading to cascading small errors.</div></div>
+              <div class="verdict-box pro"><div class="verdict-label">Works well for</div><div class="verdict-text">Rapid first drafts, quick syntax checks, and long autonomous runs in persistent mode.</div></div>
+              <div class="verdict-box con"><div class="verdict-label">Watch out for</div><div class="verdict-text">After a few follow-up questions, it tends to hyperfocus on the wrong details, so I keep it to short, well-scoped jobs.</div></div>
             </div>
           </div>
           <a href="https://chatgpt.com" target="_blank" rel="noopener" class="tool-link tool-link-ghost">Visit</a>
@@ -1021,21 +1021,35 @@ export const views = {
         </div>
 
         <div class="tool-card" style="--td:0.5s;">
-          <div class="tool-logo">&#x1F525;</div>
+          <div class="tool-logo">&#9650;</div>
           <div class="tool-body">
-            <div class="tool-name-row"><span class="tool-name">Firebase</span><span class="tool-badge badge-free">Free tier</span><span class="tool-badge badge-core">Core</span></div>
+            <div class="tool-name-row"><span class="tool-name">Vercel &amp; Nitro</span><span class="tool-badge badge-free">Free tier</span><span class="tool-badge badge-core">Core</span></div>
             <div class="tool-rating"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
-            <p class="tool-desc">Handles real-time database requirements (Firestore) and secure client authentication. I use it to power the "Backstage" portals where clients can safely edit their information without breaking the site.</p>
+            <p class="tool-desc">Where the React and TanStack Start builds ship. Nitro compiles each app into a serverless bundle, and Vercel serves it with a preview URL on every push so client sites are tested before they go live.</p>
             <div class="tool-verdict-grid">
-              <div class="verdict-box pro"><div class="verdict-label">Works well for</div><div class="verdict-text">Secure logins, real-time database syncing, and rapid frontend integration.</div></div>
-              <div class="verdict-box con"><div class="verdict-label">Watch out for</div><div class="verdict-text">Firestore security rules must be written carefully to prevent accidental data exposure.</div></div>
+              <div class="verdict-box pro"><div class="verdict-label">Works well for</div><div class="verdict-text">Preview deployments per commit, serverless functions for forms and orders, and zero-config SSL on custom domains.</div></div>
+              <div class="verdict-box con"><div class="verdict-label">Watch out for</div><div class="verdict-text">Function body limits (about 4.5 MB) mean large uploads have to be compressed or split, and cold starts still exist.</div></div>
             </div>
           </div>
-          <a href="https://firebase.google.com" target="_blank" rel="noopener" class="tool-link tool-link-ghost">Visit</a>
+          <a href="https://vercel.com" target="_blank" rel="noopener" class="tool-link tool-link-ghost">Visit</a>
         </div>
 
         <div class="tools-category" style="--cd:0.54s;">Development</div>
         <div class="tool-card" style="--td:0.56s;">
+          <div class="tool-logo">&#9883;</div>
+          <div class="tool-body">
+            <div class="tool-name-row"><span class="tool-name">React 19, TanStack Start &amp; Vite 8</span><span class="tool-badge badge-free">Open source</span><span class="tool-badge badge-core">Core</span></div>
+            <div class="tool-rating"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+            <p class="tool-desc">The current stack for client apps and storefronts: React 19 with TanStack Start for typed routes and server functions, Vite 8 for the build, and Tailwind CSS 4 for the design system. Static sites like this one still ship as plain HTML, CSS, and ES modules.</p>
+            <div class="tool-verdict-grid">
+              <div class="verdict-box pro"><div class="verdict-label">Works well for</div><div class="verdict-text">Typed full-stack apps, interactive configurators, and a single codebase that builds to both static pages and serverless functions.</div></div>
+              <div class="verdict-box con"><div class="verdict-label">Watch out for</div><div class="verdict-text">It is more machinery than a four-page brochure site needs, so I only reach for it when the project has real app behavior.</div></div>
+            </div>
+          </div>
+          <a href="https://tanstack.com/start" target="_blank" rel="noopener" class="tool-link tool-link-ghost">Visit</a>
+        </div>
+
+        <div class="tool-card" style="--td:0.58s;">
           <div class="tool-logo">&#x1F419;</div>
           <div class="tool-body">
             <div class="tool-name-row"><span class="tool-name">GitHub</span><span class="tool-badge badge-free">Free</span><span class="tool-badge badge-core">Core</span></div>
@@ -1061,7 +1075,7 @@ export const views = {
           </div>
           <div class="not-item">
             <div class="not-icon">&#x1F5C4;&#xFE0F;</div>
-            <div><div class="not-name">Supabase</div><div class="not-reason">It's a genuinely great backend platform, but it introduces unnecessary setup friction and complexity when compared to my existing Cloudflare and Firebase workflow.</div></div>
+            <div><div class="not-name">Supabase</div><div class="not-reason">It's a genuinely great backend platform, but it introduces unnecessary setup friction and complexity when compared to my existing Cloudflare Workers and KV workflow.</div></div>
           </div>
           <div class="not-item">
             <div class="not-icon">&#128187;</div>
@@ -1245,7 +1259,6 @@ export const views = {
             <a href="#" onclick="showPanel('corrections',this)"><span class="sidenav-icon">&#9997;&#65039;</span>Corrections</a>
             <div class="sidenav-section">Tools</div>
             <a href="#" onclick="showPanel('new-client',this)"><span class="sidenav-icon">&#10133;</span>New Client</a>
-            <a href="/portal" target="_blank"><span class="sidenav-icon">&#128279;</span>Client Portal ↗</a>
             <a href="/studio" target="_blank"><span class="sidenav-icon">&#127760;</span>Public Site ↗</a>
           </nav>
           <div class="main-area">
@@ -1618,7 +1631,7 @@ export const views = {
                   <li class="tier-feature">Custom AI Assistant</li>
                   <li class="tier-feature">Knowledge Base</li>
                   <li class="tier-feature">Automation</li>
-                  <li class="tier-feature">Dashboard</li>
+                  <li class="tier-feature">Backstage dashboard</li>
                 </ul>
               </div>
               <div class="tier-h-cta">
@@ -1864,7 +1877,7 @@ registerPost('/blog/state-management.html', "Aug 9, 2026", "Building",
 registerPost('/blog/zero-dollar-stack.html', "Aug 23, 2026", "Infrastructure",
   "The $0.00 Stack: Launching SaaS on Serverless Free Tiers & PAYU",
   "How can developers launch serverless applications with zero fixed monthly costs?",
-  "Serverless free tiers (Cloudflare Workers, Firebase) and Pay-As-You-Use (PAYU) models allow projects to launch with zero financial risk and scale affordably as demand grows. Keeping fixed monthly costs at $0.00 is achievable using modern cloud providers.",
+  "Serverless free tiers (Cloudflare Workers and KV) and Pay-As-You-Use (PAYU) models allow projects to launch with zero financial risk and scale affordably as demand grows. Keeping fixed monthly costs at $0.00 is achievable using modern cloud providers.",
   `
   <p style="margin-bottom: 1.25rem;">One of the biggest misconceptions in software development is that monthly subscription budgets for servers, databases, and deployment pipelines are required just to launch a project.</p>
   <p style="margin-bottom: 1.25rem;">Modern cloud providers offer generous free usage tiers for developers building micro-services and serverless architectures. By selecting tools that operate on serverless execution models, infrastructure costs only accrue when code actually runs.</p>
@@ -1873,7 +1886,7 @@ registerPost('/blog/zero-dollar-stack.html', "Aug 23, 2026", "Infrastructure",
   <ul style="margin-bottom: 1.5rem; padding-left: 1.5rem; color: var(--muted);">
     <li style="margin-bottom: 0.5rem;"><strong style="color: var(--fg);">Edge Routing & Compute:</strong> Cloudflare Workers (Free tier handles up to 100,000 requests per day at zero cost).</li>
     <li style="margin-bottom: 0.5rem;"><strong style="color: var(--fg);">Global Key-Value Storage:</strong> Cloudflare KV (Free tier offers 100,000 read operations daily).</li>
-    <li style="margin-bottom: 0.5rem;"><strong style="color: var(--fg);">Database & Authentication:</strong> Google Firebase / Firestore (Free tier covers initial data storage and auth instances).</li>
+    <li style="margin-bottom: 0.5rem;"><strong style="color: var(--fg);">Data &amp; Authentication:</strong> Cloudflare KV for edge reads plus a first-party session login, so there is no separate database or auth bill.</li>
     <li style="margin-bottom: 0.5rem;"><strong style="color: var(--fg);">Version Control & CI/CD:</strong> GitHub Actions and GitHub Pages for repository tracking and automated deployments.</li>
   </ul>
   <h2 style="margin: 2.5rem 0 1rem; font-family: var(--serif);">Why Pay-As-You-Use (PAYU) is the Right Scalability Model</h2>
@@ -1955,10 +1968,10 @@ registerPost('/blog/database-schema-design.html', "Sep 20, 2026", "Building",
   `
   <p style="margin-bottom: 1.25rem;">A multi-tenant platform stores data for many different clients in the same database. Poor data structuring risks leaking one client's data to another, or forcing edge servers to make dozens of slow queries just to load a single page.</p>
   <h2 style="margin: 2.5rem 0 1rem; font-family: var(--serif);">The Power of NoSQL Document Modeling</h2>
-  <p style="margin-bottom: 1.25rem;">In Firebase Firestore or Cloudflare KV, data is stored in JSON-like documents rather than relational tables. The key to high performance in NoSQL is organizing data to match how it will be displayed on screen.</p>
+  <p style="margin-bottom: 1.25rem;">In Cloudflare KV or any document database, data is stored as JSON-like documents rather than relational tables. The key to high performance in NoSQL is organizing data to match how it will be displayed on screen.</p>
   <p style="margin-bottom: 1.25rem;">Instead of querying separate "Users", "Products", and "Orders" collections, data can be structured hierarchically by tenant ID. Each client has a master document containing their specific configuration, branding, and nested sub-collections for their operational data.</p>
   <h2 style="margin: 2.5rem 0 1rem; font-family: var(--serif);">Security and Isolation</h2>
-  <p style="margin-bottom: 1.25rem;">Security rules are easier to enforce when data is properly scoped. Placing all of Tenant A's data under <code>/tenants/{tenant_a_id}/...</code> enables a single Firestore security rule that ensures users can only read or write data where their authentication token matches the top-level tenant ID.</p>
+  <p style="margin-bottom: 1.25rem;">Access checks are easier to enforce when data is properly scoped. Placing all of Tenant A's data under <code>/tenants/{tenant_a_id}/...</code> lets one edge-worker rule confirm that the session token's tenant ID matches the top-level key before any read or write happens.</p>
   <p style="margin-bottom: 1.25rem;">Flat, tenant-isolated schemas keep database reads fast and secure as the platform scales.</p>
   `
 );

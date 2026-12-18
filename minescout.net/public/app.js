@@ -1,6 +1,6 @@
 // app.js — Application Logic & Routing
 
-import { views, SITE_META } from './views.js?v=1.420';
+import { views, SITE_META } from './views.js?v=1.421';
 
 // ── 0. STUDIO MAIL ────────────────────────────────────────────────
 // Every form posts here. The relay (life.minescout.net/server/mail.js) owns
@@ -30,9 +30,9 @@ let fbAuth = null;
 async function getFirebaseApp() {
   if (globalFirebaseApp) return { app: globalFirebaseApp, db: fbDb, auth: fbAuth };
   try {
-    const { getApp, getApps, initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
-    const { getFirestore } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
-    const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+    const { getApp, getApps, initializeApp } = await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js');
+    const { getFirestore } = await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js');
+    const { getAuth } = await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js');
 
     const firebaseConfig = {
       apiKey: "AIzaSyAmZbRI37rbHWGaOSVomMdcG-IvHMf6S3Y",
@@ -84,7 +84,7 @@ const AI_SECONDARY = [
   { label: 'Portfolio',    href: '/' },
   { label: 'Ask AI',       href: '/ask' },
   { label: 'Client Review',       href: '/studio/review' },
-  { label: 'Client Auth Rest',href: 'https://backend.tmcarleton11.workers.dev/authreset' },
+  { label: 'Client Auth Reset', href: 'https://backend.tmcarleton11.workers.dev/authreset' },
 ];
 
 let sidebarNav, sidebarSecondary, ownerText, aside, overlay, hamBtn;
@@ -103,7 +103,7 @@ function buildLinks(links, currentPath) {
 
 function updateSidebarNav(path) {
   if (!sidebarNav || !sidebarSecondary) return;
-  const isAiSite = path.startsWith('/studio') || path.startsWith('/hq') || path === '/legal' || path === '/portal';
+  const isAiSite = path.startsWith('/studio') || path.startsWith('/hq') || path === '/legal';
   
   sidebarNav.innerHTML = buildLinks(isAiSite ? AI_MENU : MAIN_MENU, path);
   sidebarSecondary.innerHTML = buildLinks(isAiSite ? AI_SECONDARY : MAIN_SECONDARY, path);
@@ -295,7 +295,7 @@ function addTyping(chatWin) {
 async function initGuestbook() {
   try {
     await getFirebaseApp();
-    const { collection, addDoc, getDocs, deleteDoc, doc, orderBy, query, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+    const { collection, addDoc, getDocs, deleteDoc, doc, orderBy, query, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js");
 
     function esc(str) { return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
@@ -1028,8 +1028,8 @@ function initResume() {
 }
 async function initAdmin() {
   await getFirebaseApp();
-  const { onAuthStateChanged, signInWithEmailAndPassword, signOut } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
-  const { doc, getDoc, setDoc, addDoc, getDocs, collection, query, where, deleteDoc, serverTimestamp, limit, updateDoc, writeBatch } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+  const { onAuthStateChanged, signInWithEmailAndPassword, signOut } = await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js');
+  const { doc, getDoc, setDoc, addDoc, getDocs, collection, query, where, deleteDoc, serverTimestamp, limit, updateDoc, writeBatch } = await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js');
 
   let currentAdmin = null;
   let allClients   = [];
@@ -1297,7 +1297,7 @@ async function initAdmin() {
     try {
       const adminDoc = await getDoc(doc(fbDb, 'admins', user.uid));
       if (!adminDoc.exists()) {
-        hideLoading(); await signOut(fbAuth); window.location.href = '/portal'; return;
+        hideLoading(); await signOut(fbAuth); showLoginScreen(); showErr('Access denied. This page is admin-only.'); return;
       }
       currentAdmin = user;
       const aul = document.getElementById('admin-user-label');
@@ -1305,87 +1305,6 @@ async function initAdmin() {
       hideLoading(); showAdmin(); await loadAll();
     } catch (e) {
       hideLoading(); await signOut(fbAuth); showLoginScreen(); showErr('Access denied. This page is admin-only.');
-    }
-  });
-}
-
-async function initPortal() {
-  await getFirebaseApp();
-  const { signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
-  const { doc, getDoc, collection, addDoc, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
-
-  let currentClientUid = null;
-
-  window.portalLogin = async function() {
-    const email = document.getElementById('p-email').value.trim();
-    const pass  = document.getElementById('p-pass').value;
-    const btn   = document.getElementById('p-login-btn');
-    const err   = document.getElementById('p-err');
-    
-    if (!email || !pass) { err.innerText = "Enter email and password."; err.style.display = "block"; return; }
-    
-    btn.disabled = true; btn.innerText = "Verifying..."; err.style.display = "none";
-    try {
-      await signInWithEmailAndPassword(fbAuth, email, pass);
-    } catch (e) {
-      btn.disabled = false; btn.innerText = "Sign In";
-      err.innerText = "Invalid credentials. Contact Minescout support."; err.style.display = "block";
-    }
-  };
-
-  window.portalSignOut = async function() {
-    await signOut(fbAuth);
-    window.location.reload();
-  };
-
-  window.submitCorrection = async function() {
-    const q = document.getElementById('corr-q').value.trim();
-    const a = document.getElementById('corr-a').value.trim();
-    const btn = document.getElementById('corr-submit');
-    const msg = document.getElementById('corr-msg');
-
-    if (!q || !a) { alert("Please fill out both fields."); return; }
-    
-    btn.disabled = true; btn.innerText = "Submitting...";
-    try {
-      await addDoc(collection(fbDb, 'clients', currentClientUid, 'corrections'), {
-        question: q,
-        correction: a,
-        status: 'pending',
-        createdAt: serverTimestamp()
-      });
-      document.getElementById('corr-q').value = '';
-      document.getElementById('corr-a').value = '';
-      msg.style.display = "block";
-      setTimeout(() => msg.style.display = "none", 4000);
-    } catch (e) {
-      alert("Error submitting. Please try again.");
-    }
-    btn.disabled = false; btn.innerText = "Submit to Minescout";
-  };
-
-  onAuthStateChanged(fbAuth, async user => {
-    if (user) {
-      currentClientUid = user.uid;
-      document.getElementById('portal-login').style.display = 'none';
-      document.getElementById('portal-dash').style.display = 'block';
-
-      try {
-        const bizSnap = await getDoc(doc(fbDb, 'clients', user.uid, 'data', 'businessInfo'));
-        const statsSnap = await getDoc(doc(fbDb, 'clients', user.uid, 'data', 'stats'));
-        
-        if (bizSnap.exists()) {
-          document.getElementById('pd-name').innerText = bizSnap.data().name;
-          document.getElementById('pd-plan').innerText = `Active Plan: ${bizSnap.data().plan}`;
-        }
-        if (statsSnap.exists()) {
-          document.getElementById('pd-convos').innerText = statsSnap.data().total || 0;
-        }
-      } catch (e) { console.error("Error loading dashboard", e); }
-
-    } else {
-      document.getElementById('portal-login').style.display = 'block';
-      document.getElementById('portal-dash').style.display = 'none';
     }
   });
 }

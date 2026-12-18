@@ -109,7 +109,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Thoughts & Writing",
-      "words": 724,
+      "words": 725,
       "jsonLd": null
     },
     {
@@ -345,24 +345,24 @@
       "kind": "blog-post",
       "url": "https://minescout.net/blog/database-schema-design.html",
       "title": "Schema Design: Structuring Data for Multi-Tenant SaaS",
-      "description": "How to organize NoSQL databases for multi-tenant isolation and high-speed queries using Firestore and Cloudflare KV.",
+      "description": "How to organize NoSQL data for multi-tenant isolation and high-speed reads using Cloudflare KV and edge workers.",
       "canonical": "https://minescout.net/blog/database-schema-design.html",
       "robots": "index, follow",
       "indexable": true,
       "released": true,
       "ogTitle": "Schema Design: Structuring Data for Multi-Tenant SaaS",
-      "ogDescription": "How to organize NoSQL databases for multi-tenant isolation and high-speed queries using Firestore and Cloudflare KV.",
+      "ogDescription": "How to organize NoSQL data for multi-tenant isolation and high-speed reads using Cloudflare KV and edge workers.",
       "ogImage": "https://minescout.net/assets/og-image.png",
       "ogType": "article",
       "source": "derived",
       "sourceFile": "public/views.js",
       "h1": "Schema Design: Structuring Data for Multi-Tenant SaaS",
-      "words": 237,
+      "words": 235,
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "Schema Design: Structuring Data for Multi-Tenant SaaS",
-        "description": "How to organize NoSQL databases for multi-tenant isolation and high-speed queries using Firestore and Cloudflare KV.",
+        "description": "How to organize NoSQL data for multi-tenant isolation and high-speed reads using Cloudflare KV and edge workers.",
         "datePublished": "2026-09-20",
         "url": "https://minescout.net/blog/database-schema-design.html",
         "mainEntityOfPage": "https://minescout.net/blog/database-schema-design.html",
@@ -851,7 +851,7 @@
       "source": "derived",
       "sourceFile": "public/views.js",
       "h1": "The $0.00 Stack: Launching SaaS on Serverless Free Tiers & PAYU",
-      "words": 279,
+      "words": 286,
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -1107,7 +1107,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "I build fast, custom websites. Made in Sammamish. Built to last.",
-      "words": 446,
+      "words": 448,
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
@@ -1161,7 +1161,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": null,
-      "words": 213,
+      "words": 209,
       "jsonLd": null
     },
     {
@@ -1435,7 +1435,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Pricing",
-      "words": 651,
+      "words": 652,
       "jsonLd": null
     },
     {
@@ -1455,7 +1455,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "The Process",
-      "words": 267,
+      "words": 266,
       "jsonLd": null
     },
     {
@@ -1582,7 +1582,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Tools I Use",
-      "words": 714,
+      "words": 866,
       "jsonLd": null
     },
     {
