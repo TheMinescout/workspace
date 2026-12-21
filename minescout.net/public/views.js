@@ -303,7 +303,7 @@ const WINTER_PROMO_CALLOUT = `
   <div class="ai-callout" style="border-left-color: var(--accent); background: var(--light);">
     <div class="ai-callout-title">❄️ Temporary Winter Offer &mdash; Free for Students</div>
     <div class="ai-callout-desc">
-      This winter season, the <strong>$250 student website option</strong> is <strong>free of charge</strong> for students, robotics teams, scouts, school clubs, and community nonprofits. This is a temporary promotion &mdash; the normal $250 price returns on <strong>January 6, 2027</strong>. Availability is limited, so apply early. <a href="/studio/winter-offer" style="color:var(--accent);">See the full winter offer &rarr;</a>
+      This winter season, the <strong>$250 student website option</strong> is <strong>free of charge</strong> for students, robotics teams, scouts, school clubs, and community nonprofits. This is a temporary promotion &mdash; the normal $250 price returns on <strong>January 6, 2027</strong>. Availability is limited, so apply early. <a href="/studio/holiday-offerings" style="color:var(--accent);">See the holiday offerings &rarr;</a>
     </div>
     <div style="margin-top: 1.25rem;">
       <a href="/studio/intake" class="btn-primary">Apply for the winter offer</a>
@@ -828,22 +828,22 @@ export const views = {
       </div>
     </div>
   `,
-  '/studio/winter-offer': WINTER_STUDENT_PROMO ? `
+  '/studio/holiday-offerings': `
     <div class="main--page">
       <div class="page-content ai-wrap">
-        <p class="ai-eyebrow">Minescout Studio &middot; Temporary Winter Offer</p>
-        <h1 class="ai-title">Free student websites this winter.</h1>
+        <p class="ai-eyebrow">Minescout Studio &middot; Holiday Offerings</p>
+        <h1 class="ai-title">Holiday offerings: free student websites.</h1>
 
-        <p class="ai-lead">For a limited time this winter, the <strong>$250 student website option</strong> is <strong>free of charge</strong> for <strong>students, robotics teams, scouts, school clubs, and community nonprofits</strong>. This is a temporary promotion &mdash; it ends on <strong>January 6, 2027</strong>, when the normal $250 price returns.</p>
+        <p class="ai-lead">For the holiday season, the <strong>$250 student website option</strong> is <strong>free of charge</strong> for <strong>students, robotics teams, scouts, school clubs, and community nonprofits</strong>. This is a temporary promotion &mdash; it ends on <strong>January 6, 2027</strong>, when the normal $250 price returns.</p>
 
         <div class="ai-stats">
-          <div class="ai-stat"><span class="ai-stat-val">Free<em>❄️</em></span><span class="ai-stat-label">Winter offer</span></div>
+          <div class="ai-stat"><span class="ai-stat-val">Free<em>❄️</em></span><span class="ai-stat-label">Holiday offer</span></div>
           <div class="ai-stat"><span class="ai-stat-val">Jan 6<em>, 2027</em></span><span class="ai-stat-label">Offer ends</span></div>
           <div class="ai-stat"><span class="ai-stat-val">~5<em> days</em></span><span class="ai-stat-label">To launch</span></div>
         </div>
 
         <div class="ai-callout" style="border-left-color: var(--accent); background: var(--light);">
-          <div class="ai-callout-title">❄️ What the winter offer covers</div>
+          <div class="ai-callout-title">❄️ What the holiday offer covers</div>
           <div class="ai-callout-desc">The $250 student option includes a custom design, mobile-first pages, join, contact, and sign-up forms, SEO basics, and fast edge hosting &mdash; the same stack as my commercial work. It is free of charge through January 6, 2027. After that date the normal $250 price returns.</div>
         </div>
 
@@ -855,30 +855,14 @@ export const views = {
         </ul>
 
         <div class="ai-section-label">How to claim it</div>
-        <p style="font-size:0.9rem;color:var(--muted);line-height:1.9;margin-bottom:1.5rem;">Tell me what your group does, who it serves, and what you need the site to handle. Availability is limited, so apply early &mdash; and mention the winter offer in your message.</p>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.9;margin-bottom:1.5rem;">Tell me what your group does, who it serves, and what you need the site to handle. Availability is limited, so apply early &mdash; and mention the holiday offer in your message.</p>
         <div class="ai-cta-group" style="margin-bottom:3rem;">
-          <a href="/studio/intake" class="btn-primary">Claim the winter offer</a>
+          <a href="/studio/intake" class="btn-primary">Claim the holiday offer</a>
           <a href="/studio/student-nonprofit" class="btn-ghost">See the student program &rarr;</a>
         </div>
         <p style="margin:-1.5rem 0 3rem;font-size:0.8rem;color:var(--muted);">Prefer email? <a href="${CONTACT_BODIES.studentNonprofit}" style="color:var(--accent);">Send me a message instead &rarr;</a></p>
 
-        <p class="ai-disclaimer">This is a temporary winter promotion from Minescout Studio. The $250 student option is free of charge for eligible students, clubs, and nonprofits through January 6, 2027, then returns to its normal price. Minescout Studio is operated by <a href="/">Thomas Carleton</a>, a student developer in Sammamish, Washington.</p>
-      </div>
-    </div>
-  ` : `
-    <div class="main--page">
-      <div class="page-content ai-wrap">
-        <p class="ai-eyebrow">Minescout Studio &middot; Winter Offer</p>
-        <h1 class="ai-title">The winter offer has ended.</h1>
-
-        <p class="ai-lead">The temporary free winter promotion for the $250 student website option ended on January 6, 2027. Students, robotics teams, scouts, school clubs, and community nonprofits can still apply for the discounted student program.</p>
-
-        <div class="ai-cta-group" style="margin-bottom:3rem;">
-          <a href="/studio/student-nonprofit" class="btn-primary">See the student program</a>
-          <a href="/studio/pricing" class="btn-ghost">See pricing &rarr;</a>
-        </div>
-
-        <p class="ai-disclaimer">Minescout Studio is operated by <a href="/">Thomas Carleton</a>, a student developer in Sammamish, Washington.</p>
+        <p class="ai-disclaimer">This is a temporary holiday promotion from Minescout Studio. The $250 student option is free of charge for eligible students, clubs, and nonprofits through January 6, 2027, then returns to its normal price. Minescout Studio is operated by <a href="/">Thomas Carleton</a>, a student developer in Sammamish, Washington.</p>
       </div>
     </div>
   `,
