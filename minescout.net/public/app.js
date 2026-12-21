@@ -1,6 +1,6 @@
 // app.js — Application Logic & Routing
 
-import { views, SITE_META, contactHref } from './views.js?v=1.423';
+import { views, SITE_META, contactHref, isWinterStudentPromo } from './views.js?v=1.424';
 
 // ── 0. STUDIO MAIL ────────────────────────────────────────────────
 // Every form posts here. The relay (life.minescout.net/server/mail.js) owns
@@ -1635,11 +1635,14 @@ function render(path) {
     return;
   }
   const cleanPath = pathname !== '/' && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
-  const finalPath = cleanPath;
+  let finalPath = cleanPath;
+  // The holiday offerings page exists only during the holiday window; after it
+  // closes the route falls through to the 404 view.
+  if (finalPath === '/studio/holiday-offerings' && !isWinterStudentPromo()) finalPath = '404';
   const content = views[finalPath] || views['404'];
 
   currentPath = finalPath;
-  if (isStudioPath(finalPath)) loadGTM();
+  if (isStudioPath(cleanPath)) loadGTM();
 
   applyPageMeta(finalPath);
   appElement.innerHTML = content;

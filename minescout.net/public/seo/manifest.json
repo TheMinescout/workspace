@@ -1292,6 +1292,26 @@
       }
     },
     {
+      "path": "/studio/holiday-offerings",
+      "kind": "studio-page",
+      "url": "https://minescout.net/studio/holiday-offerings",
+      "title": "Holiday Offerings — Free Student Websites | Minescout Studio",
+      "description": "Temporary holiday offer: the $250 student website option is free for students, clubs, and community nonprofits through January 6, 2027.",
+      "canonical": "https://minescout.net/studio/holiday-offerings",
+      "robots": "noindex, follow",
+      "indexable": false,
+      "released": true,
+      "ogTitle": "Holiday Offerings — Free Student Websites | Minescout Studio",
+      "ogDescription": "Temporary holiday offer: the $250 student website option is free for students, clubs, and community nonprofits through January 6, 2027.",
+      "ogImage": "https://minescout.net/assets/og-image.png",
+      "ogType": "website",
+      "source": "override",
+      "sourceFile": "public/views.js",
+      "h1": "Holiday offerings: free student websites.",
+      "words": 262,
+      "jsonLd": null
+    },
+    {
       "path": "/studio/info",
       "kind": "studio-form",
       "url": "https://minescout.net/studio/info",
@@ -1583,26 +1603,6 @@
       "sourceFile": "public/views.js",
       "h1": "Tools I Use",
       "words": 866,
-      "jsonLd": null
-    },
-    {
-      "path": "/studio/winter-offer",
-      "kind": "studio-page",
-      "url": "https://minescout.net/studio/winter-offer",
-      "title": "Free Student Websites — Winter Offer | Minescout Studio",
-      "description": "Temporary winter offer: the $250 student website option is free for students, clubs, and community nonprofits through January 6, 2027.",
-      "canonical": "https://minescout.net/studio/winter-offer",
-      "robots": "noindex, follow",
-      "indexable": false,
-      "released": true,
-      "ogTitle": "Free Student Websites — Winter Offer | Minescout Studio",
-      "ogDescription": "Temporary winter offer: the $250 student website option is free for students, clubs, and community nonprofits through January 6, 2027.",
-      "ogImage": "https://minescout.net/assets/og-image.png",
-      "ogType": "website",
-      "source": "override",
-      "sourceFile": "public/views.js",
-      "h1": "The winter offer has ended.",
-      "words": 64,
       "jsonLd": null
     },
     {

@@ -53,11 +53,11 @@
       "title": "Websites for Clubs & Nonprofits | Minescout Studio",
       "description": "Discounted custom websites for students, robotics teams, scouts, school clubs, and local nonprofits. Projects from $250 to $750 with fast turnaround."
     },
-    "/studio/winter-offer": {
-      "title": "Free Student Websites — Winter Offer | Minescout Studio",
-      "description": "Temporary winter offer: the $250 student website option is free for students, clubs, and community nonprofits through January 6, 2027.",
+    "/studio/holiday-offerings": {
+      "title": "Holiday Offerings — Free Student Websites | Minescout Studio",
+      "description": "Temporary holiday offer: the $250 student website option is free for students, clubs, and community nonprofits through January 6, 2027.",
       "indexable": false,
-      "notes": "Temporary winter promotion page, shared by link rather than search. Noindex and out of the sitemap; it shows an offer-ended message after January 6, 2027."
+      "notes": "Temporary holiday promotion page, shared by link rather than search. Noindex and out of the sitemap; it renders the 404 view after January 6, 2027."
     },
     "/studio/clients": {
       "title": "Client Work — Minescout Studio",
