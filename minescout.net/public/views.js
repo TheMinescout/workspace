@@ -238,7 +238,7 @@ export function contactHref(body) {
 const CONTACT_PLACEHOLDERS =
   '\n\nA bit about my project:\n- What I need:\n- Who it is for:\n- Timeline:';
 
-const CONTACT_BODIES = {
+export const CONTACT_BODIES = {
   portfolio: contactHref(
     "Hi Thomas — I'd like to talk about the Portfolio Website plan (starting at $750)." + CONTACT_PLACEHOLDERS,
   ),
@@ -281,6 +281,17 @@ const CONTACT_BODIES = {
     "Hi Thomas — I'm not sure which plan fits yet. Here's what I'm working with:" +
       '\n\n- What I need:\n- Who it is for:\n- Budget or timeline:',
   ),
+  startProject: contactHref(
+    "Hi Thomas — I'd like to start a project." + CONTACT_PLACEHOLDERS,
+  ),
+  holidayOffer: contactHref(
+    "Hi Thomas — I'd like to claim the holiday offer (the $250 student website option is free through January 6, 2027)." +
+      '\n\nA bit about my group:\n- School, club, or nonprofit:\n- What the site needs to do:\n- Who it serves:',
+  ),
+  roi: contactHref(
+    "Hi Thomas — I ran the Growth & Efficiency Calculator and I'd like to go over the numbers with you." +
+      '\n\nA bit about my business:\n- What I need:\n- Where leads come from now:\n- Timeline:',
+  ),
 };
 
 // ---------------------------------------------------------------------------
@@ -306,7 +317,7 @@ const WINTER_PROMO_CALLOUT = `
       This winter season, the <strong>$250 student website option</strong> is <strong>free of charge</strong> for students, robotics teams, scouts, school clubs, and community nonprofits. This is a temporary promotion &mdash; the normal $250 price returns on <strong>January 6, 2027</strong>. Availability is limited, so apply early. <a href="/studio/holiday-offerings" style="color:var(--accent);">See the holiday offerings &rarr;</a>
     </div>
     <div style="margin-top: 1.25rem;">
-      <a href="/studio/intake" class="btn-primary">Apply for the winter offer</a>
+      <a href="${CONTACT_BODIES.holidayOffer}" class="btn-primary">Apply for the winter offer</a>
     </div>
   </div>`;
 
@@ -689,7 +700,7 @@ export const views = {
         <div class="ai-section-label">Ready when you are</div>
         <p class="ai-lead" style="margin-bottom:1.5rem;">Tell me what your business does and what your current site gets wrong. You will get a straight answer on scope and price, usually within a day.</p>
         <div class="ai-cta-group" style="margin-bottom:3rem;">
-          <a href="/studio/intake" class="btn-primary">Start a project</a>
+          <a href="${CONTACT_BODIES.localWeb}" class="btn-primary">Start a project</a>
           <a href="/studio/pricing" class="btn-ghost">See pricing &rarr;</a>
         </div>
         <p style="margin:-1.5rem 0 3rem;font-size:0.8rem;color:var(--muted);">Prefer email? <a href="${CONTACT_BODIES.localWeb}" style="color:var(--accent);">Send me a message instead &rarr;</a></p>
@@ -756,7 +767,7 @@ export const views = {
         <div class="ai-section-label">Ready when you are</div>
         <p class="ai-lead" style="margin-bottom:1.5rem;">Tell me what you sell, which products need configuration, and who will add new products after launch. Those three answers move the quote more than anything else.</p>
         <div class="ai-cta-group" style="margin-bottom:3rem;">
-          <a href="/studio/intake" class="btn-primary">Scope a storefront</a>
+          <a href="${CONTACT_BODIES.storefront}" class="btn-primary">Scope a storefront</a>
           <a href="/blog/chop-lab-storefront.html" class="btn-ghost">Read the case study &rarr;</a>
         </div>
         <p style="margin:-1.5rem 0 3rem;font-size:0.8rem;color:var(--muted);">Prefer email? <a href="${CONTACT_BODIES.storefront}" style="color:var(--accent);">Send me a message instead &rarr;</a></p>
@@ -813,7 +824,7 @@ export const views = {
         <div class="ai-section-label">Ready when you are</div>
         <p class="ai-lead" style="margin-bottom:1.5rem;">Tell me what your group does, who it serves, and what you need the site to handle. Availability is limited each semester, so apply early.</p>
         <div class="ai-cta-group" style="margin-bottom:3rem;">
-          <a href="/studio/intake" class="btn-primary">Apply for the program</a>
+          <a href="${CONTACT_BODIES.studentNonprofit}" class="btn-primary">Apply for the program</a>
           <a href="/studio/clients" class="btn-ghost">See client work &rarr;</a>
         </div>
         <p style="margin:-1.5rem 0 3rem;font-size:0.8rem;color:var(--muted);">Prefer email? <a href="${CONTACT_BODIES.studentNonprofit}" style="color:var(--accent);">Send me a message instead &rarr;</a></p>
@@ -857,7 +868,7 @@ export const views = {
         <div class="ai-section-label">How to claim it</div>
         <p style="font-size:0.9rem;color:var(--muted);line-height:1.9;margin-bottom:1.5rem;">Tell me what your group does, who it serves, and what you need the site to handle. Availability is limited, so apply early &mdash; and mention the holiday offer in your message.</p>
         <div class="ai-cta-group" style="margin-bottom:3rem;">
-          <a href="/studio/intake" class="btn-primary">Claim the holiday offer</a>
+          <a href="${CONTACT_BODIES.holidayOffer}" class="btn-primary">Claim the holiday offer</a>
           <a href="/studio/student-nonprofit" class="btn-ghost">See the student program &rarr;</a>
         </div>
         <p style="margin:-1.5rem 0 3rem;font-size:0.8rem;color:var(--muted);">Prefer email? <a href="${CONTACT_BODIES.studentNonprofit}" style="color:var(--accent);">Send me a message instead &rarr;</a></p>
@@ -1254,7 +1265,7 @@ export const views = {
             <button type="button" class="btn-ghost" id="ai-verdict-btn" onclick="window.getAIVerdict()" style="margin-top: 1rem; font-size: 0.7rem; padding: 0.5rem 1rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">✨ Generate AI Analysis</button>
             <a href="/contact" class="btn-ghost" id="roi-contact-cta" style="margin-top: 1rem; margin-left: 0.5rem; font-size: 0.7rem; padding: 0.5rem 1rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">✉️ Email These Numbers</a>
           </div>
-          <a href="/studio/intake" class="verdict-cta">Get started</a>
+          <a href="${CONTACT_BODIES.roi}" class="verdict-cta">Get started</a>
         </div>
 
         <div class="calc-container">
@@ -1297,85 +1308,6 @@ export const views = {
             </div>
             <p class="impact-note">*Based on a conservative 2% increase in conversion rate via instant AI engagement and modern site speed optimization.</p>
           </div>
-        </div>
-      </div>
-    </div>
-  `,
-  '/studio/intake': `
-    <div class="main--page" style="padding: 0; width: 100%;">
-      <div class="intake-root">
-        <div class="form-wrapper">
-          <div class="form-header">
-            <h1>Custom Intelligence Intake</h1>
-            <p>Provide the operational data for your Minescout Studio integration.</p>
-          </div>
-          <form id="intakeForm" onsubmit="event.preventDefault(); window.openIntakePreview();">
-            <div class="form-grid">
-              <div class="form-group"><label>Business Name</label><input type="text" id="f_business" required></div>
-              <div class="form-group"><label>Primary Contact Name</label><input type="text" id="f_contact" required></div>
-              <div class="form-group"><label>Contact Email</label><input type="email" id="f_email" required></div>
-              <div class="form-group"><label>Contact Phone</label><input type="tel" id="f_phone" required></div>
-              <div class="form-group full"><label>Website URL</label><input type="url" id="f_website" placeholder="https://"></div>
-              <div class="form-group full"><label>The Time-Wasters (Top 5 FAQs)</label><textarea id="f_faqs" placeholder="What questions do customers constantly ask you?" required></textarea></div>
-              <div class="form-group full"><label>Pricing Structure</label><textarea id="f_pricing" placeholder="Flat rates? Custom quotes? Starting minimums?" required></textarea></div>
-              <div class="form-group full"><label>Logistics, Hours, & Policies</label><textarea id="f_logistics" required></textarea></div>
-              <div class="form-group full"><label>Conversion Objective & AI Tone</label><textarea id="f_tone" placeholder="Should the AI be professional? Casual? Is the goal to book a call?" required></textarea></div>
-            </div>
-            <button type="submit" class="intake-btn">Generate Intelligence Document</button>
-          </form>
-        </div>
-
-        <div class="modal-overlay" id="previewModal">
-          <div class="modal-content">
-            <div class="modal-actions">
-              <button class="btn-outline" onclick="window.closeIntakePreview()">← Edit Answers</button>
-              <span style="font-weight: 600; color: var(--fg);">Review Data</span>
-              <button class="btn-submit" onclick="window.submitIntakeToCloudflare()">Approve & Submit</button>
-            </div>
-            <div class="plan-container" id="pdfDocument">
-              <div class="status-stamp">Client Intake</div>
-              <div class="pdf-header">
-                <div class="brand"><h2 class="brand-title">Minescout Studio</h2><p>Custom Intelligence File</p></div>
-                <div style="text-align: right; font-size: 0.85rem; line-height: 1.5; color: var(--fg);">
-                  <strong>Client:</strong> <span id="p_client"></span><br>
-                  <strong>Project:</strong> Managed AI Integration<br>
-                  <strong>Date:</strong> <span id="p_date"></span>
-                </div>
-              </div>
-              <section>
-                <h2>Part 01: The Basics</h2>
-                <ul class="question-list">
-                  <li><strong>Business Name:</strong> <div class="data-fill" id="p_business"></div></li>
-                  <li><strong>Primary Contact:</strong> <div class="data-fill" id="p_contact"></div></li>
-                  <li><strong>Website URL:</strong> <div class="data-fill" id="p_website"></div></li>
-                  <li><strong>Email & Phone:</strong> <div class="data-fill" id="p_contactInfo"></div></li>
-                </ul>
-              </section>
-              <section>
-                <h2>Part 02: Knowledge Base & Policies</h2>
-                <ul class="question-list">
-                  <li><strong>The Time-Wasters (FAQs):</strong> <div class="data-fill" id="p_faqs"></div></li>
-                  <li><strong>Pricing Structure:</strong> <div class="data-fill" id="p_pricing"></div></li>
-                  <li><strong>Logistics & Hours:</strong> <div class="data-fill" id="p_logistics"></div></li>
-                </ul>
-              </section>
-              <section>
-                <h2>Part 03: Conversion & Voice</h2>
-                <ul class="question-list">
-                  <li><strong>Tone & Objectives:</strong> <div class="data-fill" id="p_tone"></div></li>
-                </ul>
-              </section>
-              <div class="pdf-footer">
-                <div>Generated by Minescout Studio System</div><div>minescout.net/studio</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="loading-screen">
-          <div class="spinner"></div>
-          <h2 style="font-family: var(--serif); color: var(--fg);">Encrypting & Transmitting</h2>
-          <p style="color: var(--muted);">Routing data via Minescout Edge Network...</p>
         </div>
       </div>
     </div>
@@ -1948,7 +1880,6 @@ export const views = {
   };
 
 // Ensure aliases are set
-views['/studio/info'] = views['/studio/intake'];
 views['/legal'] = views['/studio/legal'];
 
 // ---------------------------------------------------------------------------
@@ -2469,7 +2400,7 @@ registerPost('/blog/custom-website-vs-wix-squarespace.html', "Nov 27, 2026", "Bu
   <p style="margin-bottom: 1.25rem;">Plenty of businesses should stay on Wix or Squarespace, and I will say so. If you need a one-page brochure you can edit yourself this afternoon, or a store with hundreds of items that has to be live this week, a hosted builder is a reasonable answer and custom work would be overkill. The mistake is not starting on a platform. It is staying on one long after the site has outgrown it, paying every month for a design you cannot take with you.</p>
 
   <h2 style="margin: 2.5rem 0 1rem; font-family: var(--serif);">Where to go next</h2>
-  <p style="margin-bottom: 1.25rem;">If you are in Sammamish, Issaquah, Redmond, or Bellevue, the <a href="/studio/local-web-design" style="color: var(--accent);">local web design page</a> covers what a fast, custom site includes and what it starts at. The <a href="/studio/pricing" style="color: var(--accent);">pricing page</a> lists every tier and every care plan, with the caveat that none of the monthly plans is required. When you are ready to talk scope, <a href="/studio/intake" style="color: var(--accent);">start a project</a> and you will get a straight number instead of a range.</p>
+  <p style="margin-bottom: 1.25rem;">If you are in Sammamish, Issaquah, Redmond, or Bellevue, the <a href="/studio/local-web-design" style="color: var(--accent);">local web design page</a> covers what a fast, custom site includes and what it starts at. The <a href="/studio/pricing" style="color: var(--accent);">pricing page</a> lists every tier and every care plan, with the caveat that none of the monthly plans is required. When you are ready to talk scope, <a href="${CONTACT_BODIES.startProject}" style="color: var(--accent);">start a project</a> and you will get a straight number instead of a range.</p>
   `
 );
 
@@ -2532,7 +2463,7 @@ registerPost('/blog/sammamish-small-business-website-guide.html', "Dec 4, 2026",
   </ul>
 
   <h2 style="margin: 2.5rem 0 1rem; font-family: var(--serif);">Next step</h2>
-  <p style="margin-bottom: 1.25rem;">If you want the short version of all of this for the Eastside, the <a href="/studio/local-web-design" style="color: var(--accent);">local web design page</a> lays out what a fast, custom site includes, what it starts at, and how the build runs from first call to launch. When you are ready to talk about your own business, <a href="/studio/intake" style="color: var(--accent);">start a project</a> and tell me what your current site gets wrong.</p>
+  <p style="margin-bottom: 1.25rem;">If you want the short version of all of this for the Eastside, the <a href="/studio/local-web-design" style="color: var(--accent);">local web design page</a> lays out what a fast, custom site includes, what it starts at, and how the build runs from first call to launch. When you are ready to talk about your own business, <a href="${CONTACT_BODIES.startProject}" style="color: var(--accent);">start a project</a> and tell me what your current site gets wrong.</p>
   `
 );
 
@@ -2593,6 +2524,6 @@ registerPost('/blog/websites-for-clubs-robotics-nonprofits.html', "Dec 11, 2026"
 
   <h2 style="margin: 2.5rem 0 1rem; font-family: var(--serif);">How to apply</h2>
   <p style="margin-bottom: 1.25rem;">Availability is limited each semester, so the earlier in the term the better. Have four things ready: the club's logo, a handful of photos, the current schedule, and the sponsor list. That is enough to start, and anything missing can be added after launch.</p>
-  <p style="margin-bottom: 1.25rem;">The <a href="/studio/student-nonprofit" style="color: var(--accent);">student and nonprofit program page</a> explains who it is for and what is included. The <a href="/studio/clients" style="color: var(--accent);">client work page</a> shows the same stack running live sites for an artist, an accessibility startup, and a ceramics studio &mdash; the standard does not drop because the budget is smaller. When you are ready, <a href="/studio/intake" style="color: var(--accent);">start a project</a> and tell me what your group does and who it serves.</p>
+  <p style="margin-bottom: 1.25rem;">The <a href="/studio/student-nonprofit" style="color: var(--accent);">student and nonprofit program page</a> explains who it is for and what is included. The <a href="/studio/clients" style="color: var(--accent);">client work page</a> shows the same stack running live sites for an artist, an accessibility startup, and a ceramics studio &mdash; the standard does not drop because the budget is smaller. When you are ready, <a href="${CONTACT_BODIES.startProject}" style="color: var(--accent);">start a project</a> and tell me what your group does and who it serves.</p>
   `
 );

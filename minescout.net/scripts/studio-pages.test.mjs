@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { SITE_META, views } from "../public/views.js";
+import { SITE_META, views, CONTACT_BODIES } from "../public/views.js";
 
 const SITEMAP = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
 const MANIFEST = JSON.parse(readFileSync(new URL("../public/seo/manifest.json", import.meta.url), "utf8"));
@@ -27,21 +27,21 @@ const PAGES = [
     route: "/studio/local-web-design",
     h1: "Fast, custom websites for Sammamish and Eastside small businesses.",
     title: "Local Web Design in Sammamish & Bellevue | Minescout Studio",
-    ctaLinks: ["/studio/intake", "/studio/pricing"],
+    ctaLinks: [CONTACT_BODIES.localWeb, "/studio/pricing"],
     prices: ["750", "1,500", "2,500", "10", "75"],
   },
   {
     route: "/studio/custom-storefronts",
     h1: "Custom e-commerce storefronts built for speed and zero platform bloat.",
     title: "Custom Online Storefronts | Minescout Studio",
-    ctaLinks: ["/studio/intake", "/blog/chop-lab-storefront.html"],
+    ctaLinks: [CONTACT_BODIES.storefront, "/blog/chop-lab-storefront.html"],
     prices: ["2,500", "3,500", "15", "75"],
   },
   {
     route: "/studio/student-nonprofit",
     h1: "Custom websites for student organizations, clubs, and local nonprofits.",
     title: "Websites for Clubs & Nonprofits | Minescout Studio",
-    ctaLinks: ["/studio/intake", "/studio/clients"],
+    ctaLinks: [CONTACT_BODIES.studentNonprofit, "/studio/clients"],
     prices: ["250", "750", "10", "15"],
   },
 ];

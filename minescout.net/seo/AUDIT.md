@@ -44,9 +44,9 @@ at the time. Each
 route now ships its own `<title>`, description, canonical, robots directive and
 social tags in the HTML itself.
 
-Two pages that the audit counted as duplicate content are aliases
-(`/studio/info` → `/studio/intake`, `/legal` → `/studio/legal`). They keep a
-useful title but declare the canonical of the page they duplicate and are
+One page that the audit counted as duplicate content is an alias
+(`/legal` → `/studio/legal`). It keeps a
+useful title but declares the canonical of the page it duplicates and is
 `noindex`, which is the correct signal for a duplicate URL that must keep
 working.
 

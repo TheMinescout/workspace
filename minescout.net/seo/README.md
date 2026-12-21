@@ -131,8 +131,8 @@ release is an error, because that URL 404s for a crawler.
 
 - `/studio/admin`, `/studio/review`, `/studio/chat-config` and the other app
   screens are `noindex` — they are tools, not marketing pages.
-- `/studio/info` and `/legal` are aliases: they keep their own title but point
-  their canonical at the page they duplicate, and are noindex.
+- `/legal` is an alias: it keeps its own title but points its canonical at
+  `/studio/legal`, the page it duplicates, and is noindex.
 - `/services/donations` is a retired demo kept as a `noindex` placeholder so the
   URL does not 404.
 - Blog posts are gated by date. A scheduled post is `noindex` and unlinked until

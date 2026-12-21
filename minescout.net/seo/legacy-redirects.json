@@ -8,8 +8,8 @@
     "/ai/clients": "/studio/clients",
     "/ai/tools": "/studio/tools",
     "/ai/roi": "/studio/roi",
-    "/ai/intake": "/studio/intake",
-    "/ai/info": "/studio/intake",
+    "/ai/intake": "/contact",
+    "/ai/info": "/contact",
     "/ai/creation": "/studio/creation",
     "/ai/review": "/studio/review",
     "/ai/local-web-design": "/studio/local-web-design",
@@ -17,6 +17,8 @@
     "/ai/student-nonprofit": "/studio/student-nonprofit",
     "/ai/admin": "/studio/admin",
     "/ai/chat-config": "/studio/chat-config",
+    "/studio/intake": "/contact",
+    "/studio/info": "/contact",
     "/studio/2026": "/studio"
   }
 }

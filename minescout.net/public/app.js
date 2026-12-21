@@ -1,6 +1,6 @@
 // app.js — Application Logic & Routing
 
-import { views, SITE_META, contactHref, isWinterStudentPromo } from './views.js?v=1.424';
+import { views, SITE_META, contactHref, CONTACT_BODIES, isWinterStudentPromo } from './views.js?v=1.425';
 
 // ── 0. STUDIO MAIL ────────────────────────────────────────────────
 // Every form posts here. The relay (life.minescout.net/server/mail.js) owns
@@ -79,7 +79,7 @@ const AI_MENU = [
 ];
 
 const AI_SECONDARY = [
-  { label: 'Enquire',      href: '/studio/intake' },
+  { label: 'Enquire',      href: CONTACT_BODIES.startProject },
   { label: 'Legal',        href: '/studio/legal' },
   { label: 'Portfolio',    href: '/' },
   { label: 'Ask AI',       href: '/ask' },
@@ -683,82 +683,6 @@ function initROI() {
   };
 
   window.calcROI(); 
-}
-
-function initIntake() {
-  const dateEl = document.getElementById('p_date');
-  if (dateEl) {
-    dateEl.innerText = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-  }
-
-  window.openIntakePreview = function() {
-    document.getElementById('p_client').innerText = document.getElementById('f_business').value;
-    document.getElementById('p_business').innerText = document.getElementById('f_business').value;
-    document.getElementById('p_contact').innerText = document.getElementById('f_contact').value;
-    document.getElementById('p_website').innerText = document.getElementById('f_website').value || "None provided";
-    document.getElementById('p_contactInfo').innerText = document.getElementById('f_email').value + " | " + document.getElementById('f_phone').value;
-    
-    document.getElementById('p_faqs').innerText = document.getElementById('f_faqs').value;
-    document.getElementById('p_pricing').innerText = document.getElementById('f_pricing').value;
-    document.getElementById('p_logistics').innerText = document.getElementById('f_logistics').value;
-    document.getElementById('p_tone').innerText = document.getElementById('f_tone').value;
-
-    document.getElementById('previewModal').style.display = 'flex';
-    document.body.style.overflow = 'hidden'; 
-  };
-
-  window.closeIntakePreview = function() {
-    document.getElementById('previewModal').style.display = 'none';
-    document.body.style.overflow = 'auto';
-  };
-
-  window.closeIntakeSuccess = function() {
-    document.getElementById('loading-screen').style.display = 'none';
-    document.getElementById('previewModal').style.display = 'none';
-    document.body.style.overflow = 'auto';
-    navigate('/studio'); 
-  };
-
-  window.submitIntakeToCloudflare = async function() {
-    document.getElementById('previewModal').style.display = 'none';
-    document.getElementById('loading-screen').style.display = 'block';
-
-    const business = document.getElementById('f_business').value;
-    const contact = document.getElementById('f_contact').value;
-    const email = document.getElementById('f_email').value;
-    const phone = document.getElementById('f_phone').value;
-    const website = document.getElementById('f_website').value || 'N/A';
-    
-    const faqs = document.getElementById('f_faqs').value;
-    const pricing = document.getElementById('f_pricing').value;
-    const logistics = document.getElementById('f_logistics').value;
-    const tone = document.getElementById('f_tone').value;
-
-    // The mail relay owns the template and the recipients; the browser only
-    // sends fields. See life.minescout.net/server/mail.js.
-    try {
-      await postStudioMail('minescout/studio-intake', {
-        business, contact, email, phone, website, faqs, pricing, logistics, tone,
-      });
-
-
-      document.getElementById('loading-screen').innerHTML = `
-        <div style="max-width: 450px; margin: 0 auto; text-align: center;">
-          <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
-          <h2 style="font-family: var(--serif); color: #10b981; margin-bottom: 15px;">Transmission Complete</h2>
-          <p style="color: var(--muted); margin-bottom: 10px;">Your Intelligence File has been securely submitted to the Minescout Engine.</p>
-          <p style="color: var(--muted); margin-bottom: 30px;">A confirmation copy has been sent to <strong>${email}</strong>.</p>
-          <button class="btn-primary" onclick="window.closeIntakeSuccess()" style="width: 100%;">Return to Dashboard</button>
-        </div>
-      `;
-
-    } catch (err) {
-      console.error(err);
-      alert("There was an issue connecting to the edge network. Please try again.");
-      document.getElementById('loading-screen').style.display = 'none';
-      document.getElementById('previewModal').style.display = 'flex';
-    }
-  };
 }
 
 function initPricing() {
@@ -1657,7 +1581,6 @@ function render(path) {
   else if (finalPath === '/hq') initHQ();
   else if (finalPath === '/studio/roi') initROI();
   else if (finalPath === '/studio/creation') initCreation();
-  else if (finalPath === '/studio/intake' || finalPath === '/studio/info') initIntake();
   else if (finalPath === '/studio/pricing') initPricing();
   else if (finalPath === '/studio/legal' || finalPath === '/legal') initLegal();
   else if (finalPath === '/studio/admin' || finalPath === '/admin') initAdmin();
