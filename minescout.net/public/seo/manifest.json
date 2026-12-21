@@ -1201,7 +1201,7 @@
       "source": "override",
       "sourceFile": "public/views.js",
       "h1": "Client Work",
-      "words": 367,
+      "words": 392,
       "jsonLd": null
     },
     {
@@ -1583,6 +1583,26 @@
       "sourceFile": "public/views.js",
       "h1": "Tools I Use",
       "words": 866,
+      "jsonLd": null
+    },
+    {
+      "path": "/studio/winter-offer",
+      "kind": "studio-page",
+      "url": "https://minescout.net/studio/winter-offer",
+      "title": "Free Student Websites — Winter Offer | Minescout Studio",
+      "description": "Temporary winter offer: the $250 student website option is free for students, clubs, and community nonprofits through January 6, 2027.",
+      "canonical": "https://minescout.net/studio/winter-offer",
+      "robots": "noindex, follow",
+      "indexable": false,
+      "released": true,
+      "ogTitle": "Free Student Websites — Winter Offer | Minescout Studio",
+      "ogDescription": "Temporary winter offer: the $250 student website option is free for students, clubs, and community nonprofits through January 6, 2027.",
+      "ogImage": "https://minescout.net/assets/og-image.png",
+      "ogType": "website",
+      "source": "override",
+      "sourceFile": "public/views.js",
+      "h1": "The winter offer has ended.",
+      "words": 64,
       "jsonLd": null
     },
     {
