@@ -84,15 +84,6 @@
       "title": "Growth & Efficiency Calculator | Minescout Studio",
       "description": "Estimate what a faster site and less manual work are worth to your business with the Studio growth and efficiency calculator."
     },
-    "/studio/intake": {
-      "title": "Project Intake | Minescout Studio",
-      "description": "Start a Studio project: tell me about your business, your current site, and what you need. Intake takes about five minutes."
-    },
-    "/studio/info": {
-      "indexable": false,
-      "canonical": "https://minescout.net/studio/intake",
-      "notes": "Alias of /studio/intake, the same view under an older URL."
-    },
     "/studio/admin": {
       "title": "Studio Admin",
       "indexable": false,

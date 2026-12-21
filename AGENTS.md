@@ -148,7 +148,7 @@ or EmailJS to send any more.
   (`src/components/consultation-form.tsx`), the invoice page
   (`src/routes/invoice.tsx`), and resends (`src/routes/outbox.tsx`).
 - `minescout.net/public/app.js` — `postStudioMail(form, fields)` posts the
-  contact form, the studio consultation spec and the intelligence-file intake.
+  contact form and the studio consultation spec.
   `public/services/lawn-care/index.html` has its own copy of the same call for
   SmartCut leads.
 - `life.minescout.net/src/pages/CategoryPage.jsx` posts the feature request to
@@ -159,7 +159,8 @@ or EmailJS to send any more.
 - The forms are `minescout/contact`, `minescout/studio-consult`,
   `minescout/studio-intake`, `minescout/lawn-care`, `life/feature-request`,
   `beta/inquiry`, `beta/feature-request`. `FORM_NAMES` in `server/mail.js` is
-  the list; an unknown name is a `400`.
+  the list; an unknown name is a `400`. Nothing posts
+  `minescout/studio-intake` any more; it stays accepted for old clients.
 - The Apps Script `doGet` still answers the `/invoice` passcode when
   `STUDIO_PASSCODE` is unset, and nothing else. Set `STUDIO_PASSCODE` in `.env`
   to drop that dependency; the compare is constant-time and server-side.

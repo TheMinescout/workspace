@@ -165,7 +165,6 @@ customer fields so you can see both copies:
 | --- | --- | --- |
 | minescout.net | `/contact` | One email to the studio inbox, `Reply-To` your address. |
 | minescout.net | `/studio/creation` → claim form | One email with the consultation transcript. |
-| minescout.net | `/studio/intake` | Two emails: the report to the studio, a receipt to the customer. |
 | minescout.net | `/services/lawn-care` | One SmartCut lead to the studio inbox. |
 | beta.minescout.net | `/email` and `/feature-requests` | One email each to the studio inbox. |
 | life.minescout.net | `/pages/ai-posts` → feature request | One email to the studio inbox. |

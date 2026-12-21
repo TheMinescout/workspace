@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { BLOG_POSTS, isReleased, views } from "../public/views.js";
+import { BLOG_POSTS, isReleased, views, CONTACT_BODIES } from "../public/views.js";
 
 const SITEMAP = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
 const MANIFEST = JSON.parse(readFileSync(new URL("../public/seo/manifest.json", import.meta.url), "utf8"));
@@ -44,21 +44,21 @@ const SCHEDULED_POSTS = [
     title: "Custom Website vs. Wix and Squarespace: When Should a Small Business Upgrade?",
     date: "Nov 27, 2026",
     lastmod: "2026-11-27",
-    links: ["/studio/local-web-design", "/studio/intake", "/studio/pricing"],
+    links: ["/studio/local-web-design", CONTACT_BODIES.startProject, "/studio/pricing"],
   },
   {
     href: "/blog/sammamish-small-business-website-guide.html",
     title: "What Sammamish &amp; Eastside Small Businesses Should Look for in a Website (2026 Guide)",
     date: "Dec 4, 2026",
     lastmod: "2026-12-04",
-    links: ["/studio/local-web-design", "/blog/chop-lab-storefront.html", "/blog/chop-lab-spa.html", "/studio/intake"],
+    links: ["/studio/local-web-design", "/blog/chop-lab-storefront.html", "/blog/chop-lab-spa.html", CONTACT_BODIES.startProject],
   },
   {
     href: "/blog/websites-for-clubs-robotics-nonprofits.html",
     title: "How Student Clubs, Robotics Teams, and Local Nonprofits Can Get a Custom Website Under $750",
     date: "Dec 11, 2026",
     lastmod: "2026-12-11",
-    links: ["/studio/student-nonprofit", "/studio/clients", "/studio/intake"],
+    links: ["/studio/student-nonprofit", "/studio/clients", CONTACT_BODIES.startProject],
   },
 ];
 
@@ -315,7 +315,8 @@ test("every internal link in a scheduled post resolves to a view", () => {
     const hrefs = [...after[post.href].matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
     assert.ok(hrefs.length > 0, `${post.href} has no internal links`);
     for (const href of hrefs) {
-      assert.ok(views[href], `${post.href} links to ${href}, which has no registered view`);
+      const path = href.split(/[?#]/)[0];
+      assert.ok(views[path], `${post.href} links to ${href}, which has no registered view`);
     }
   }
 });

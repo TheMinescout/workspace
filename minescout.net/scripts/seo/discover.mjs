@@ -69,7 +69,6 @@ export function classify(path) {
     return "studio-service";
   }
   if (["/studio/legal", "/legal"].includes(path)) return "legal";
-  if (["/studio/intake", "/studio/info"].includes(path)) return "studio-form";
   if (["/studio/admin", "/studio/clients/portal"].includes(path)) return "studio-app";
   if (path.startsWith("/studio/")) return "studio-page";
   if (path.startsWith("/services/")) return "service-demo";
