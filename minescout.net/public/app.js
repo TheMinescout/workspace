@@ -1,6 +1,6 @@
 // app.js — Application Logic & Routing
 
-import { views, SITE_META, contactHref } from './views.js?v=1.422';
+import { views, SITE_META, contactHref } from './views.js?v=1.423';
 
 // ── 0. STUDIO MAIL ────────────────────────────────────────────────
 // Every form posts here. The relay (life.minescout.net/server/mail.js) owns

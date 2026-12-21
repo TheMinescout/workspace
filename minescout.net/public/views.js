@@ -284,6 +284,33 @@ const CONTACT_BODIES = {
 };
 
 // ---------------------------------------------------------------------------
+// Winter student promotion
+//
+// The $250 student website option is free during the winter season. This is a
+// temporary offer that closes on January 6, 2027, when the normal $250 price
+// returns.
+// ---------------------------------------------------------------------------
+const WINTER_PROMO_START = new Date(2026, 11, 1); // December 1, 2026
+const WINTER_PROMO_END = new Date(2027, 0, 6); // January 6, 2027
+
+export function isWinterStudentPromo(now = new Date()) {
+  return now >= WINTER_PROMO_START && now < WINTER_PROMO_END;
+}
+
+const WINTER_STUDENT_PROMO = isWinterStudentPromo();
+
+const WINTER_PROMO_CALLOUT = `
+  <div class="ai-callout" style="border-left-color: var(--accent); background: var(--light);">
+    <div class="ai-callout-title">❄️ Temporary Winter Offer &mdash; Free for Students</div>
+    <div class="ai-callout-desc">
+      This winter season, the <strong>$250 student website option</strong> is <strong>free of charge</strong> for students, robotics teams, scouts, school clubs, and community nonprofits. This is a temporary promotion &mdash; the normal $250 price returns on <strong>January 6, 2027</strong>. Availability is limited, so apply early. <a href="/studio/winter-offer" style="color:var(--accent);">See the full winter offer &rarr;</a>
+    </div>
+    <div style="margin-top: 1.25rem;">
+      <a href="/studio/intake" class="btn-primary">Apply for the winter offer</a>
+    </div>
+  </div>`;
+
+// ---------------------------------------------------------------------------
 // Views object
 // ---------------------------------------------------------------------------
 
@@ -586,7 +613,7 @@ export const views = {
         <div class="ai-features">
           <a href="/studio/local-web-design" class="ai-feature"><div class="ai-feature-icon">📍</div><div><div class="ai-feature-title">Local Web Design</div><div class="ai-feature-desc">Fast, custom websites for small businesses in Sammamish, Issaquah, Redmond, and Bellevue, with pricing from $750.</div></div><span class="ai-feature-badge badge-live">Service</span></a>
           <a href="/studio/custom-storefronts" class="ai-feature"><div class="ai-feature-icon">🛒</div><div><div class="ai-feature-title">Custom E-Commerce Storefronts</div><div class="ai-feature-desc">Configurators, live unit toggles, and checkout wired to your own payment provider &mdash; no monthly platform fees, and no payments handled by me.</div></div><span class="ai-feature-badge badge-live">Service</span></a>
-          <a href="/studio/student-nonprofit" class="ai-feature"><div class="ai-feature-icon">🎓</div><div><div class="ai-feature-title">Students, Clubs &amp; Nonprofits</div><div class="ai-feature-desc">Discounted custom websites from $250 for student organizations, robotics teams, scouts, and community nonprofits.</div></div><span class="ai-feature-badge badge-live">Service</span></a>
+          <a href="/studio/student-nonprofit" class="ai-feature"><div class="ai-feature-icon">🎓</div><div><div class="ai-feature-title">Students, Clubs &amp; Nonprofits</div><div class="ai-feature-desc">${WINTER_STUDENT_PROMO ? 'The $250 student option is free this winter (temporary) for student organizations, robotics teams, scouts, and community nonprofits.' : 'Discounted custom websites from $250 for student organizations, robotics teams, scouts, and community nonprofits.'}</div></div><span class="ai-feature-badge badge-live">Service</span></a>
         </div>
         
         <div class="ai-callout" style="border-left-color: var(--fg); background: var(--bg);">
@@ -753,10 +780,12 @@ export const views = {
         <p class="ai-lead">A student club should not need a $2,500 budget to look credible online. Each semester I reserve a limited number of discounted projects for <strong>students, robotics teams, scouts, school clubs, and community nonprofits</strong>. Typical projects land between <strong>$250 and $750</strong> depending on scope &mdash; and they are built on the same fast, custom stack as my commercial work.</p>
 
         <div class="ai-stats">
-          <div class="ai-stat"><span class="ai-stat-val">$250<em>+</em></span><span class="ai-stat-label">Discounted start</span></div>
+          <div class="ai-stat"><span class="ai-stat-val">${WINTER_STUDENT_PROMO ? 'Free<em>❄️</em>' : '$250<em>+</em>'}</span><span class="ai-stat-label">${WINTER_STUDENT_PROMO ? 'Winter offer' : 'Discounted start'}</span></div>
           <div class="ai-stat"><span class="ai-stat-val">~5<em> days</em></span><span class="ai-stat-label">To launch</span></div>
           <div class="ai-stat"><span class="ai-stat-val">$10<em>/mo</em></span><span class="ai-stat-label">Optional care</span></div>
         </div>
+
+        ${WINTER_STUDENT_PROMO ? WINTER_PROMO_CALLOUT : ''}
 
         <div class="ai-section-label">What is included</div>
         <div class="ai-features">
@@ -799,6 +828,60 @@ export const views = {
       </div>
     </div>
   `,
+  '/studio/winter-offer': WINTER_STUDENT_PROMO ? `
+    <div class="main--page">
+      <div class="page-content ai-wrap">
+        <p class="ai-eyebrow">Minescout Studio &middot; Temporary Winter Offer</p>
+        <h1 class="ai-title">Free student websites this winter.</h1>
+
+        <p class="ai-lead">For a limited time this winter, the <strong>$250 student website option</strong> is <strong>free of charge</strong> for <strong>students, robotics teams, scouts, school clubs, and community nonprofits</strong>. This is a temporary promotion &mdash; it ends on <strong>January 6, 2027</strong>, when the normal $250 price returns.</p>
+
+        <div class="ai-stats">
+          <div class="ai-stat"><span class="ai-stat-val">Free<em>❄️</em></span><span class="ai-stat-label">Winter offer</span></div>
+          <div class="ai-stat"><span class="ai-stat-val">Jan 6<em>, 2027</em></span><span class="ai-stat-label">Offer ends</span></div>
+          <div class="ai-stat"><span class="ai-stat-val">~5<em> days</em></span><span class="ai-stat-label">To launch</span></div>
+        </div>
+
+        <div class="ai-callout" style="border-left-color: var(--accent); background: var(--light);">
+          <div class="ai-callout-title">❄️ What the winter offer covers</div>
+          <div class="ai-callout-desc">The $250 student option includes a custom design, mobile-first pages, join, contact, and sign-up forms, SEO basics, and fast edge hosting &mdash; the same stack as my commercial work. It is free of charge through January 6, 2027. After that date the normal $250 price returns.</div>
+        </div>
+
+        <div class="ai-section-label">Who the offer is for</div>
+        <ul style="margin-bottom:2.5rem;padding-left:1.5rem;color:var(--muted);line-height:1.9;">
+          <li><strong style="color:var(--fg);">Students</strong> building a first portfolio, project page, or application site.</li>
+          <li><strong style="color:var(--fg);">Robotics teams, scout troops, and school clubs</strong> that need a home for schedules, sponsors, and sign-ups.</li>
+          <li><strong style="color:var(--fg);">Community nonprofits</strong> that need a credible web presence without an agency budget.</li>
+        </ul>
+
+        <div class="ai-section-label">How to claim it</div>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.9;margin-bottom:1.5rem;">Tell me what your group does, who it serves, and what you need the site to handle. Availability is limited, so apply early &mdash; and mention the winter offer in your message.</p>
+        <div class="ai-cta-group" style="margin-bottom:3rem;">
+          <a href="/studio/intake" class="btn-primary">Claim the winter offer</a>
+          <a href="/studio/student-nonprofit" class="btn-ghost">See the student program &rarr;</a>
+        </div>
+        <p style="margin:-1.5rem 0 3rem;font-size:0.8rem;color:var(--muted);">Prefer email? <a href="${CONTACT_BODIES.studentNonprofit}" style="color:var(--accent);">Send me a message instead &rarr;</a></p>
+
+        <p class="ai-disclaimer">This is a temporary winter promotion from Minescout Studio. The $250 student option is free of charge for eligible students, clubs, and nonprofits through January 6, 2027, then returns to its normal price. Minescout Studio is operated by <a href="/">Thomas Carleton</a>, a student developer in Sammamish, Washington.</p>
+      </div>
+    </div>
+  ` : `
+    <div class="main--page">
+      <div class="page-content ai-wrap">
+        <p class="ai-eyebrow">Minescout Studio &middot; Winter Offer</p>
+        <h1 class="ai-title">The winter offer has ended.</h1>
+
+        <p class="ai-lead">The temporary free winter promotion for the $250 student website option ended on January 6, 2027. Students, robotics teams, scouts, school clubs, and community nonprofits can still apply for the discounted student program.</p>
+
+        <div class="ai-cta-group" style="margin-bottom:3rem;">
+          <a href="/studio/student-nonprofit" class="btn-primary">See the student program</a>
+          <a href="/studio/pricing" class="btn-ghost">See pricing &rarr;</a>
+        </div>
+
+        <p class="ai-disclaimer">Minescout Studio is operated by <a href="/">Thomas Carleton</a>, a student developer in Sammamish, Washington.</p>
+      </div>
+    </div>
+  `,
   '/studio/clients': `
     <div class="main--page">
       <div class="page-content clients-wrap">
@@ -833,8 +916,17 @@ export const views = {
               <div><div class="client-detail-label">Deployment</div><div class="client-detail-val">November 2026</div></div>
               <div><div class="client-detail-label">Solution</div><div class="client-detail-val">Search Indexing &amp; Analytics Telemetry</div></div>
               <div><div class="client-detail-label">Program</div><div class="client-detail-val">Charter Partner</div></div>
+              <div><div class="client-detail-label">Result</div><div class="client-detail-val">#1 Google Result for "tactile menus"</div></div>
             </div>
-            <p class="client-note">Establishing search visibility and real-time traffic telemetry for Eastside accessibility startup Tactile Menus. We configured Google Search Console domain verification and deployed a Google Tag Manager container directly into their CI/CD pipeline to track search keyword performance and user engagement.<br><a href="https://tactilemenus.netlify.app" class="view-link" target="_blank">View Live Site &rarr;</a></p>
+            <p class="client-note">Establishing search visibility and real-time traffic telemetry for Eastside accessibility startup Tactile Menus. We configured Google Search Console and Bing Webmaster Tools verification and deployed a Google Tag Manager container directly into their CI/CD pipeline to track search keyword performance and user engagement.</p>
+
+            <div style="margin: 1.25rem 0; padding: 1rem 1.25rem; background: var(--light); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;">
+              <div style="color: #9a5f0d; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 0.4rem;" aria-label="Rated 5 out of 5">★★★★★</div>
+              <p style="font-size: 0.85rem; font-style: italic; color: var(--fg); margin: 0; line-height: 1.6;">
+                "I am the first result when you search up 'tactile menus' in Google now."
+              </p>
+            </div>
+            <p style="margin: 0;"><a href="https://tactilemenus.netlify.app" class="view-link" target="_blank">View Live Site &rarr;</a></p>
           </div>
         </div>
         <div class="client-card" style="--d:0.35s;">
@@ -1719,6 +1811,7 @@ export const views = {
           </div>
         </div>
 
+        ${WINTER_STUDENT_PROMO ? WINTER_PROMO_CALLOUT : ''}
         <div class="ai-callout" style="opacity:0;animation:fadeUp 0.5s ease 0.45s forwards;">
           <div class="ai-callout-title" style="font-family: var(--serif); font-size: 1.2rem; margin-bottom: 0.5rem;">🎓 Student & Startup Program</div>
           <div class="ai-callout-desc" style="color: var(--fg); font-size: 0.9rem;">
