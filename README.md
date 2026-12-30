@@ -102,7 +102,8 @@ loads `public/app.js`, which renders route templates from `public/views.js`. Sty
 | [`/studio/local-web-design`](https://minescout.net/studio/local-web-design), [`/studio/custom-storefronts`](https://minescout.net/studio/custom-storefronts), [`/studio/student-nonprofit`](https://minescout.net/studio/student-nonprofit) | Service landing pages with their own SEO metadata |
 | [`/studio/holiday-offerings`](https://minescout.net/studio/holiday-offerings) | Temporary holiday offer page (noindex; 404s after the holiday window) |
 | [`/contact`](https://minescout.net/contact), [`/guestbook`](https://minescout.net/guestbook), [`/ask`](https://minescout.net/ask) | Contact, guestbook, and Q&A |
-| `/services/*` | Retired/private demos and utilities; Nginx returns 404 for this entire path prefix |
+| [`/services/typing`](https://minescout.net/services/typing) | FlowType adaptive typing coach with local diagnostics, targeted drills, and progress history |
+| [`/services/lawn-care`](https://minescout.net/services/lawn-care), [`/services/coin-data`](https://minescout.net/services/coin-data), [`/services/donations`](https://minescout.net/services/donations) | Static service demos served as real files |
 | [`/legal`](https://minescout.net/legal), `/404.html` | Legal and not-found pages |
 
 ### How the SPA fits together
@@ -118,8 +119,8 @@ loads `public/app.js`, which renders route templates from `public/views.js`. Sty
 - `public/sitemap.xml` and `public/robots.txt` are static. A post needs an index entry, a
   `registerPost()` call, a tag colour in `main.css` (`.tag-*`, in two blocks), and a sitemap
   entry to be complete.
-- Nginx serves `minescout.net/public` with SPA fallback; `/services/` is explicitly denied
-  (404), `/ai/` legacy routes redirect to Studio, and static assets use a seven-day cache.
+- Nginx serves `minescout.net/public` with SPA fallback, real files under `/services/` (and
+  `/ai/` when present), and a seven-day cache on static assets.
 
 ### Test coverage
 
@@ -449,7 +450,7 @@ is the sandbox revive contract and brings the dev server back on `:8080`.
 
 | Host | Served by | Backing process | Notes |
 | --- | --- | --- | --- |
-| `minescout.net`, `www.minescout.net` | nginx static root: `/usr/share/nginx/html/minescout.net/public` | — | SPA fallback, `/services/` returns 404, seven-day asset cache, `404.html` |
+| `minescout.net`, `www.minescout.net` | nginx static root: `/usr/share/nginx/html/minescout.net/public` | — | SPA fallback, real files under `/services/`, seven-day asset cache, `404.html` |
 | `life.minescout.net` | nginx reverse proxy | Vite/app server on `localhost:3000` | WebSocket/HMR, `/api/` and `/data/` proxied, `/data/` CORS for beta |
 | `beta.minescout.net` | nginx static root: `/usr/share/nginx/html/beta.minescout.net` | — | Clean URLs, `.html` → extensionless 301, `404.html` |
 | `chop-lab.com`, `www.chop-lab.com` | nginx reverse proxy | Vite dev server on `localhost:8080` | WebSocket/HMR; production is the Vercel build, not this vhost |
