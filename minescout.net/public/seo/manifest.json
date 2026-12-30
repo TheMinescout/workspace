@@ -1059,7 +1059,7 @@
       "title": "Adaptive Typing Coach | FlowType by Minescout",
       "description": "Free adaptive typing practice that spots slow keys, tricky letter pairs and hesitation, then builds focused drills. Your analysis stays in this browser.",
       "canonical": "https://minescout.net/services/typing",
-      "robots": "noindex, follow",
+      "robots": "noindex, nofollow",
       "indexable": false,
       "released": true,
       "ogTitle": "Adaptive Typing Coach | FlowType by Minescout",
