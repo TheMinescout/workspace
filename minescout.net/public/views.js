@@ -540,19 +540,6 @@ export const views = {
           </a>
         </div>
 
-        <p class="page-label" style="margin-top: 2.5rem;">Demos</p>
-        <div class="projects">
-          <a class="project-card" href="/services/lawn-care" style="--delay: 500ms;">
-            <div class="project-date">Demo</div>
-            <div><div class="project-title">SmartCut Lawn Care</div><div class="project-url">services/lawn-care</div></div>
-            <div class="project-arrow">→</div>
-          </a>
-          <a class="project-card" href="/services/coin-data" style="--delay: 600ms;">
-            <div class="project-date">Demo</div>
-            <div><div class="project-title">Coin Price Engine</div><div class="project-url">services/coin-data</div></div>
-            <div class="project-arrow">→</div>
-          </a>
-        </div>
       </div>
     </div>
   `,

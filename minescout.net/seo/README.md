@@ -133,8 +133,9 @@ release is an error, because that URL 404s for a crawler.
   screens are `noindex` — they are tools, not marketing pages.
 - `/legal` is an alias: it keeps its own title but points its canonical at
   `/studio/legal`, the page it duplicates, and is noindex.
-- `/services/donations` is a retired demo kept as a `noindex` placeholder so the
-  URL does not 404.
+- All `/services/*` pages are retained in source for internal reference but are
+  `noindex`, omitted from the sitemap, and blocked at Nginx with 404 responses.
+  A `noindex` directive alone is not access control.
 - Blog posts are gated by date. A scheduled post is `noindex` and unlinked until
   its release date, and it is left out of `sitemap.xml` until then. The generator
   adds it on the first `seo:build:write` after the date.
