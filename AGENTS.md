@@ -150,8 +150,7 @@ or EmailJS to send any more.
 - `minescout.net/public/app.js` — `postStudioMail(form, fields)` posts the
   contact form and the studio consultation spec.
   `public/services/lawn-care/index.html` has its own copy of the same call for
-  SmartCut leads. The entire `/services/` URL prefix is blocked by Nginx; do not
-  re-expose these files through routing or public links.
+  SmartCut leads.
 - `life.minescout.net/src/pages/CategoryPage.jsx` posts the feature request to
   its own `/api/mail`.
 - `beta.minescout.net/email.html` and `feature-requests.html` post to the relay;
