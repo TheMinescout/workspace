@@ -120,20 +120,15 @@
       "description": "The page you're looking for does not exist. Head back to the home page or the Minescout Studio overview."
     },
     "/services/coin-data": {
-      "description": "A live coin price engine demo built with Material 3 components: real-time prices, offline caching, and a fast first paint.",
-      "indexable": false,
-      "notes": "Retained in source for internal reference; public access is blocked at the Nginx layer."
+      "description": "A live coin price engine demo built with Material 3 components: real-time prices, offline caching, and a fast first paint."
     },
     "/services/lawn-care": {
-      "description": "SmartCut automated lawn care demo: a lead-capture landing page for a local lawn service, built as a single fast static page.",
-      "indexable": false,
-      "notes": "Retained in source for internal reference; public access is blocked at the Nginx layer."
+      "description": "SmartCut automated lawn care demo: a lead-capture landing page for a local lawn service, built as a single fast static page."
     },
     "/services/donations": {
       "title": "Donations Demo — Minescout",
       "indexable": false,
-      "description": "This demo page is retired. Visit Minescout Studio for custom website work instead.",
-      "notes": "Retained in source for internal reference; public access is blocked at the Nginx layer."
+      "description": "This demo page is retired. Visit Minescout Studio for custom website work instead."
     },
     "/studio/chat-config": {
       "title": "Minescout AI Master Config",
@@ -169,7 +164,7 @@
       "title": "Adaptive Typing Coach | FlowType by Minescout",
       "description": "Free adaptive typing practice that spots slow keys, tricky letter pairs and hesitation, then builds focused drills. Your analysis stays in this browser.",
       "kind": "utility",
-      "notes": "Standalone FlowType adaptive typing application. Timing analysis and saved practice history remain in the visitor's browser. Retained in source for internal reference; public access is blocked at the Nginx layer.",
+      "notes": "Standalone FlowType adaptive typing application. Timing analysis and saved practice history remain in the visitor's browser.",
       "jsonLd": {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
@@ -188,8 +183,7 @@
           "name": "Minescout",
           "url": "https://minescout.net"
         }
-      },
-      "indexable": false
+      }
     }
   }
 }
