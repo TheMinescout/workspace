@@ -114,6 +114,34 @@
       "indexable": false,
       "notes": "Client feedback form; no search value and it must not compete with /studio/clients."
     },
+    "/studio/strategy": {
+      "title": "2027 Roadmap for Minescout Studio",
+      "description": "The Minescout Studio 2027 roadmap: mission, strategic priorities, development stages, current progress, and links to the plan, objectives, and reports."
+    },
+    "/studio/strategy/development": {
+      "title": "How Minescout Studio Builds and Evaluates Work",
+      "description": "Development philosophy and engineering standards, how customer needs shape the roadmap, current priorities, and the Customer Value Gate for evaluating features."
+    },
+    "/studio/strategy/plan": {
+      "title": "The 2027 Business Plan for Minescout Studio",
+      "description": "The 2027 plan: small local service business audience, positioning, four strategic priorities, year-end objectives, and the planned operating approach."
+    },
+    "/studio/strategy/stages": {
+      "title": "Development Stages for the 2027 Plan",
+      "description": "Five development stages for Minescout Studio in 2027, with objectives, milestones, evidence-based completion criteria, current status, and linked proof."
+    },
+    "/studio/strategy/reports": {
+      "title": "Monthly Progress Reports for Minescout Studio",
+      "description": "Monthly progress reports covering work completed, client and prospect activity, outcomes, development progress, challenges, lessons, and next priorities."
+    },
+    "/studio/strategy/objectives": {
+      "title": "2027 Objectives and Metrics for Minescout Studio",
+      "description": "The 2027 objectives and how each is measured, with targets kept separate from verified actuals and unmeasured values clearly labelled."
+    },
+    "/studio/strategy/changes": {
+      "title": "Strategy and Roadmap Change History",
+      "description": "A dated, factual history of meaningful changes to the Minescout Studio strategy, 2027 roadmap, development stages, and progress measures."
+    },
     "/404": {
       "title": "Page Not Found — Thomas Carleton",
       "indexable": false,

@@ -20,6 +20,79 @@ runtime and build:
 
 Nginx serves the static sites and proxies the app routes (`my-sites.conf`).
 
+## Customer Value Gate (mandatory for every proposed feature)
+
+Every proposed feature is evaluated before implementation. This repo-wide
+expectation applies to every site in this repository, and it applies even when
+the idea comes directly from the repository owner. Do not accept or implement a
+feature just because it was requested, sounds useful, or is technically
+interesting.
+
+The gate has two layers: a repo-wide value and risk evaluation, and, for
+Minescout Studio work only, a strategic evaluation.
+
+### Repo-wide feature value and risk
+
+For every proposed feature, on any property, assess and document:
+
+1. **Problem identification** — What specific problem does this solve? Whose
+   problem is it, and what happens today without the change?
+2. **Beneficiary** — Which customer, user, or operational stakeholder benefits?
+   Name the group, not "users" in general.
+3. **Alignment with the property's goals** — How does it support the stated
+   purpose and priorities of the site or project it belongs to? Name the goals
+   it serves; do not assume one shared business model across the workspace.
+4. **Expected impact** — What meaningful or measurable improvement is expected?
+   Examples: leads, visibility, conversion, usability, time saved, reliability,
+   delivery efficiency, or reduced risk. If the impact cannot be described, the
+   justification is not yet sufficient.
+5. **Necessity and timing** — Why should it be done now rather than deferred?
+   What is the cost of waiting, and what evidence says this is the right moment?
+6. **Alternatives and scope** — Is there a simpler or more effective way to
+   solve the problem? Is the proposed scope appropriate, or is it larger than
+   the problem requires?
+
+If the justification is unclear or insufficient, **pause before implementation**.
+Explain the gap, then recommend validation, refinement, postponement, or
+rejection. Do not silently proceed with an unjustified feature.
+
+### Minescout Studio strategic criteria (Studio work only)
+
+This layer applies to Minescout Studio work only: routes under `/studio` on
+`minescout.net`, the Studio tools and forms, and shared services that exist to
+serve Studio clients. Do not apply these criteria to The Chop Lab, Minescout
+Life, Minescout Beta, or any other property. Those are separate products with
+their own audiences and goals; evaluate their work against their own purpose,
+not against Studio's customer segments, priorities, or targets.
+
+The Studio mission is to build excellent digital solutions that help small
+businesses grow. The current strategy is in `minescout.net/public/strategy.js`
+and on `/studio/strategy`; read it before treating a Studio feature as aligned.
+For Studio work, item 3 above means alignment with client acquisition, client
+value, platform improvement from validated needs, or repeatable operations.
+
+### Engineering exceptions
+
+The gate must not block necessary engineering work. Maintenance, bug fixes,
+security, privacy, infrastructure, reliability, accessibility, compliance, and
+technical-debt work can be justified by their engineering or risk-reduction
+value even when they do not produce a customer-facing feature. State that
+rationale clearly in the same six-part record; "it is engineering work" is not a
+substitute for naming the risk or the failure it removes.
+
+### Evidence standard
+
+The gate does not require a customer interview before every small improvement.
+Existing evidence is enough when it is written down: a support pattern, a
+repeated client question, a measured failure, a delivery bottleneck, a security
+finding, or a clear engineering risk. Encourage respectful, evidence-based
+challenge rather than reflexive agreement, and record the decision so a later
+reader can see why the work was accepted, changed, deferred, or rejected.
+
+Record the gate outcome in the pull request or issue discussion. For Minescout
+Studio, also keep the public strategy pages truthful: a feature under
+development is not a result, and a target is not an outcome.
+
 ## The Chop Lab (`chop-lab.com/`)
 
 The most active project. Run every command from inside `chop-lab.com/`.
@@ -319,6 +392,45 @@ guards the links and the client-side parsing.
   posts are released, and that the e-commerce post's prices trace back to the
   pricing page. The same run covers the SEO metadata, the studio pages, the
   `/ai/` redirect map, the resume and the typing page.
+
+## Strategy & Development Hub (`minescout.net`)
+
+`/studio/strategy` is the third navigation/sidebar system inside Minescout
+Studio. It coexists with the portfolio sidebar (`MAIN_MENU` / `MAIN_SECONDARY`)
+and the Studio sidebar (`AI_MENU` / `AI_SECONDARY`); neither existing menu is
+replaced. `updateSidebarNav()` in `public/app.js` switches to `HUB_NAV` and
+`HUB_SECONDARY` only when `isHubPath()` matches, adds the `sidebar--hub` class,
+and labels the nav "Strategy Hub".
+
+- Destinations: `/studio/strategy` (Roadmap), `/studio/strategy/development`,
+  `/studio/strategy/plan`, `/studio/strategy/reports`,
+  `/studio/strategy/objectives`, `/studio/strategy/stages`, and
+  `/studio/strategy/changes`. The in-page `.hub-nav` repeats the same links for
+  small screens and direct links; both it and the sidebar mark the current page
+  with `aria-current="page"`.
+- **All hub content lives in `public/strategy.js`**: navigation, the plan,
+  stages, objectives, monthly reports, public update links, and change history.
+  `public/views.js` renders the pages from it. Edit the data module, not the
+  page strings, when the strategy changes.
+- Truth rules: a target is never rendered as a result. `OBJECTIVES[].actual`
+  stays `null` until a verified value exists, and the page shows "Not yet
+  measured". A stage may be `complete` only when its completion criteria are met
+  and at least one evidence link exists; a passing calendar date never completes
+  a stage. Do not invent reports, client results, or metrics.
+- Monthly Reports uses `MONTHLY_REPORTS` in `strategy.js`. It is intentionally
+  empty until a real report exists; the page then links `/now` and `/blog` as
+  the current public record instead of fabricating a report. When a report is
+  published, add its real URL to the array and run `npm run seo:build:write`.
+- Change History is for meaningful strategy, roadmap, or stage changes with a
+  date and a reason. Routine code commits are not business progress and do not
+  belong there.
+- `scripts/strategy-hub.test.mjs` guards the routes, the third sidebar wiring,
+  one-H1 pages, nav links, stage/evidence rules, target-versus-actual honesty,
+  report links, manifest metadata, and sitemap coverage.
+- After adding or renaming a hub route, run `npm run seo:build:write` (the
+  generated manifest, prerendered page and sitemap must be committed) and bump
+  the `?v=` values on `app.js` in `index.html` and on the `views.js` and
+  `strategy.js` imports.
 
 ## SEO metadata for minescout.net (`minescout.net/seo/`)
 

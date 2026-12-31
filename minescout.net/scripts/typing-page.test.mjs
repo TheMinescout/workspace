@@ -22,7 +22,9 @@ test("FlowType is a standalone, indexable page with complete metadata", () => {
   assert.ok(META.description.length >= 50 && META.description.length <= 160);
   assert.equal(OVERRIDES.pages["/services/typing"].title, META.title);
   assert.equal(OVERRIDES.pages["/services/typing"].description, META.description);
-  assert.match(SITEMAP, /<loc>https:\/\/minescout\.net\/services\/typing<\/loc>/);
+  // /services pages stay available, but they are intentionally not advertised
+  // in the sitemap.
+  assert.doesNotMatch(SITEMAP, /<loc>https:\/\/minescout\.net\/services\/typing<\/loc>/);
 });
 
 test("the typing engine parses and exposes the expected training features", () => {

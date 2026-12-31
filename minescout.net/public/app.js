@@ -1,6 +1,7 @@
 // app.js — Application Logic & Routing
 
-import { views, SITE_META, contactHref, CONTACT_BODIES, isWinterStudentPromo } from './views.js?v=1.425';
+import { views, SITE_META, contactHref, CONTACT_BODIES, isWinterStudentPromo } from './views.js?v=1.427';
+import { HUB_NAV, HUB_SECONDARY, isHubPath } from './strategy.js?v=1.1';
 
 // ── 0. STUDIO MAIL ────────────────────────────────────────────────
 // Every form posts here. The relay (life.minescout.net/server/mail.js) owns
@@ -80,6 +81,7 @@ const AI_MENU = [
 
 const AI_SECONDARY = [
   { label: 'Enquire',      href: CONTACT_BODIES.startProject },
+  { label: 'Strategy & Roadmap', href: '/studio/strategy' },
   { label: 'Legal',        href: '/studio/legal' },
   { label: 'Portfolio',    href: '/' },
   { label: 'Ask AI',       href: '/ask' },
@@ -87,28 +89,35 @@ const AI_SECONDARY = [
   { label: 'Client Auth Reset', href: 'https://backend.tmcarleton11.workers.dev/authreset' },
 ];
 
+// The third sidebar: the Strategy & Development Hub. It is only used on
+// /studio/strategy routes; the portfolio and Studio menus keep their entries.
 let sidebarNav, sidebarSecondary, ownerText, aside, overlay, hamBtn;
 
 function buildLinks(links, currentPath) {
   return links.map(link => {
+    const href = link.href.split('?')[0];
     let isActive = false;
-    if (link.href === '/' && currentPath === '/') isActive = true;
-    else if (link.href === '/studio' && (currentPath === '/studio' || currentPath === '/studio/')) isActive = true;
-    else if (link.href !== '/' && link.href !== '/studio' && currentPath.startsWith(link.href)) isActive = true;
+    if (link.exact) isActive = currentPath === href || currentPath === `${href}/`;
+    else if (href === '/' && currentPath === '/') isActive = true;
+    else if (href === '/studio' && (currentPath === '/studio' || currentPath === '/studio/')) isActive = true;
+    else if (href !== '/' && href !== '/studio' && currentPath.startsWith(href)) isActive = true;
 
-    const activeClass = isActive ? ' class="active"' : '';
+    const activeClass = isActive ? ' class="active" aria-current="page"' : '';
     return `<a href="${link.href}"${activeClass}>${link.label}</a>`;
   }).join('\n');
 }
 
 function updateSidebarNav(path) {
   if (!sidebarNav || !sidebarSecondary) return;
-  const isAiSite = path.startsWith('/studio') || path.startsWith('/hq') || path === '/legal';
-  
-  sidebarNav.innerHTML = buildLinks(isAiSite ? AI_MENU : MAIN_MENU, path);
-  sidebarSecondary.innerHTML = buildLinks(isAiSite ? AI_SECONDARY : MAIN_SECONDARY, path);
+  const isHub = isHubPath(path);
+  const isAiSite = isHub || path.startsWith('/studio') || path.startsWith('/hq') || path === '/legal';
 
-  const owner = isAiSite ? 'Minescout Studio' : 'Thomas Carleton';
+  const navLinks = buildLinks(isHub ? HUB_NAV : isAiSite ? AI_MENU : MAIN_MENU, path);
+  sidebarNav.innerHTML = isHub ? `<div class="sidebar-hub-label">Strategy Hub</div>${navLinks}` : navLinks;
+  sidebarSecondary.innerHTML = buildLinks(isHub ? HUB_SECONDARY : isAiSite ? AI_SECONDARY : MAIN_SECONDARY, path);
+  if (aside) aside.classList.toggle('sidebar--hub', isHub);
+
+  const owner = isHub ? 'Minescout Studio \u00B7 Strategy' : isAiSite ? 'Minescout Studio' : 'Thomas Carleton';
   ownerText.textContent = `\u00A9 ${new Date().getFullYear()} ${owner}`;
 }
 
@@ -1547,10 +1556,28 @@ function loadGTM() {
   document.head.appendChild(script);
 }
 
+function scrollToAnchor(hash) {
+  let id = hash;
+  try {
+    id = decodeURIComponent(hash);
+  } catch {
+    // A malformed escape is not an anchor we can resolve; keep the raw value.
+  }
+  const target = document.getElementById(id);
+  if (target) target.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+
 function render(path) {
-  const queryIndex = path.indexOf('?');
-  const pathname = queryIndex === -1 ? path : path.slice(0, queryIndex);
-  const params = new URLSearchParams(queryIndex === -1 ? '' : path.slice(queryIndex + 1));
+  // A hash names a section inside the page, never a different route. Split it
+  // off first so /studio/strategy/stages#foundation resolves to the stages view
+  // and then scrolls to the stage instead of falling through to the 404 view.
+  const hashIndex = path.indexOf('#');
+  const hash = hashIndex === -1 ? '' : path.slice(hashIndex + 1);
+  const routePath = hashIndex === -1 ? path : path.slice(0, hashIndex);
+  const queryIndex = routePath.indexOf('?');
+  const pathname = queryIndex === -1 ? routePath : routePath.slice(0, queryIndex);
+  const params = new URLSearchParams(queryIndex === -1 ? '' : routePath.slice(queryIndex + 1));
 
   // Legacy review URL: the 2026 presentation never shipped, so send it to the
   // Studio overview instead of a missing file. nginx 301s it in production.
@@ -1571,7 +1598,8 @@ function render(path) {
   applyPageMeta(finalPath);
   appElement.innerHTML = content;
   updateSidebarNav(pathname);
-  window.scrollTo(0, 0);
+  if (hash) scrollToAnchor(hash);
+  else window.scrollTo(0, 0);
 
   // Initialize page-specific logic
   if (finalPath === '/ask') initAskChat();
@@ -1654,7 +1682,7 @@ function initRouter() {
     }
   });
 
-  window.addEventListener('popstate', () => render(window.location.pathname + window.location.search));
+  window.addEventListener('popstate', () => render(window.location.pathname + window.location.search + window.location.hash));
 }
 
 function boot() {
@@ -1664,7 +1692,7 @@ function boot() {
   // metadata, so the manifest is only needed to refresh the head after a
   // client-side navigation. It loads in the background and must never delay
   // the first paint.
-  render(window.location.pathname + window.location.search);
+  render(window.location.pathname + window.location.search + window.location.hash);
   void loadPageMeta();
 }
 
