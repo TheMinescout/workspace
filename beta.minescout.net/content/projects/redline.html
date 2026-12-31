@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redline // Minescout Beta</title>
+<meta name="description" content="A single-file text comparison bench: line diff with word-level refinement, change counts and a similarity score. Runs offline in the browser.">
+<link rel="icon" type="image/png" href="../../assets/images/BETAFAVICON.png?v=1">
+<link rel="stylesheet" href="../../assets/css/style.css?theme=msbeta-v18">
+<style>
+:root{--bg:#0b0e0d;--panel:#101412;--panel2:#151b18;--line:#26302a;--text:#c8d1cb;--muted:#8a968f;--dim:#5a655f;--accent:#5ef2a4;--accent2:#9fe8c8;--err:#e8836f;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'JetBrains Mono',monospace}
+*{box-sizing:border-box}
+body.tool-page{margin:0;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:20px;letter-spacing:1.5px;margin:0 0 4px;color:#fff;text-transform:uppercase}
+.sub{color:var(--muted);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 24px}
+.card{background:var(--panel);border:1px solid var(--line);padding:18px;margin-bottom:16px}
+.card h2{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent2);margin:0 0 6px}
+.card p.desc{color:var(--muted);font-size:12px;margin:0 0 14px}
+label{display:block;font-size:10px;letter-spacing:1.4px;color:var(--accent);text-transform:uppercase;margin:0 0 6px}
+textarea{width:100%;min-height:168px;background:#0b0f0d;color:var(--text);border:1px solid var(--line);padding:10px;font-family:var(--mono);font-size:12px;line-height:1.6;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+textarea:focus{outline:none;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.meta{font-size:9px;letter-spacing:1.2px;color:var(--dim);text-transform:uppercase;margin-top:6px}
+.opts{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px}
+.chk{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;cursor:pointer;margin:0}
+.chk input{accent-color:var(--accent);width:14px;height:14px;margin:0;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+button.act{font-family:var(--mono);font-size:11px;letter-spacing:1.2px;padding:9px 16px;background:var(--panel2);color:var(--accent);border:1px solid var(--accent);cursor:pointer;text-transform:uppercase}
+button.act:hover{background:var(--accent);color:#04120a}
+button.act.quiet{color:var(--muted);border-color:var(--line)}
+button.act.quiet:hover{color:var(--accent);border-color:var(--accent);background:var(--panel2)}
+button.act.on{background:var(--accent);color:#04120a;border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:6px 10px;background:#0b0f0d;color:var(--muted);border:1px solid var(--line);cursor:pointer;text-transform:uppercase}
+.chip:hover{color:var(--accent);border-color:var(--accent)}
+.err{color:var(--err);border-left:2px solid var(--err);background:rgba(232,131,111,.07);padding:10px 12px;font-size:12px;margin-top:14px}
+.status{font-size:10px;letter-spacing:1.3px;color:var(--muted);text-transform:uppercase;margin-top:14px}
+.status b{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--panel);padding:12px 10px}
+.stat b{display:block;font-family:var(--mono);font-size:19px;line-height:1.2;color:var(--accent2);letter-spacing:1px;font-weight:600}
+.stat span{font-size:9px;letter-spacing:1.2px;color:var(--dim);text-transform:uppercase}
+.views{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.scroll{overflow-x:auto;border-top:1px solid var(--line)}
+.diff{font-size:12px;line-height:1.55;min-width:0}
+.diff.empty-state{color:var(--muted);padding:16px 0;font-size:12px}
+.n{color:var(--dim);text-align:right;padding-right:10px;font-size:10px;letter-spacing:.5px;user-select:none;white-space:nowrap}
+.u-row{display:grid;grid-template-columns:46px 46px 18px minmax(0,1fr);align-items:start;padding:1px 0}
+.u-row.eq .c{color:var(--muted)}
+.u-row.del{background:rgba(232,131,111,.06)}
+.u-row.ins{background:rgba(94,242,164,.06)}
+.u-row .s{color:var(--dim);text-align:center;user-select:none}
+.u-row.del .s{color:var(--err)}
+.u-row.ins .s{color:var(--accent)}
+.c{white-space:pre-wrap;overflow-wrap:anywhere;padding-right:8px}
+.s-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px minmax(0,1fr);align-items:start;min-width:620px;padding:1px 0}
+.s-row .c{border-left:1px solid var(--line);padding-left:10px}
+.s-row.eq .c{color:var(--muted)}
+.s-row.mod,.s-row.del{background:rgba(232,131,111,.05)}
+.s-row.ins,.s-row.mod{background:rgba(232,131,111,.03)}
+.s-row .c.empty{background:rgba(255,255,255,.015)}
+.w-del{background:rgba(232,131,111,.24);color:#f2b1a0;border-radius:1px}
+.w-ins{background:rgba(94,242,164,.2);color:#b6f7d3;border-radius:1px}
+.note{border-left:2px solid var(--accent);padding:2px 0 2px 12px;color:var(--muted);font-size:11px;margin-top:14px}
+.rules div{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+.rules div:last-child{border-bottom:none}
+.rules code{color:var(--accent);min-width:118px;flex:none}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:10px;letter-spacing:1.3px;color:var(--dim);text-transform:uppercase}
+.foot a{color:var(--accent);text-decoration:none}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px 12px 40px}.card{padding:14px}}
+</style>
+</head>
+<body class="tool-page">
+<header class="ms-topbar"><a class="ms-logo" href="../../index"><img src="../../assets/images/BETAFAVICON.png?v=1" alt="Minescout Beta" style="width:32px;height:32px;object-fit:contain;display:block;"><b>MINESCOUT</b><em>BETA</em></a><nav><a href="../../index">HOME</a><a href="../../pages">ATLS</a><a class="active" href="../../projects">PRDS</a><a href="../../updates">UPDATES</a><a href="../../feature-requests">REQUESTS</a><a href="../../email">CONTACT</a></nav><span class="top-note">INDEPENDENT SOFTWARE LAB</span></header>
+<div class="wrap" id="redline-app">
+<h1>Redline</h1>
+<p class="sub">Text comparison bench · v0.1 · runs entirely in your browser</p>
+
+<div class="card">
+<h2>Two versions</h2>
+<p class="desc">Paste an original on the left and a revision on the right. Comparison runs as you type and again when you press COMPARE. Every changed line pair is refined down to the word. Nothing is uploaded: the page has no dependencies and works from a local file.</p>
+<div class="grid">
+<div>
+<label for="side-a">Original · A</label>
+<textarea id="side-a" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="meta-a"></textarea>
+<div class="meta" id="meta-a"></div>
+</div>
+<div>
+<label for="side-b">Revision · B</label>
+<textarea id="side-b" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="meta-b"></textarea>
+<div class="meta" id="meta-b"></div>
+</div>
+</div>
+<div class="opts">
+<label class="chk"><input type="checkbox" id="opt-space"> Ignore whitespace</label>
+<label class="chk"><input type="checkbox" id="opt-case"> Ignore case</label>
+</div>
+<div class="row">
+<button class="act" id="compare" type="button">Compare</button>
+<button class="act quiet" id="swap" type="button">Swap sides</button>
+<button class="act quiet" id="clear" type="button">Clear both</button>
+</div>
+<div class="chips" id="samples"></div>
+<div class="err" id="err" hidden></div>
+</div>
+
+<div class="card">
+<h2>Summary</h2>
+<p class="desc">Line counts come from the line diff. Word counts and the similarity score come from the refined tokens, so a rewritten sentence scores lower than a reworded one.</p>
+<div class="stats">
+<div class="stat"><b id="s-added">0</b><span>Lines added</span></div>
+<div class="stat"><b id="s-removed">0</b><span>Lines removed</span></div>
+<div class="stat"><b id="s-equal">0</b><span>Lines unchanged</span></div>
+<div class="stat"><b id="s-words">0 / 0</b><span>Words removed / added</span></div>
+<div class="stat"><b id="s-similarity">100%</b><span>Similarity</span></div>
+</div>
+<div class="status" id="status"></div>
+<div class="note" id="flag" hidden></div>
+</div>
+
+<div class="card">
+<h2>Difference</h2>
+<div class="views">
+<button class="act quiet on" id="view-unified" type="button" data-view="unified">Unified</button>
+<button class="act quiet" id="view-split" type="button" data-view="split">Side by side</button>
+</div>
+<div class="scroll"><div class="diff" id="diff"></div></div>
+</div>
+
+<div class="card" id="how">
+<h2>How this works</h2>
+<p class="desc">What the bench does, and what it deliberately leaves out.</p>
+<div class="rules">
+<div><code>LINE DIFF</code><span>Both sides are split on line breaks and compared with Myers' O(ND) difference algorithm, which walks the shortest edit script between the two sequences.</span></div>
+<div><code>WORD REFINEMENT</code><span>Each run of removed lines is paired with the run of added lines that replaces it. Each pair is then diffed again at token level, so a one-word edit inside a line shows as one marked word instead of two whole lines.</span></div>
+<div><code>OPTIONS</code><span><em>Ignore whitespace</em> collapses runs of spaces and trims before matching. <em>Ignore case</em> compares lowercased text. Neither option changes the text shown, only the matching.</span></div>
+<div><code>SIMILARITY</code><span>Word tokens are counted after refinement: 2 × matched ÷ (tokens in A + tokens in B), so identical text scores 100% and two unrelated texts score near 0%.</span></div>
+<div><code>LIMITS</code><span>Up to 3000 lines or 300,000 characters per side. If the edit script would exceed 800 steps, changed regions are shown as whole-line replacements and the summary says so rather than guessing.</span></div>
+<div><code>NOT INCLUDED</code><span>No syntax highlighting, no three-way merge, no patch export, and no movement detection: a moved block reads as a removal plus an addition. There is no network call of any kind.</span></div>
+</div>
+<p class="desc" style="margin-top:14px">Everything is computed in this browser. Both texts stay in memory for the lifetime of the page, and reloading it discards them.</p>
+</div>
+
+<div class="foot">MINESCOUT BETA / PRDS · <a href="../../projects">← PROJECT CATALOGUE</a></div>
+</div>
+
+<script>
+var Redline = (function () {
+  'use strict';
+
+  var LIMITS = { lines: 3000, chars: 300000, myers: 800, tokens: 400 };
+
+  function splitLines(text) {
+    if (!text) return [];
+    return String(text).replace(/\r\n?/g, '\n').split('\n');
+  }
+
+  function normalise(text, opts) {
+    var out = text;
+    if (opts && opts.ignoreSpace) out = out.replace(/\s+/g, ' ').trim();
+    if (opts && opts.ignoreCase) out = out.toLowerCase();
+    return out;
+  }
+
+  function escapeHtml(text) {
+    return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function wordCount(text) {
+    var tokens = String(text).match(/[A-Za-z0-9_]+/g);
+    return tokens ? tokens.length : 0;
+  }
+
+  function myers(a, b, cap) {
+    var n = a.length;
+    var m = b.length;
+    if (n === 0 && m === 0) return [];
+    var limit = Math.min(n + m, cap);
+    var offset = limit + 1;
+    var v = new Int32Array(2 * limit + 3);
+    var trace = [];
+
+    for (var d = 0; d <= limit; d++) {
+      trace.push(v.slice());
+      for (var k = -d; k <= d; k += 2) {
+        var x;
+        if (k === -d || (k !== d && v[offset + k - 1] < v[offset + k + 1])) x = v[offset + k + 1];
+        else x = v[offset + k - 1] + 1;
+        var y = x - k;
+        while (x < n && y < m && a[x] === b[y]) { x++; y++; }
+        v[offset + k] = x;
+        if (x >= n && y >= m) return backtrack(trace, a.length, b.length, offset);
+      }
+    }
+    return null;
+  }
+
+  function backtrack(trace, n, m, offset) {
+    var ops = [];
+    var x = n;
+    var y = m;
+
+    for (var d = trace.length - 1; d > 0; d--) {
+      var v = trace[d];
+      var k = x - y;
+      var prevK;
+      if (k === -d || (k !== d && v[offset + k - 1] < v[offset + k + 1])) prevK = k + 1;
+      else prevK = k - 1;
+      var prevX = v[offset + prevK];
+      var prevY = prevX - prevK;
+
+      while (x > prevX && y > prevY) {
+        x--;
+        y--;
+        ops.push({ type: 'equal', a: x, b: y });
+      }
+      if (x === prevX) {
+        y--;
+        ops.push({ type: 'ins', a: null, b: y });
+      } else {
+        x--;
+        ops.push({ type: 'del', a: x, b: null });
+      }
+      x = prevX;
+      y = prevY;
+    }
+
+    while (x > 0 && y > 0) {
+      x--;
+      y--;
+      ops.push({ type: 'equal', a: x, b: y });
+    }
+    while (x > 0) {
+      x--;
+      ops.push({ type: 'del', a: x, b: null });
+    }
+    while (y > 0) {
+      y--;
+      ops.push({ type: 'ins', a: null, b: y });
+    }
+    ops.reverse();
+    return ops;
+  }
+
+  function coarse(a, b) {
+    var n = a.length;
+    var m = b.length;
+    var pre = 0;
+    while (pre < n && pre < m && a[pre] === b[pre]) pre++;
+    var suf = 0;
+    while (suf < n - pre && suf < m - pre && a[n - 1 - suf] === b[m - 1 - suf]) suf++;
+
+    var ops = [];
+    var i;
+    for (i = 0; i < pre; i++) ops.push({ type: 'equal', a: i, b: i });
+    for (i = pre; i < n - suf; i++) ops.push({ type: 'del', a: i, b: null });
+    for (i = pre; i < m - suf; i++) ops.push({ type: 'ins', a: null, b: i });
+    for (i = 0; i < suf; i++) ops.push({ type: 'equal', a: n - suf + i, b: m - suf + i });
+    return ops;
+  }
+
+  function tokenize(line) {
+    return String(line).match(/[A-Za-z0-9_]+|\s+|[^\sA-Za-z0-9_]+/g) || [];
+  }
+
+  function wordFlags(lineA, lineB, opts) {
+    var tokensA = tokenize(lineA);
+    var tokensB = tokenize(lineB);
+    var keysA = tokensA.map(function (token) { return normalise(token, opts); });
+    var keysB = tokensB.map(function (token) { return normalise(token, opts); });
+    var ops = myers(keysA, keysB, LIMITS.tokens);
+    if (!ops) return null;
+
+    var a = [];
+    var b = [];
+    ops.forEach(function (op) {
+      if (op.type === 'equal') {
+        a.push({ text: tokensA[op.a], mark: 'eq' });
+        b.push({ text: tokensB[op.b], mark: 'eq' });
+      } else if (op.type === 'del') {
+        a.push({ text: tokensA[op.a], mark: 'del' });
+      } else {
+        b.push({ text: tokensB[op.b], mark: 'ins' });
+      }
+    });
+    return { a: a, b: b };
+  }
+
+  function groupBlocks(ops) {
+    var blocks = [];
+    var i = 0;
+    while (i < ops.length) {
+      if (ops[i].type === 'equal') {
+        var equal = [];
+        while (i < ops.length && ops[i].type === 'equal') { equal.push(ops[i]); i++; }
+        blocks.push({ kind: 'equal', ops: equal });
+      } else {
+        var dels = [];
+        var inss = [];
+        while (i < ops.length && ops[i].type !== 'equal') {
+          if (ops[i].type === 'del') dels.push(ops[i].a);
+          else inss.push(ops[i].b);
+          i++;
+        }
+        blocks.push({ kind: 'change', dels: dels, inss: inss });
+      }
+    }
+    return blocks;
+  }
+
+  function compareText(textA, textB, opts) {
+    var linesA = splitLines(textA);
+    var linesB = splitLines(textB);
+    var keysA = linesA.map(function (line) { return normalise(line, opts); });
+    var keysB = linesB.map(function (line) { return normalise(line, opts); });
+
+    var ops = myers(keysA, keysB, LIMITS.myers);
+    var truncated = false;
+    if (!ops) {
+      ops = coarse(keysA, keysB);
+      truncated = true;
+    }
+
+    var blocks = groupBlocks(ops);
+    var stats = { lineAdded: 0, lineRemoved: 0, lineEqual: 0, wordsAdded: 0, wordsRemoved: 0, wordsMatched: 0 };
+
+    blocks.forEach(function (block) {
+      if (block.kind === 'equal') {
+        block.ops.forEach(function (op) {
+          stats.lineEqual++;
+          stats.wordsMatched += wordCount(linesA[op.a]);
+        });
+        return;
+      }
+
+      stats.lineRemoved += block.dels.length;
+      stats.lineAdded += block.inss.length;
+      block.pairs = [];
+
+      var pairs = Math.min(block.dels.length, block.inss.length);
+      for (var i = 0; i < pairs; i++) {
+        var flags = wordFlags(linesA[block.dels[i]], linesB[block.inss[i]], opts);
+        block.pairs.push(flags);
+        if (!flags) {
+          stats.wordsRemoved += wordCount(linesA[block.dels[i]]);
+          stats.wordsAdded += wordCount(linesB[block.inss[i]]);
+          continue;
+        }
+        flags.a.forEach(function (token) {
+          if (token.mark === 'del') stats.wordsRemoved += wordCount(token.text);
+          else stats.wordsMatched += wordCount(token.text);
+        });
+        flags.b.forEach(function (token) {
+          if (token.mark === 'ins') stats.wordsAdded += wordCount(token.text);
+        });
+      }
+      for (var j = pairs; j < block.dels.length; j++) stats.wordsRemoved += wordCount(linesA[block.dels[j]]);
+      for (var k = pairs; k < block.inss.length; k++) stats.wordsAdded += wordCount(linesB[block.inss[k]]);
+    });
+
+    var totalA = stats.wordsMatched + stats.wordsRemoved;
+    var totalB = stats.wordsMatched + stats.wordsAdded;
+    stats.similarity = (totalA + totalB) === 0 ? 100 : Math.round((2 * stats.wordsMatched / (totalA + totalB)) * 1000) / 10;
+    stats.identical = stats.lineAdded === 0 && stats.lineRemoved === 0;
+    stats.linesA = linesA.length;
+    stats.linesB = linesB.length;
+
+    return { linesA: linesA, linesB: linesB, blocks: blocks, stats: stats, truncated: truncated };
+  }
+
+  function inlineHtml(tokens) {
+    return tokens.map(function (token) {
+      var text = escapeHtml(token.text);
+      if (token.mark === 'eq' || /^\s+$/.test(token.text)) return text;
+      return '<span class="w-' + token.mark + '">' + text + '</span>';
+    }).join('');
+  }
+
+  function unifiedRow(kind, aNumber, bNumber, sign, html) {
+    return '<div class="u-row ' + kind + '"><span class="n">' + aNumber + '</span><span class="n">' + bNumber +
+      '</span><span class="s">' + sign + '</span><span class="c">' + (html || '&nbsp;') + '</span></div>';
+  }
+
+  function splitRow(kind, aNumber, aHtml, bNumber, bHtml) {
+    return '<div class="s-row ' + kind + '"><span class="n">' + aNumber + '</span>' +
+      '<span class="c a' + (aHtml ? '' : ' empty') + '">' + (aHtml || '') + '</span>' +
+      '<span class="n">' + bNumber + '</span>' +
+      '<span class="c b' + (bHtml ? '' : ' empty') + '">' + (bHtml || '') + '</span></div>';
+  }
+
+  function renderUnified(model) {
+    var out = [];
+    model.blocks.forEach(function (block) {
+      if (block.kind === 'equal') {
+        block.ops.forEach(function (op) {
+          out.push(unifiedRow('eq', op.a + 1, op.b + 1, '&nbsp;', escapeHtml(model.linesA[op.a]) || '&nbsp;'));
+        });
+        return;
+      }
+      block.pairs.forEach(function (flags, i) {
+        out.push(unifiedRow('del', block.dels[i] + 1, '', '-', flags ? inlineHtml(flags.a) : escapeHtml(model.linesA[block.dels[i]]) || '&nbsp;'));
+        out.push(unifiedRow('ins', '', block.inss[i] + 1, '+', flags ? inlineHtml(flags.b) : escapeHtml(model.linesB[block.inss[i]]) || '&nbsp;'));
+      });
+      for (var j = block.pairs.length; j < block.dels.length; j++) {
+        out.push(unifiedRow('del', block.dels[j] + 1, '', '-', escapeHtml(model.linesA[block.dels[j]]) || '&nbsp;'));
+      }
+      for (var k = block.pairs.length; k < block.inss.length; k++) {
+        out.push(unifiedRow('ins', '', block.inss[k] + 1, '+', escapeHtml(model.linesB[block.inss[k]]) || '&nbsp;'));
+      }
+    });
+    return out.join('');
+  }
+
+  function renderSplit(model) {
+    var out = [];
+    model.blocks.forEach(function (block) {
+      if (block.kind === 'equal') {
+        block.ops.forEach(function (op) {
+          var text = escapeHtml(model.linesA[op.a]) || '&nbsp;';
+          out.push(splitRow('eq', op.a + 1, text, op.b + 1, text));
+        });
+        return;
+      }
+      var rows = Math.max(block.dels.length, block.inss.length);
+      for (var i = 0; i < rows; i++) {
+        var hasA = i < block.dels.length;
+        var hasB = i < block.inss.length;
+        var flags = hasA && hasB ? block.pairs[i] : null;
+        var aHtml = hasA ? (flags ? inlineHtml(flags.a) : escapeHtml(model.linesA[block.dels[i]]) || '&nbsp;') : '';
+        var bHtml = hasB ? (flags ? inlineHtml(flags.b) : escapeHtml(model.linesB[block.inss[i]]) || '&nbsp;') : '';
+        var kind = hasA && hasB ? 'mod' : (hasA ? 'del' : 'ins');
+        out.push(splitRow(kind, hasA ? block.dels[i] + 1 : '', aHtml, hasB ? block.inss[i] + 1 : '', bHtml));
+      }
+    });
+    return out.join('');
+  }
+
+  function limitProblem(textA, textB) {
+    var linesA = splitLines(textA).length;
+    var linesB = splitLines(textB).length;
+    if (linesA > LIMITS.lines || linesB > LIMITS.lines) {
+      return 'Too many lines for one pass. The limit is ' + LIMITS.lines + ' lines per side; this input has ' +
+        linesA + ' on the left and ' + linesB + ' on the right.';
+    }
+    if (textA.length > LIMITS.chars || textB.length > LIMITS.chars) {
+      return 'Too much text for one pass. The limit is ' + LIMITS.chars + ' characters per side; this input has ' +
+        textA.length + ' on the left and ' + textB.length + ' on the right.';
+    }
+    return null;
+  }
+
+  return {
+    LIMITS: LIMITS,
+    splitLines: splitLines,
+    normalise: normalise,
+    escapeHtml: escapeHtml,
+    wordCount: wordCount,
+    myers: myers,
+    coarse: coarse,
+    tokenize: tokenize,
+    wordFlags: wordFlags,
+    groupBlocks: groupBlocks,
+    compareText: compareText,
+    renderUnified: renderUnified,
+    renderSplit: renderSplit,
+    inlineHtml: inlineHtml,
+    limitProblem: limitProblem,
+  };
+})();
+
+if (typeof document !== 'undefined' && document.getElementById('redline-app')) {
+  (function mount() {
+    'use strict';
+
+    var SAMPLES = [
+      {
+        label: 'FIELD NOTE',
+        a: 'Field note 14 - the bench was rebuilt on Tuesday.\nThe parser walks each field in order and stops at the first error.\nEvery value is reported with the field it came from.\nOpen questions: should the preview respect daylight saving?',
+        b: 'Field note 15 - the bench was rebuilt on Wednesday morning.\nThe parser walks each field in order and reports every error it finds.\nEach value is reported with the field and column it came from.\nOpen questions: should the preview respect daylight saving?\nShould it accept named timezones?'
+      },
+      {
+        label: 'CONFIG PATCH',
+        a: 'port: 8080\nworkers: 4\ntimeout: 30s\nretries: 2\nlog_level: info\n',
+        b: 'port: 8080\nworkers: 8\ntimeout: 30s\nretries: 3\nlog_level: debug\n'
+      },
+      {
+        label: 'IDENTICAL PAIR',
+        a: 'Two lines that have not moved.\nNothing to report here.',
+        b: 'Two lines that have not moved.\nNothing to report here.'
+      }
+    ];
+
+    var elA = document.getElementById('side-a');
+    var elB = document.getElementById('side-b');
+    var metaA = document.getElementById('meta-a');
+    var metaB = document.getElementById('meta-b');
+    var errEl = document.getElementById('err');
+    var diffEl = document.getElementById('diff');
+    var statusEl = document.getElementById('status');
+    var flagEl = document.getElementById('flag');
+    var optSpace = document.getElementById('opt-space');
+    var optCase = document.getElementById('opt-case');
+    var viewButtons = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+
+    var state = { view: 'unified', model: null };
+    var pending = null;
+
+    function scheduleCompare() {
+      if (pending) clearTimeout(pending);
+      pending = setTimeout(function () {
+        pending = null;
+        compareNow();
+      }, 300);
+    }
+
+    function describeSide(el, target) {
+      var lines = Redline.splitLines(el.value).length;
+      var words = Redline.wordCount(el.value);
+      target.textContent = lines + ' line' + (lines === 1 ? '' : 's') + ' · ' + words + ' word' + (words === 1 ? '' : 's');
+    }
+
+    function showError(message) {
+      errEl.hidden = false;
+      errEl.textContent = message;
+      statusEl.innerHTML = '<b>NOT COMPARED</b>';
+      state.model = null;
+      ['s-added', 's-removed', 's-equal', 's-words', 's-similarity'].forEach(function (id) {
+        document.getElementById(id).textContent = '—';
+      });
+      flagEl.hidden = true;
+      diffEl.className = 'diff empty-state';
+      diffEl.textContent = 'Nothing compared. Fix the input above, then press COMPARE.';
+    }
+
+    function paintStats(stats) {
+      document.getElementById('s-added').textContent = stats.lineAdded;
+      document.getElementById('s-removed').textContent = stats.lineRemoved;
+      document.getElementById('s-equal').textContent = stats.lineEqual;
+      document.getElementById('s-words').textContent = stats.wordsRemoved + ' / ' + stats.wordsAdded;
+      document.getElementById('s-similarity').textContent = stats.similarity + '%';
+
+      var viewLabel = state.view === 'unified' ? 'UNIFIED VIEW' : 'SIDE BY SIDE';
+      var verdict = stats.linesA === 0 && stats.linesB === 0 ? '<b>NOTHING TO COMPARE</b>'
+        : (stats.identical ? '<b>IDENTICAL</b>' : '<b>CHANGED</b>');
+      statusEl.innerHTML = verdict + ' · A ' + stats.linesA + ' LINES · B ' + stats.linesB + ' LINES · ' + viewLabel;
+
+      if (state.model && state.model.truncated) {
+        flagEl.hidden = false;
+        flagEl.textContent = 'The edit script exceeded ' + Redline.LIMITS.myers +
+          ' steps, so the difference is shown as whole-line replacements without word-level detail.';
+      } else {
+        flagEl.hidden = true;
+      }
+    }
+
+    function paintDiff(model) {
+      if (!model.linesA.length && !model.linesB.length) {
+        diffEl.className = 'diff empty-state';
+        diffEl.textContent = 'Both sides are empty. Paste two texts and press COMPARE.';
+        return;
+      }
+      diffEl.className = 'diff';
+      diffEl.innerHTML = state.view === 'unified' ? Redline.renderUnified(model) : Redline.renderSplit(model);
+    }
+
+    function compareNow() {
+      var problem = Redline.limitProblem(elA.value, elB.value);
+      if (problem) {
+        showError(problem);
+        return;
+      }
+      errEl.hidden = true;
+      var model = Redline.compareText(elA.value, elB.value, {
+        ignoreCase: optCase.checked,
+        ignoreSpace: optSpace.checked
+      });
+      state.model = model;
+      paintStats(model.stats);
+      paintDiff(model);
+    }
+
+    function setView(view) {
+      state.view = view;
+      viewButtons.forEach(function (button) {
+        button.classList.toggle('on', button.getAttribute('data-view') === view);
+      });
+      if (state.model) {
+        paintStats(state.model.stats);
+        paintDiff(state.model);
+      }
+    }
+
+    function renderSamples() {
+      var holder = document.getElementById('samples');
+      SAMPLES.forEach(function (sample) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'chip';
+        button.textContent = sample.label;
+        button.addEventListener('click', function () {
+          elA.value = sample.a;
+          elB.value = sample.b;
+          describeSide(elA, metaA);
+          describeSide(elB, metaB);
+          compareNow();
+        });
+        holder.appendChild(button);
+      });
+    }
+
+    document.getElementById('compare').addEventListener('click', compareNow);
+    document.getElementById('swap').addEventListener('click', function () {
+      var swap = elA.value;
+      elA.value = elB.value;
+      elB.value = swap;
+      describeSide(elA, metaA);
+      describeSide(elB, metaB);
+      compareNow();
+    });
+    document.getElementById('clear').addEventListener('click', function () {
+      elA.value = '';
+      elB.value = '';
+      describeSide(elA, metaA);
+      describeSide(elB, metaB);
+      compareNow();
+      elA.focus();
+    });
+
+    [optSpace, optCase].forEach(function (box) { box.addEventListener('change', compareNow); });
+    viewButtons.forEach(function (button) {
+      button.addEventListener('click', function () { setView(button.getAttribute('data-view')); });
+    });
+    [elA, elB].forEach(function (el) {
+      el.addEventListener('input', function () {
+        describeSide(elA, metaA);
+        describeSide(elB, metaB);
+        scheduleCompare();
+      });
+      el.addEventListener('keydown', function (event) {
+        if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+          event.preventDefault();
+          compareNow();
+        }
+      });
+    });
+
+    renderSamples();
+    elA.value = SAMPLES[0].a;
+    elB.value = SAMPLES[0].b;
+    describeSide(elA, metaA);
+    describeSide(elB, metaB);
+    setView('unified');
+    compareNow();
+  })();
+}
+</script>
+</body>
+</html>

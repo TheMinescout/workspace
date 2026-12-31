@@ -1,6 +1,6 @@
 # Minescout Beta — Site Overview
 
-**Current state: November 2026**
+**Current state: December 2026**
 
 Live preview: <https://work-1-queeoildiayknbys.prod-runtime.all-hands.dev/>
 
@@ -32,9 +32,9 @@ There is **no public account requirement**. Following a project and the “since
 
 | Item | Current state |
 | --- | --- |
-| Projects | **7** total: 5 stable, 1 experimental, 1 archived |
+| Projects | **9** total: 6 stable, 2 experimental, 1 archived |
 | ATLS publications | **8** total: 7 published, 1 archived |
-| Release-log items | **15** (project updates + ATLS entries) |
+| Release-log items | **18** (project updates + ATLS entries) |
 | Top navigation | HOME, ATLS, PRDS, UPDATES, REQUESTS, CONTACT |
 | Account | Removed from public navigation |
 | Data source | `assets/js/catalog.js` |
@@ -46,7 +46,9 @@ There is **no public account requirement**. Following a project and the “since
 | Project | Status | Version | Released |
 | --- | --- | --- | --- |
 | Minescout Crypto Toolkit | Stable | v1.0 | Sep 29, 2026 |
+| Cron Bench | Stable | v0.1 | Nov 27, 2026 |
 | Crypto Toolkit v2 | Experimental | v2 · in development | — |
+| Redline | Experimental | v0.1 | Dec 31, 2026 |
 | AI Writer Suite | Stable | v1.0 | Dec 25, 2025 |
 | Portfolio Projection | Stable | v1.0 | Dec 27, 2025 |
 | Vigenère Tool | Stable | v1.0 | Dec 05, 2025 |
@@ -397,6 +399,9 @@ The project detail page is client-rendered from `project.html?id=<id>` because t
 - `project.html` — project detail page.
 - `updates.html` — release log.
 - `content/articles/ideas-become-software.html` — new direction article.
+- `content/projects/redline.html` — single-file text comparison bench (Redline v0.1).
+- `assets/images/projects/cron-bench.png`
+- `assets/images/projects/redline.png`
 - `assets/images/projects/crypto-toolkit.png`
 - `assets/images/projects/ai-writer.png`
 - `assets/images/projects/portfolio-tool.png`
@@ -418,6 +423,12 @@ The project detail page is client-rendered from `project.html?id=<id>` because t
 - `assets/css/style.css` — new catalogue, detail, publication, release-log, topbar, and article typography styles.
 - `assets/js/article-nav.js` — removed. Articles now use the main topbar and a plain back link; the separate article navigation bar is gone.
 - Topbar navigation on every article and project page: added UPDATES, removed ACCOUNT, added the lab label.
+
+### December 2026 catalogue moves
+
+- **Redline** joins the catalogue as the experimental project: one offline HTML file, v0.1.
+- **Cron Bench** is promoted from experimental to stable. The v0.1 build is unchanged.
+- Both entries gained real interface previews, so the catalogue no longer shows a placeholder for either.
 
 ### Unchanged legacy files
 
@@ -470,4 +481,4 @@ Current checks:
 
 ---
 
-*This document describes the working tree as of November 27, 2026. No commit or GitHub push has been made.*
+*This document describes the working tree as of December 31, 2026. No commit or GitHub push has been made.*
