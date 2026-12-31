@@ -160,6 +160,27 @@ test("the roadmap and stages pages report real stage state, not elapsed time", (
   assert.ok(stages.includes("Passing a date does not complete a stage"), "stages page does not explain evidence-based completion");
 });
 
+test("stage deep links resolve to the stages page and scroll to the stage", () => {
+  // The router must remove a fragment before looking up a view, or a link such
+  // as /studio/strategy/stages#foundation falls through to the 404 view.
+  assert.match(APP_JS, /const hashIndex = path\.indexOf\('#'\)/);
+  assert.match(APP_JS, /const hash = hashIndex === -1 \? '' : path\.slice\(hashIndex \+ 1\)/);
+  assert.match(APP_JS, /const routePath = hashIndex === -1 \? path : path\.slice\(0, hashIndex\)/);
+  assert.match(APP_JS, /function scrollToAnchor\(hash\)/);
+  assert.match(APP_JS, /document\.getElementById\(id\)/);
+  assert.match(APP_JS, /scrollIntoView\(\)/);
+  // Direct loads and history navigation must pass the fragment to render too.
+  assert.match(APP_JS, /render\(window\.location\.pathname \+ window\.location\.search \+ window\.location\.hash\)/);
+
+  for (const stage of STAGES) {
+    assert.ok(views["/studio/strategy/stages"].includes(`id="${stage.id}"`), `the stages page has no #${stage.id} target`);
+    assert.ok(
+      views["/studio/strategy"].includes(`href="/studio/strategy/stages#${stage.id}"`),
+      `the roadmap does not link to /studio/strategy/stages#${stage.id}`,
+    );
+  }
+});
+
 test("the development page explains the gate and engineering exceptions", () => {
   const html = views["/studio/strategy/development"];
   for (const phrase of [

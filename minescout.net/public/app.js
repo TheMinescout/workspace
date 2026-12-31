@@ -1,6 +1,6 @@
 // app.js — Application Logic & Routing
 
-import { views, SITE_META, contactHref, CONTACT_BODIES, isWinterStudentPromo } from './views.js?v=1.426';
+import { views, SITE_META, contactHref, CONTACT_BODIES, isWinterStudentPromo } from './views.js?v=1.427';
 import { HUB_NAV, HUB_SECONDARY, isHubPath } from './strategy.js?v=1.1';
 
 // ── 0. STUDIO MAIL ────────────────────────────────────────────────
@@ -1556,10 +1556,28 @@ function loadGTM() {
   document.head.appendChild(script);
 }
 
+function scrollToAnchor(hash) {
+  let id = hash;
+  try {
+    id = decodeURIComponent(hash);
+  } catch {
+    // A malformed escape is not an anchor we can resolve; keep the raw value.
+  }
+  const target = document.getElementById(id);
+  if (target) target.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+
 function render(path) {
-  const queryIndex = path.indexOf('?');
-  const pathname = queryIndex === -1 ? path : path.slice(0, queryIndex);
-  const params = new URLSearchParams(queryIndex === -1 ? '' : path.slice(queryIndex + 1));
+  // A hash names a section inside the page, never a different route. Split it
+  // off first so /studio/strategy/stages#foundation resolves to the stages view
+  // and then scrolls to the stage instead of falling through to the 404 view.
+  const hashIndex = path.indexOf('#');
+  const hash = hashIndex === -1 ? '' : path.slice(hashIndex + 1);
+  const routePath = hashIndex === -1 ? path : path.slice(0, hashIndex);
+  const queryIndex = routePath.indexOf('?');
+  const pathname = queryIndex === -1 ? routePath : routePath.slice(0, queryIndex);
+  const params = new URLSearchParams(queryIndex === -1 ? '' : routePath.slice(queryIndex + 1));
 
   // Legacy review URL: the 2026 presentation never shipped, so send it to the
   // Studio overview instead of a missing file. nginx 301s it in production.
@@ -1580,7 +1598,8 @@ function render(path) {
   applyPageMeta(finalPath);
   appElement.innerHTML = content;
   updateSidebarNav(pathname);
-  window.scrollTo(0, 0);
+  if (hash) scrollToAnchor(hash);
+  else window.scrollTo(0, 0);
 
   // Initialize page-specific logic
   if (finalPath === '/ask') initAskChat();
@@ -1663,7 +1682,7 @@ function initRouter() {
     }
   });
 
-  window.addEventListener('popstate', () => render(window.location.pathname + window.location.search));
+  window.addEventListener('popstate', () => render(window.location.pathname + window.location.search + window.location.hash));
 }
 
 function boot() {
@@ -1673,7 +1692,7 @@ function boot() {
   // metadata, so the manifest is only needed to refresh the head after a
   // client-side navigation. It loads in the background and must never delay
   // the first paint.
-  render(window.location.pathname + window.location.search);
+  render(window.location.pathname + window.location.search + window.location.hash);
   void loadPageMeta();
 }
 

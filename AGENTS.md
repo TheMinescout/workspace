@@ -20,27 +20,28 @@ runtime and build:
 
 Nginx serves the static sites and proxies the app routes (`my-sites.conf`).
 
-## Customer Value Gate (mandatory, every proposed feature)
+## Customer Value Gate (mandatory for every proposed feature)
 
-Every proposed feature is evaluated against the Minescout Studio mission and the
-current business strategy **before implementation**. This applies to every site
-in this repository, and it applies even when the idea comes directly from the
-repository owner. Do not accept or implement a feature just because it was
-requested, sounds useful, or is technically interesting.
+Every proposed feature is evaluated before implementation. This repo-wide
+expectation applies to every site in this repository, and it applies even when
+the idea comes directly from the repository owner. Do not accept or implement a
+feature just because it was requested, sounds useful, or is technically
+interesting.
 
-The mission is to build excellent digital solutions that help small businesses
-grow. The current strategy is in `minescout.net/public/strategy.js` and on
-`/studio/strategy`; read it before treating a feature as aligned.
+The gate has two layers: a repo-wide value and risk evaluation, and, for
+Minescout Studio work only, a strategic evaluation.
 
-For each proposed feature, assess and document:
+### Repo-wide feature value and risk
+
+For every proposed feature, on any property, assess and document:
 
 1. **Problem identification** — What specific problem does this solve? Whose
    problem is it, and what happens today without the change?
 2. **Beneficiary** — Which customer, user, or operational stakeholder benefits?
    Name the group, not "users" in general.
-3. **Business alignment** — How does it support the mission and the current
-   strategic priorities: client acquisition, client value, platform improvement
-   from validated needs, or repeatable operations?
+3. **Alignment with the property's goals** — How does it support the stated
+   purpose and priorities of the site or project it belongs to? Name the goals
+   it serves; do not assume one shared business model across the workspace.
 4. **Expected impact** — What meaningful or measurable improvement is expected?
    Examples: leads, visibility, conversion, usability, time saved, reliability,
    delivery efficiency, or reduced risk. If the impact cannot be described, the
@@ -54,6 +55,21 @@ For each proposed feature, assess and document:
 If the justification is unclear or insufficient, **pause before implementation**.
 Explain the gap, then recommend validation, refinement, postponement, or
 rejection. Do not silently proceed with an unjustified feature.
+
+### Minescout Studio strategic criteria (Studio work only)
+
+This layer applies to Minescout Studio work only: routes under `/studio` on
+`minescout.net`, the Studio tools and forms, and shared services that exist to
+serve Studio clients. Do not apply these criteria to The Chop Lab, Minescout
+Life, Minescout Beta, or any other property. Those are separate products with
+their own audiences and goals; evaluate their work against their own purpose,
+not against Studio's customer segments, priorities, or targets.
+
+The Studio mission is to build excellent digital solutions that help small
+businesses grow. The current strategy is in `minescout.net/public/strategy.js`
+and on `/studio/strategy`; read it before treating a Studio feature as aligned.
+For Studio work, item 3 above means alignment with client acquisition, client
+value, platform improvement from validated needs, or repeatable operations.
 
 ### Engineering exceptions
 

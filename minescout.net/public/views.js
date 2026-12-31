@@ -2155,7 +2155,7 @@ function buildHubViews() {
         <p class="hub-body-copy">The <a href="/studio/strategy/stages">development stages</a> page carries the milestones and evidence. <a href="/studio/strategy/objectives">Objectives &amp; Metrics</a> tracks whether the work is producing the intended result.</p>
 
         <div class="ai-section-label">How feature ideas are evaluated</div>
-        <p class="hub-body-copy">Every proposed feature is checked against the Customer Value Gate before implementation, including ideas that come directly from the repository owner. The six questions are:</p>
+        <p class="hub-body-copy">Every proposed Minescout Studio feature is checked against the Customer Value Gate before implementation, including ideas that come directly from the repository owner. The gate's strategic layer belongs to the Studio; the other properties in the workspace are evaluated against their own goals. The six questions are:</p>
         <div class="hub-gate">
           ${HUB_VALUE_GATE.map((item) => `<div class="hub-gate-item"><span class="hub-gate-num">${item.number}</span><div><h3 class="hub-gate-title">${item.title}</h3><p class="hub-gate-question">${item.question}</p></div></div>`).join('\n          ')}
         </div>
