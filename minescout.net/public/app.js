@@ -1,6 +1,7 @@
 // app.js — Application Logic & Routing
 
-import { views, SITE_META, contactHref, CONTACT_BODIES, isWinterStudentPromo } from './views.js?v=1.425';
+import { views, SITE_META, contactHref, CONTACT_BODIES, isWinterStudentPromo } from './views.js?v=1.426';
+import { HUB_NAV, HUB_SECONDARY, isHubPath } from './strategy.js?v=1.1';
 
 // ── 0. STUDIO MAIL ────────────────────────────────────────────────
 // Every form posts here. The relay (life.minescout.net/server/mail.js) owns
@@ -80,6 +81,7 @@ const AI_MENU = [
 
 const AI_SECONDARY = [
   { label: 'Enquire',      href: CONTACT_BODIES.startProject },
+  { label: 'Strategy & Roadmap', href: '/studio/strategy' },
   { label: 'Legal',        href: '/studio/legal' },
   { label: 'Portfolio',    href: '/' },
   { label: 'Ask AI',       href: '/ask' },
@@ -87,28 +89,35 @@ const AI_SECONDARY = [
   { label: 'Client Auth Reset', href: 'https://backend.tmcarleton11.workers.dev/authreset' },
 ];
 
+// The third sidebar: the Strategy & Development Hub. It is only used on
+// /studio/strategy routes; the portfolio and Studio menus keep their entries.
 let sidebarNav, sidebarSecondary, ownerText, aside, overlay, hamBtn;
 
 function buildLinks(links, currentPath) {
   return links.map(link => {
+    const href = link.href.split('?')[0];
     let isActive = false;
-    if (link.href === '/' && currentPath === '/') isActive = true;
-    else if (link.href === '/studio' && (currentPath === '/studio' || currentPath === '/studio/')) isActive = true;
-    else if (link.href !== '/' && link.href !== '/studio' && currentPath.startsWith(link.href)) isActive = true;
+    if (link.exact) isActive = currentPath === href || currentPath === `${href}/`;
+    else if (href === '/' && currentPath === '/') isActive = true;
+    else if (href === '/studio' && (currentPath === '/studio' || currentPath === '/studio/')) isActive = true;
+    else if (href !== '/' && href !== '/studio' && currentPath.startsWith(href)) isActive = true;
 
-    const activeClass = isActive ? ' class="active"' : '';
+    const activeClass = isActive ? ' class="active" aria-current="page"' : '';
     return `<a href="${link.href}"${activeClass}>${link.label}</a>`;
   }).join('\n');
 }
 
 function updateSidebarNav(path) {
   if (!sidebarNav || !sidebarSecondary) return;
-  const isAiSite = path.startsWith('/studio') || path.startsWith('/hq') || path === '/legal';
-  
-  sidebarNav.innerHTML = buildLinks(isAiSite ? AI_MENU : MAIN_MENU, path);
-  sidebarSecondary.innerHTML = buildLinks(isAiSite ? AI_SECONDARY : MAIN_SECONDARY, path);
+  const isHub = isHubPath(path);
+  const isAiSite = isHub || path.startsWith('/studio') || path.startsWith('/hq') || path === '/legal';
 
-  const owner = isAiSite ? 'Minescout Studio' : 'Thomas Carleton';
+  const navLinks = buildLinks(isHub ? HUB_NAV : isAiSite ? AI_MENU : MAIN_MENU, path);
+  sidebarNav.innerHTML = isHub ? `<div class="sidebar-hub-label">Strategy Hub</div>${navLinks}` : navLinks;
+  sidebarSecondary.innerHTML = buildLinks(isHub ? HUB_SECONDARY : isAiSite ? AI_SECONDARY : MAIN_SECONDARY, path);
+  if (aside) aside.classList.toggle('sidebar--hub', isHub);
+
+  const owner = isHub ? 'Minescout Studio \u00B7 Strategy' : isAiSite ? 'Minescout Studio' : 'Thomas Carleton';
   ownerText.textContent = `\u00A9 ${new Date().getFullYear()} ${owner}`;
 }
 

@@ -1,5 +1,16 @@
 // views.js — Stores all HTML templates for the SPA
 
+import {
+  CHANGE_HISTORY,
+  HUB_NAV,
+  MONTHLY_REPORTS,
+  OBJECTIVES,
+  PUBLIC_UPDATE_LINKS,
+  STAGES,
+  STRATEGY,
+  stageStats,
+} from './strategy.js?v=1.1';
+
 // ---------------------------------------------------------------------------
 // Blog post date-gating helpers
 // ---------------------------------------------------------------------------
@@ -642,6 +653,11 @@ export const views = {
           <div class="ai-callout-desc">I do not process, collect, hold, or pass on payments for your business, and payment processing is not a standard Studio service. Taking card details brings legal obligations and security requirements &mdash; card-data rules, refunds, chargebacks, fraud risk, and tax &mdash; that belong with a dedicated payment provider. If your site needs to sell something, checkout is set up in <strong style="color:var(--fg);">your own account</strong> with a provider such as Stripe, in your name. I can wire the integration into the site; the money never passes through me. <a href="/studio/legal" style="color:var(--accent);">Read how payments work &rarr;</a></div>
         </div>
         
+        <div class="ai-callout" style="border-left-color: var(--accent);">
+          <div class="ai-callout-title">&#128200; Where the Studio is going.</div>
+          <div class="ai-callout-desc">The 2027 roadmap, business plan, development stages, and honest progress reports are public. <a href="/studio/strategy" style="color:var(--accent);">Visit the Strategy &amp; Development Hub &rarr;</a></div>
+        </div>
+
         <div class="ai-cta-group" style="margin-bottom: 3rem;">
           <a href="${CONTACT_BODIES.bookCall}" class="btn-primary">Book a Call</a>
           <a href="/studio/pricing" class="btn-ghost">See Pricing &rarr;</a>
@@ -1881,6 +1897,406 @@ export const views = {
 
 // Ensure aliases are set
 views['/legal'] = views['/studio/legal'];
+
+// ---------------------------------------------------------------------------
+// Strategy & Development Hub
+//
+// A third navigation system inside Minescout Studio. The global sidebar in
+// app.js switches to HUB_NAV for these routes; the in-page .hub-nav repeats the
+// destinations for small screens and direct-link clarity. The two existing
+// sidebar systems (portfolio and Studio) keep their own menus.
+// ---------------------------------------------------------------------------
+
+const HUB_STATUS_CLASS = {
+  complete: 'is-complete',
+  'in-progress': 'is-progress',
+  planned: 'is-planned',
+};
+
+function hubBadge(status, label) {
+  return `<span class="hub-badge ${HUB_STATUS_CLASS[status] || 'is-planned'}">${label}</span>`;
+}
+
+function hubNav(activeKey) {
+  return `<nav class="hub-nav" aria-label="Strategy and Development Hub">
+    ${HUB_NAV.map((item) => {
+      const active = item.key === activeKey;
+      return `<a href="${item.href}"${active ? ' class="active" aria-current="page"' : ''}>${item.label}</a>`;
+    }).join('\n    ')}
+  </nav>`;
+}
+
+function hubShell({ activeKey, eyebrow, title, lead, body }) {
+  return `<div class="main--page">
+      <div class="page-content ai-wrap hub-wrap">
+        <a class="hub-back" href="/studio">&larr; Minescout Studio</a>
+        ${hubNav(activeKey)}
+        <p class="ai-eyebrow">${eyebrow}</p>
+        <h1 class="hub-title">${title}</h1>
+        <p class="hub-lead">${lead}</p>
+        ${body}
+      </div>
+    </div>`;
+}
+
+function stageSummaryCard(stage, hrefPrefix = '') {
+  const done = stage.milestones.filter((milestone) => milestone.status === 'complete').length;
+  return `<article class="hub-card">
+          <div class="hub-card-head">
+            <span class="hub-stage-num">${stage.number}</span>
+            <h3 class="hub-card-title">${stage.name}</h3>
+            ${hubBadge(stage.status, stage.statusLabel)}
+          </div>
+          <p class="hub-card-desc">${stage.description}</p>
+          <p class="hub-card-meta">${done} of ${stage.milestones.length} milestones complete</p>
+          <a class="hub-card-link" href="${hrefPrefix}#${stage.id}">Stage detail &rarr;</a>
+        </article>`;
+}
+
+function stageDetailCard(stage) {
+  const milestones = stage.milestones
+    .map((milestone) => {
+      const marker = milestone.status === 'complete' ? '&#10003;' : milestone.status === 'in-progress' ? '&#8226;' : '&#9675;';
+      const evidence = milestone.evidenceHref
+        ? ` <a href="${milestone.evidenceHref}">${milestone.evidenceLabel || 'Evidence'} &rarr;</a>`
+        : '';
+      return `<li class="hub-milestone is-${milestone.status}"><span class="hub-milestone-marker" aria-hidden="true">${marker}</span><span>${milestone.label}${evidence}</span></li>`;
+    })
+    .join('\n            ');
+  const evidence = stage.evidence.length
+    ? `<div class="hub-stage-evidence"><span class="hub-evidence-label">Evidence</span>${stage.evidence
+        .map((item) => `<a href="${item.href}">${item.label} &rarr;</a>`)
+        .join(' ')}</div>`
+    : `<p class="hub-stage-evidence hub-evidence-empty">No evidence recorded yet. This stage cannot be marked complete until evidence exists.</p>`;
+
+  return `<article class="hub-stage" id="${stage.id}">
+          <div class="hub-stage-head">
+            <span class="hub-stage-num">${stage.number}</span>
+            <div>
+              <h2 class="hub-stage-title">${stage.name}</h2>
+              <p class="hub-stage-desc">${stage.description}</p>
+            </div>
+            ${hubBadge(stage.status, stage.statusLabel)}
+          </div>
+          <div class="hub-stage-body">
+            <div>
+              <h3 class="hub-mini-label">Objectives</h3>
+              <ul class="hub-list">
+                ${stage.objectives.map((objective) => `<li>${objective}</li>`).join('\n                ')}
+              </ul>
+              <h3 class="hub-mini-label">Milestones</h3>
+              <ul class="hub-milestones">
+                ${milestones}
+              </ul>
+            </div>
+            <div>
+              <h3 class="hub-mini-label">Completion criteria</h3>
+              <p class="hub-stage-criteria">${stage.completionCriteria}</p>
+              ${evidence}
+            </div>
+          </div>
+        </article>`;
+}
+
+function formatChangeDate(date) {
+  const parsed = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return date;
+  return parsed.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
+const HUB_VALUE_GATE = [
+  { number: '01', title: 'Problem identification', question: 'What specific problem does this solve?' },
+  { number: '02', title: 'Beneficiary', question: 'Which customer, user, or operational stakeholder benefits?' },
+  { number: '03', title: 'Business alignment', question: 'How does it support the mission and the current strategic priorities?' },
+  { number: '04', title: 'Expected impact', question: 'What meaningful or measurable improvement is expected — leads, visibility, conversion, usability, time saved, reliability, or delivery efficiency?' },
+  { number: '05', title: 'Necessity and timing', question: 'Why should it be done now rather than deferred?' },
+  { number: '06', title: 'Alternatives and scope', question: 'Is there a simpler or more effective way to solve the problem, and is the proposed scope appropriate?' },
+];
+
+function objectivesTable() {
+  return `<div class="hub-table-wrap">
+          <table class="hub-table">
+            <thead>
+              <tr><th scope="col">Objective</th><th scope="col">Target</th><th scope="col">Actual</th><th scope="col">How it is measured</th></tr>
+            </thead>
+            <tbody>
+              ${OBJECTIVES.map((objective) => {
+                const actual = objective.actual === null || objective.actual === undefined
+                  ? `<span class="hub-unmeasured">Not yet measured</span><span class="hub-actual-note">${objective.actualNote}</span>`
+                  : `<span class="hub-actual">${objective.actual}</span>`;
+                return `<tr>
+                  <th scope="row">${objective.label}</th>
+                  <td>${objective.target}</td>
+                  <td>${actual}</td>
+                  <td>${objective.measure}</td>
+                </tr>`;
+              }).join('\n              ')}
+            </tbody>
+          </table>
+        </div>`;
+}
+
+function reportsList() {
+  if (!MONTHLY_REPORTS.length) {
+    return `<div class="ai-callout">
+          <div class="ai-callout-title">No monthly reports have been published yet.</div>
+          <div class="ai-callout-desc">The first report will appear here after a month of work that can be described honestly. Nothing is backfilled, and no result is claimed before it is measured.</div>
+        </div>`;
+  }
+  return `<div class="hub-card-grid">
+          ${MONTHLY_REPORTS.map((report) => `<a class="hub-card" href="${report.href}">
+            <div class="hub-card-head">
+              <h2 class="hub-card-title">${report.month}</h2>
+              <span class="hub-card-date">${report.date}</span>
+            </div>
+            <p class="hub-card-desc">${report.summary}</p>
+            <span class="hub-card-link">Read the report &rarr;</span>
+          </a>`).join('\n          ')}
+        </div>`;
+}
+
+function buildHubViews() {
+  const stats = stageStats();
+  const currentStage = STAGES.find((stage) => stage.status === 'in-progress') || STAGES[0];
+
+  const roadmap = hubShell({
+    activeKey: 'roadmap',
+    eyebrow: `Minescout Studio &middot; ${STRATEGY.year} roadmap`,
+    title: 'The 2027 roadmap: from building the platform to proving its value.',
+    lead: STRATEGY.direction,
+    body: `<div class="ai-stats">
+          <div class="ai-stat"><span class="ai-stat-val">${stats.complete}<em>/${stats.total}</em></span><span class="ai-stat-label">Stages complete</span></div>
+          <div class="ai-stat"><span class="ai-stat-val">${stats.milestonesDone}<em>/${stats.milestonesTotal}</em></span><span class="ai-stat-label">Milestones complete</span></div>
+          <div class="ai-stat"><span class="ai-stat-val">2&ndash;5</span><span class="ai-stat-label">Client target, not a result</span></div>
+        </div>
+
+        <div class="ai-callout">
+          <div class="ai-callout-title">&#127919; The mission</div>
+          <div class="ai-callout-desc">${STRATEGY.mission} The 2027 work is about proving that this is useful to real small businesses, not about adding more surface area to the platform.</div>
+        </div>
+
+        <div class="ai-section-label">Strategic priorities</div>
+        <div class="hub-card-grid">
+          ${STRATEGY.priorities.map((priority) => `<article class="hub-card">
+            <h2 class="hub-card-title">${priority.title}</h2>
+            <p class="hub-card-desc">${priority.description}</p>
+          </article>`).join('\n          ')}
+        </div>
+
+        <div class="ai-section-label">Where the plan stands</div>
+        <p class="hub-body-copy">The current stage is <strong>${currentStage.name}</strong>. The milestones below are counted from actual work recorded on the stages page, not from elapsed time. A stage changes to complete only when its completion criteria are met and evidence is linked.</p>
+        <div class="hub-card-grid">
+          ${STAGES.map((stage) => stageSummaryCard(stage, '/studio/strategy/stages')).join('\n          ')}
+        </div>
+
+        <div class="ai-section-label">Milestones and progress</div>
+        <div class="hub-progress-list">
+          ${STAGES.map((stage) => {
+            const done = stage.milestones.filter((milestone) => milestone.status === 'complete').length;
+            return `<div class="hub-progress-row">
+              <span class="hub-progress-name">${stage.name}</span>
+              <div class="hub-progress-track" role="img" aria-label="${done} of ${stage.milestones.length} milestones complete"><span style="width:${(done / stage.milestones.length) * 100}%"></span></div>
+              <span class="hub-progress-count">${done}/${stage.milestones.length}</span>
+            </div>`;
+          }).join('\n          ')}
+        </div>
+
+        <div class="ai-callout" style="border-left-color: var(--brand);">
+          <div class="ai-callout-title">Targets, not guarantees</div>
+          <div class="ai-callout-desc">${STRATEGY.caveat}</div>
+        </div>
+
+        <div class="ai-section-label">Read the detail</div>
+        <div class="hub-card-grid">
+          <a class="hub-card" href="/studio/strategy/plan"><h2 class="hub-card-title">Our Plan</h2><p class="hub-card-desc">The full 2027 business plan, audience, positioning, and operating approach.</p><span class="hub-card-link">Read the plan &rarr;</span></a>
+          <a class="hub-card" href="/studio/strategy/development"><h2 class="hub-card-title">Development</h2><p class="hub-card-desc">How the Studio builds, evaluates feature ideas, and protects engineering standards.</p><span class="hub-card-link">How development works &rarr;</span></a>
+          <a class="hub-card" href="/studio/strategy/objectives"><h2 class="hub-card-title">Objectives &amp; Metrics</h2><p class="hub-card-desc">Targets set beside measured actuals, with unmeasured values labelled honestly.</p><span class="hub-card-link">See the measures &rarr;</span></a>
+          <a class="hub-card" href="/studio/strategy/reports"><h2 class="hub-card-title">Monthly Reports</h2><p class="hub-card-desc">The ongoing public record of work, outcomes, challenges, and next priorities.</p><span class="hub-card-link">Browse reports &rarr;</span></a>
+        </div>`,
+  });
+
+  const development = hubShell({
+    activeKey: 'development',
+    eyebrow: 'Minescout Studio &middot; Development',
+    title: 'Customer value first. Engineering standards always.',
+    lead: 'Minescout Studio builds ambitious work, but every capability should have a clear purpose. The goal is not to avoid difficult features; it is to build the ones that solve a real problem and hold up in production.',
+    body: `<div class="ai-section-label">Development philosophy</div>
+        <p class="hub-body-copy">The Studio works on a small custom stack: static pages, edge hosting, typed product data, and a direct relationship with the person using the result. That shape is deliberate. It keeps pages fast, removes platform bloat, and makes the code understandable to a future maintainer.</p>
+        <ul class="hub-list">
+          <li>Prefer a simple system that one person can understand and support over a feature-rich system nobody can explain.</li>
+          <li>Measure the outcome the client cares about, not only the number of features shipped.</li>
+          <li>Write the justification before the implementation, especially when the idea arrives with enthusiasm behind it.</li>
+          <li>Leave the client owning the domain, content, branding, and access.</li>
+        </ul>
+
+        <div class="ai-section-label">Engineering standards</div>
+        <div class="hub-card-grid">
+          <article class="hub-card"><h2 class="hub-card-title">Fast by default</h2><p class="hub-card-desc">Static output, compressed assets, lazy media, and no plugin layer that can quietly undo the work.</p></article>
+          <article class="hub-card"><h2 class="hub-card-title">Clear and accessible</h2><p class="hub-card-desc">Semantic headings, real labels, keyboard paths, readable contrast, and responsive layouts that do not overflow.</p></article>
+          <article class="hub-card"><h2 class="hub-card-title">Tested where it matters</h2><p class="hub-card-desc">Routes, metadata, forms, data, and builds have automated checks; a change is not done when it only looks right.</p></article>
+          <article class="hub-card"><h2 class="hub-card-title">Honest content</h2><p class="hub-card-desc">No invented metrics, no implied results, and no public claim that cannot be pointed back to evidence.</p></article>
+        </div>
+
+        <div class="ai-section-label">How customer needs reach the roadmap</div>
+        <div class="ai-steps">
+          <div class="ai-step"><span class="ai-step-num">01</span><div><div class="ai-step-title">Observe the real work</div><div class="ai-step-desc">Discovery conversations, delivery friction, support requests, and repeated questions are the first source of product ideas.</div></div></div>
+          <div class="ai-step"><span class="ai-step-num">02</span><div><div class="ai-step-title">Write the problem down</div><div class="ai-step-desc">State who has the problem, what it costs them, and what a good outcome looks like before discussing a feature.</div></div></div>
+          <div class="ai-step"><span class="ai-step-num">03</span><div><div class="ai-step-title">Check the strategy</div><div class="ai-step-desc">Ask whether the work supports client acquisition, client value, platform improvement from validated needs, or repeatable operations.</div></div></div>
+          <div class="ai-step"><span class="ai-step-num">04</span><div><div class="ai-step-title">Choose the smallest useful version</div><div class="ai-step-desc">Prefer the simpler path that solves the problem. Defer the rest until evidence says it matters.</div></div></div>
+        </div>
+
+        <div class="ai-section-label">Current development priorities</div>
+        <ul class="hub-list">
+          <li>Finish the Foundation-stage onboarding checklist so the first client engagement is repeatable.</li>
+          <li>Keep the client site stack fast, accessible, and easy to hand over.</li>
+          <li>Improve the Studio tools that remove repeated delivery work rather than adding new surface area.</li>
+          <li>Document what was learned from each engagement in the monthly reports and change history.</li>
+        </ul>
+        <p class="hub-body-copy">The <a href="/studio/strategy/stages">development stages</a> page carries the milestones and evidence. <a href="/studio/strategy/objectives">Objectives &amp; Metrics</a> tracks whether the work is producing the intended result.</p>
+
+        <div class="ai-section-label">How feature ideas are evaluated</div>
+        <p class="hub-body-copy">Every proposed feature is checked against the Customer Value Gate before implementation, including ideas that come directly from the repository owner. The six questions are:</p>
+        <div class="hub-gate">
+          ${HUB_VALUE_GATE.map((item) => `<div class="hub-gate-item"><span class="hub-gate-num">${item.number}</span><div><h3 class="hub-gate-title">${item.title}</h3><p class="hub-gate-question">${item.question}</p></div></div>`).join('\n          ')}
+        </div>
+        <p class="hub-body-copy">If the justification is unclear, the work pauses, the gap is explained, and the recommendation is validation, refinement, postponement, or rejection. Respectful challenge is part of the process; reflexive agreement is not.</p>
+
+        <div class="ai-callout" style="border-left-color: var(--brand);">
+          <div class="ai-callout-title">Engineering exceptions are still justified work</div>
+          <div class="ai-callout-desc">Maintenance, bug fixes, security, privacy, infrastructure, reliability, accessibility, compliance, and technical-debt work do not need a customer-facing feature to justify them. Their value is reduced risk and a healthier system, and that rationale is stated clearly rather than hidden.</div>
+        </div>
+
+        <p class="hub-body-copy">The gate is not a demand for a customer interview before every small improvement. Existing evidence, a support pattern, a measured failure, or a clear engineering risk is enough when it is written down.</p>`,
+  });
+
+  const plan = hubShell({
+    activeKey: 'plan',
+    eyebrow: `Minescout Studio &middot; ${STRATEGY.year} plan`,
+    title: `The ${STRATEGY.year} plan for Minescout Studio.`,
+    lead: 'A year of proving the value of the platform with real small-business clients, while keeping the engineering standard that makes the work worth buying.',
+    body: `<div class="ai-callout">
+          <div class="ai-callout-title">&#128205; Who this is for</div>
+          <div class="ai-callout-desc"><strong>${STRATEGY.audience.title}.</strong> ${STRATEGY.audience.description}</div>
+        </div>
+
+        <div class="ai-section-label">Positioning</div>
+        <p class="hub-body-copy">${STRATEGY.positioning}</p>
+
+        <div class="ai-section-label">Four strategic priorities</div>
+        <div class="hub-card-grid">
+          ${STRATEGY.priorities.map((priority, index) => `<article class="hub-card">
+            <span class="hub-stage-num">0${index + 1}</span>
+            <h2 class="hub-card-title">${priority.title}</h2>
+            <p class="hub-card-desc">${priority.description}</p>
+          </article>`).join('\n          ')}
+        </div>
+
+        <div class="ai-section-label">Year-end objectives</div>
+        <ul class="hub-list hub-list-numbered">
+          ${STRATEGY.objectives.map((objective) => `<li>${objective}</li>`).join('\n          ')}
+        </ul>
+        <p class="hub-body-copy">These are targets. The <a href="/studio/strategy/objectives">Objectives &amp; Metrics</a> page keeps them separate from actual values and marks anything unmeasured as not yet measured.</p>
+
+        <div class="ai-section-label">Planned operating approach</div>
+        <ul class="hub-list">
+          ${STRATEGY.operatingApproach.map((item) => `<li>${item}</li>`).join('\n          ')}
+        </ul>
+
+        <div class="ai-callout" style="border-left-color: var(--brand);">
+          <div class="ai-callout-title">This plan is maintained, not frozen</div>
+          <div class="ai-callout-desc">Priorities will move as the business learns. The plan lives in one data module so it can be updated deliberately, and every meaningful change is recorded in the <a href="/studio/strategy/changes">change history</a> with a date and a reason.</div>
+        </div>
+
+        <p class="hub-body-copy">See the <a href="/studio/strategy">roadmap</a> for current stage progress or the <a href="/studio/strategy/development">development approach</a> for how work is chosen.</p>`,
+  });
+
+  const stages = hubShell({
+    activeKey: 'stages',
+    eyebrow: 'Minescout Studio &middot; Development stages',
+    title: 'Development stages for the 2027 plan.',
+    lead: 'Five stages take the Studio from a defined offer to a repeatable business. Status follows evidence and completion criteria, not the calendar.',
+    body: `<div class="ai-callout">
+          <div class="ai-callout-title">How completion works</div>
+          <div class="ai-callout-desc">A stage is marked complete only when its completion criteria are met and at least one piece of evidence is linked. Passing a date does not complete a stage, and the order or timing may change as the business learns.</div>
+        </div>
+        <div class="ai-stats">
+          <div class="ai-stat"><span class="ai-stat-val">${stats.complete}<em>/${stats.total}</em></span><span class="ai-stat-label">Stages complete</span></div>
+          <div class="ai-stat"><span class="ai-stat-val">${stats.inProgress}</span><span class="ai-stat-label">In progress</span></div>
+          <div class="ai-stat"><span class="ai-stat-val">${stats.planned}</span><span class="ai-stat-label">Planned</span></div>
+        </div>
+        ${STAGES.map(stageDetailCard).join('\n        ')}
+        <p class="hub-body-copy">Stage milestones and evidence also feed the <a href="/studio/strategy">roadmap</a> and the <a href="/studio/strategy/objectives">objectives</a>.</p>`,
+  });
+
+  const reports = hubShell({
+    activeKey: 'reports',
+    eyebrow: 'Minescout Studio &middot; Monthly reports',
+    title: 'Monthly progress reports.',
+    lead: 'A dated, honest record of what was done, what changed, what was measured, and what comes next.',
+    body: `<div class="ai-section-label">What a report covers</div>
+        <ul class="hub-list">
+          <li>Work completed and development progress.</li>
+          <li>Client and prospect activity where it can be shared without exposing private information.</li>
+          <li>Outcomes and measurements, with unmeasured items labelled as such.</li>
+          <li>Challenges, lessons learned, and priorities for the next month.</li>
+        </ul>
+
+        <div class="ai-section-label">Reports by month</div>
+        ${reportsList()}
+
+        <div class="ai-section-label">Existing public updates</div>
+        <p class="hub-body-copy">These are not monthly reports, but they are the current public record until the first report is published:</p>
+        <div class="hub-card-grid">
+          ${PUBLIC_UPDATE_LINKS.map((link) => `<a class="hub-card" href="${link.href}"><span class="hub-card-title">${link.label}</span><span class="hub-card-link">Open &rarr;</span></a>`).join('\n          ')}
+        </div>
+        <p class="hub-body-copy">Return to the <a href="/studio/strategy">roadmap</a> for current stage progress.</p>`,
+  });
+
+  const objectives = hubShell({
+    activeKey: 'objectives',
+    eyebrow: `Minescout Studio &middot; ${STRATEGY.year} objectives`,
+    title: '2027 objectives and how progress is measured.',
+    lead: 'Targets appear in one column and verified actuals in another. When a value has not been measured, the page says so instead of filling the gap.',
+    body: `<div class="ai-callout">
+          <div class="ai-callout-title">Targets are not results</div>
+          <div class="ai-callout-desc">The year-end numbers are goals, not promises. Actual values are added only after they can be verified. No client identity or private operational data is published here.</div>
+        </div>
+        ${objectivesTable()}
+        <p class="hub-body-copy">The measures are reviewed in the <a href="/studio/strategy/reports">monthly reports</a>. Changes to the measures are recorded in the <a href="/studio/strategy/changes">change history</a>.</p>`,
+  });
+
+  const changes = hubShell({
+    activeKey: 'changes',
+    eyebrow: 'Minescout Studio &middot; Change history',
+    title: 'How the strategy and roadmap have changed.',
+    lead: 'A factual record of meaningful changes to the plan, the stages, or the measures. Routine code commits are not business progress and are not listed here.',
+    body: `<div class="hub-timeline">
+          ${CHANGE_HISTORY.map((entry) => `<article class="hub-timeline-item">
+            <time class="hub-timeline-date" datetime="${entry.date}">${formatChangeDate(entry.date)}</time>
+            <div class="hub-timeline-body">
+              <h2 class="hub-timeline-title">${entry.title}</h2>
+              <p class="hub-card-desc">${entry.description}</p>
+              <ul class="hub-list">
+                ${entry.changes.map((change) => `<li>${change}</li>`).join('\n                ')}
+              </ul>
+            </div>
+          </article>`).join('\n          ')}
+        </div>
+        <p class="hub-body-copy">The current plan is on the <a href="/studio/strategy/plan">Our Plan</a> page. Stage status lives on the <a href="/studio/strategy/stages">Development Stages</a> page.</p>`,
+  });
+
+  return {
+    '/studio/strategy': roadmap,
+    '/studio/strategy/development': development,
+    '/studio/strategy/plan': plan,
+    '/studio/strategy/stages': stages,
+    '/studio/strategy/reports': reports,
+    '/studio/strategy/objectives': objectives,
+    '/studio/strategy/changes': changes,
+  };
+}
+
+Object.assign(views, buildHubViews());
 
 // ---------------------------------------------------------------------------
 // Blog post renderer & individual post routes

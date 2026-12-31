@@ -1599,3 +1599,257 @@
   .tier--featured .tier-feature::before { color: var(--brand); }
   /* The hover fill has to keep white text at 4.5:1; #e03d10 was 4.3:1. */
   .tier--featured .tier-cta:hover { background: #a83a12; border-color: #a83a12; }
+
+/* ==========================================================================
+   Strategy & Development Hub
+   The third navigation system. The global sidebar switches to HUB_NAV on
+   /studio/strategy routes; these styles keep the in-page tabs, stage cards,
+   objective table, and change history readable at phone width.
+   ========================================================================== */
+  .sidebar--hub { border-right: 2px solid var(--brand); }
+  .sidebar-hub-label {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 0.25rem 0.6rem 0.5rem;
+  }
+  .sidebar--hub .sidebar-nav a.active { box-shadow: inset 3px 0 0 var(--brand); }
+
+  .hub-wrap { max-width: 900px; }
+  .hub-back {
+    display: inline-block;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 0.9rem;
+  }
+  .hub-back:hover { color: var(--accent); }
+
+  .hub-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    max-width: 100%;
+    padding: 0.35rem;
+    margin-bottom: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--light);
+    scrollbar-width: thin;
+  }
+  .hub-nav a {
+    flex: 0 0 auto;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .hub-nav a:hover { color: var(--fg); background: var(--bg); }
+  .hub-nav a.active { color: #fff; background: var(--fg); }
+
+  .hub-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    margin-bottom: 1rem;
+  }
+  .hub-lead {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2.25rem;
+    max-width: 68ch;
+  }
+  .hub-body-copy {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+    max-width: 72ch;
+  }
+  .hub-body-copy a { color: var(--accent); }
+
+  .hub-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .hub-card {
+    display: block;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--fg);
+    text-decoration: none;
+  }
+  a.hub-card:hover { border-color: var(--accent); transform: translateY(-2px); transition: all 0.2s ease; }
+  .hub-card-head { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .hub-card-title { font-family: var(--serif); font-size: 1.02rem; line-height: 1.25; color: var(--fg); }
+  .hub-card-desc { font-size: 0.78rem; line-height: 1.7; color: var(--muted); margin-bottom: 0.65rem; }
+  .hub-card-meta { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.02em; }
+  .hub-card-link { font-size: 0.72rem; font-weight: 600; color: var(--accent); }
+  .hub-card-date { font-size: 0.65rem; color: var(--muted); margin-left: auto; }
+
+  .hub-stage-num {
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hub-badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .hub-badge.is-complete { background: #e8f5ee; color: var(--green-ink); }
+  .hub-badge.is-progress { background: #fff1e8; color: #a83a12; }
+  .hub-badge.is-planned { background: #f1efea; color: var(--muted-strong); }
+
+  .hub-list {
+    margin: 0 0 1.25rem;
+    padding-left: 1.15rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.8;
+  }
+  .hub-list li { margin-bottom: 0.35rem; }
+  .hub-list-numbered { list-style: decimal; }
+
+  .hub-progress-list {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .hub-progress-row {
+    display: grid;
+    grid-template-columns: minmax(100px, 150px) 1fr 46px;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .hub-progress-row:last-child { border-bottom: none; }
+  .hub-progress-name { font-size: 0.76rem; font-weight: 600; color: var(--fg); }
+  .hub-progress-track { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+  .hub-progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--brand); }
+  .hub-progress-count { font-size: 0.68rem; color: var(--muted); text-align: right; }
+
+  .hub-table-wrap { width: 100%; overflow-x: auto; margin-bottom: 2rem; border: 1px solid var(--border); border-radius: 12px; }
+  .hub-table { width: 100%; min-width: 640px; border-collapse: collapse; background: var(--bg); }
+  .hub-table th,
+  .hub-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .hub-table thead th {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--light);
+  }
+  .hub-table tbody th { color: var(--fg); font-weight: 600; }
+  .hub-table tbody tr:last-child th,
+  .hub-table tbody tr:last-child td { border-bottom: none; }
+  .hub-unmeasured { display: block; font-weight: 600; color: #a83a12; }
+  .hub-actual-note { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 0.25rem; }
+  .hub-actual { font-weight: 700; color: var(--green-ink); }
+
+  .hub-stage {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    background: var(--bg);
+    scroll-margin-top: 90px;
+  }
+  .hub-stage-head { display: grid; grid-template-columns: 36px 1fr auto; gap: 0.9rem; align-items: start; margin-bottom: 1.25rem; }
+  .hub-stage-title { font-family: var(--serif); font-size: 1.2rem; color: var(--fg); margin-bottom: 0.35rem; }
+  .hub-stage-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+  .hub-stage-body { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .hub-mini-label {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.55rem;
+  }
+  .hub-stage-criteria { font-size: 0.8rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+  .hub-milestones { list-style: none; margin: 0 0 1.25rem; padding: 0; }
+  .hub-milestone { display: flex; gap: 0.55rem; font-size: 0.8rem; line-height: 1.6; color: var(--muted); padding: 0.28rem 0; }
+  .hub-milestone a { color: var(--accent); text-decoration: none; }
+  .hub-milestone-marker { flex: 0 0 16px; font-weight: 700; text-align: center; }
+  .hub-milestone.is-complete .hub-milestone-marker { color: var(--green-ink); }
+  .hub-milestone.is-in-progress .hub-milestone-marker { color: var(--accent); }
+  .hub-milestone.is-planned .hub-milestone-marker { color: var(--muted); }
+  .hub-stage-evidence { display: flex; flex-wrap: wrap; gap: 0.5rem 0.85rem; align-items: baseline; font-size: 0.72rem; }
+  .hub-stage-evidence a { color: var(--accent); }
+  .hub-evidence-label { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .hub-evidence-empty { display: block; font-size: 0.72rem; color: var(--muted); line-height: 1.6; }
+
+  .hub-gate { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 1.5rem; }
+  .hub-gate-item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--light);
+  }
+  .hub-gate-num { font-family: var(--serif); font-weight: 700; color: var(--accent); }
+  .hub-gate-title { font-size: 0.78rem; font-weight: 600; color: var(--fg); margin-bottom: 0.2rem; }
+  .hub-gate-question { font-size: 0.74rem; color: var(--muted); line-height: 1.6; }
+
+  .hub-timeline { border-left: 2px solid var(--border); margin: 0 0 2rem 0.35rem; padding-left: 1.25rem; }
+  .hub-timeline-item { position: relative; margin-bottom: 1.75rem; }
+  .hub-timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.6rem;
+    top: 0.4rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+  .hub-timeline-date { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .hub-timeline-title { font-family: var(--serif); font-size: 1.05rem; color: var(--fg); margin: 0.3rem 0 0.4rem; }
+
+  @media (max-width: 768px) {
+    .sidebar--hub { border-right: none; border-bottom: 2px solid var(--brand); }
+    .sidebar-hub-label { padding-left: 1rem; }
+    .hub-stage-body { grid-template-columns: 1fr; gap: 0.75rem; }
+    .hub-gate { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .hub-stage-head { grid-template-columns: 28px 1fr; }
+    .hub-stage-head .hub-badge { grid-column: 2; justify-self: start; }
+    .hub-progress-row { grid-template-columns: 1fr 46px; }
+    .hub-progress-track { grid-column: 1 / -1; grid-row: 2; }
+    .hub-card-grid { grid-template-columns: 1fr; }
+    .hub-stage { padding: 1.1rem; }
+  }

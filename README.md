@@ -101,6 +101,8 @@ loads `public/app.js`, which renders route templates from `public/views.js`. Sty
 | [`/studio/pricing`](https://minescout.net/studio/pricing), [`/studio/process`](https://minescout.net/studio/process), [`/studio/clients`](https://minescout.net/studio/clients), [`/studio/tools`](https://minescout.net/studio/tools), [`/studio/roi`](https://minescout.net/studio/roi), [`/studio/legal`](https://minescout.net/studio/legal), [`/studio/creation`](https://minescout.net/studio/creation), [`/studio/review`](https://minescout.net/studio/review), [`/studio/admin`](https://minescout.net/studio/admin) | Studio pages |
 | [`/studio/local-web-design`](https://minescout.net/studio/local-web-design), [`/studio/custom-storefronts`](https://minescout.net/studio/custom-storefronts), [`/studio/student-nonprofit`](https://minescout.net/studio/student-nonprofit) | Service landing pages with their own SEO metadata |
 | [`/studio/holiday-offerings`](https://minescout.net/studio/holiday-offerings) | Temporary holiday offer page (noindex; 404s after the holiday window) |
+| [`/studio/strategy`](https://minescout.net/studio/strategy) | Strategy & Development Hub roadmap, with its own sidebar and in-page tabs |
+| [`/studio/strategy/development`](https://minescout.net/studio/strategy/development), [`/plan`](https://minescout.net/studio/strategy/plan), [`/stages`](https://minescout.net/studio/strategy/stages), [`/objectives`](https://minescout.net/studio/strategy/objectives), [`/reports`](https://minescout.net/studio/strategy/reports), [`/changes`](https://minescout.net/studio/strategy/changes) | Hub destinations for development approach, 2027 plan, stages, objectives and metrics, monthly reports, and change history |
 | [`/contact`](https://minescout.net/contact), [`/guestbook`](https://minescout.net/guestbook), [`/ask`](https://minescout.net/ask) | Contact, guestbook, and Q&A |
 | [`/services/typing`](https://minescout.net/services/typing) | FlowType adaptive typing coach with local diagnostics, targeted drills, and progress history |
 | [`/services/lawn-care`](https://minescout.net/services/lawn-care), [`/services/coin-data`](https://minescout.net/services/coin-data), [`/services/donations`](https://minescout.net/services/donations) | Static service demos served as real files |
@@ -110,6 +112,10 @@ loads `public/app.js`, which renders route templates from `public/views.js`. Sty
 
 - `public/views.js` is the whole template module: the `views` map, `BLOG_POSTS` index metadata,
   `registerPost()` for post bodies, and `PAGE_META` / `SITE_META` for per-route document titles.
+- `public/strategy.js` owns the Strategy & Development Hub: its seven destinations, 2027 plan,
+  development stages, objectives, monthly reports, and change history. `app.js` switches the
+  global sidebar to that hub's navigation only on `/studio/strategy*`; the portfolio and Studio
+  sidebars keep their existing behavior.
 - `registerPost(route, date, …)` only defines a view when `isReleased(date)` is true, so a
   future-dated post is invisible on the index **and** 404s on direct navigation.
 - `PAGE_META` overrides `<title>`, description, and `og:*` for routes that need their own search
@@ -127,7 +133,9 @@ loads `public/app.js`, which renders route templates from `public/views.js`. Sty
 `scripts/blog-posts.test.mjs` guards the blog index, released dates, and sitemap coverage.
 `scripts/studio-pages.test.mjs` guards the three service pages: unique H1s, `PAGE_META` titles and
 descriptions, CTA links, sitemap entries, and that every dollar figure also appears on
-`/studio/pricing`.
+`/studio/pricing`. `scripts/strategy-hub.test.mjs` guards the Strategy & Development Hub: the
+seven routes and third sidebar wiring, active-page links, stage evidence rules, target-versus-actual
+honesty, report links, manifest metadata, and sitemap coverage.
 
 ## Minescout Life (`life.minescout.net`)
 
